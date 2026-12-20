@@ -1,0 +1,11 @@
+/* ---------- Ícones de linha nos atalhos do dashboard e no menu lateral ---------- */
+.dash-qa-icon { display: flex; align-items: center; justify-content: center; line-height: 0; }
+.dash-qa-icon .ico { width: 28px; height: 28px; color: var(--brand); }
+.dash-qa-txt { font-weight: 600; }
+.dash-qa:active { transform: scale(.97); }
+
+/* menu lateral (celular e computador): ícone herda a cor do texto do item */
+.side-ico { display: flex; align-items: center; justify-content: center; line-height: 0; }
+.side-ico .ico { width: 21px; height: 21px; }
+.side-item.active .side-ico .ico,
+.side-logout .side-ico .ico { color: inherit; }
