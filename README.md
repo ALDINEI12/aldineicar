@@ -12,7 +12,9 @@ npm run build:debug  # gera dist/ legível, para depurar no navegador
 npm run serve        # builda e abre um servidor local
 ```
 
-Para publicar: envie **o conteúdo de `dist/`** para o seu hospedagem (a raiz do site).
+**Vercel:** envie o projeto inteiro (não só `dist/`). O `vercel.json` já define `npm run build` e a saída `dist`. Se o projeto já foi criado no Vercel, em Settings > Build and Output Settings confira que o Output Directory está vazio ou `dist`.
+
+Outra hospedagem: envie **o conteúdo de `dist/`** para o seu hospedagem (a raiz do site).
 Todo `build` gera nomes novos (`app.<hash>.js`) e um novo cache do service worker sozinho:
 **não precisa mais mudar `aldineicar-v99` na mão**, e ninguém fica preso em versão antiga.
 
