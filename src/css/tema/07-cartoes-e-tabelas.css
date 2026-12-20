@@ -1,0 +1,90 @@
+/* ---------- 7. Cartões, KPIs, tabelas ---------- */
+body .card,
+body .card-produto,
+body .mat-card,
+body .hist-card,
+body .agenda-card,
+body .ag-item-main,
+body .dash-kpi,
+body .grupo-card,
+body .cliente-item {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+/* o resumo abre em tela cheia no celular: só arredonda no PC */
+@media (min-width: 993px) {
+  body .resumo {
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+}
+/* sem "levitar" ao passar o mouse: só a borda reage */
+body .card:hover,
+body .mat-card:hover,
+body .dash-kpi:hover,
+body .hist-card:hover,
+body .agenda-card:hover {
+  transform: none;
+  box-shadow: var(--shadow);
+  border-color: var(--line-2);
+}
+@media (max-width: 992px) {
+  body .card, body .mat-card { border-radius: var(--radius); }
+}
+
+body .card h3,
+body .mat-nome { font-size: 15px; font-weight: 600; }
+
+body .dash-kpi { padding: 16px 18px; }
+body .dash-kpi-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+body .dash-kpi-value {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+body .dash-kpi-sub { font-size: 13px; font-weight: 500; }
+@media (max-width: 992px) {
+  body .dash-kpi-value { font-size: 30px; }
+}
+
+body .dash-table th {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  background: transparent;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line-2);
+}
+body .dash-table td { font-size: 14px; }
+body .dash-table tr:hover td { background: var(--bg-2); }
+
+body .dash-chart-card,
+body .dash-chart-wrap { border-radius: var(--radius-sm); background: var(--bg-2); }
+
+/* resumo do orçamento */
+body .resumo-header-bar h2,
+body .resumo > h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body .resumo-total-item { border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; }
+body .resumo-total-item strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+body .resumo-lucro { background: var(--ok-soft) !important; border-color: #9fd6bb !important; }
+body .resumo-lucro strong { color: var(--ok) !important; }
+body .resumo-grupo { border-radius: var(--radius-sm); }
+body .resumo-acoes button,
+body .resumo button { border-radius: var(--radius-sm); font-weight: 600; }

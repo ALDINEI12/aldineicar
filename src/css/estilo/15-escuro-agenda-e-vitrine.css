@@ -1,0 +1,63 @@
+/* ===== AGENDA CALENDÁRIO ===== */
+html[data-theme="dark"] #cal-grid .cal-cell,
+html[data-theme="dark"] #cal-grid button.cal-cell {
+  background: #1c2536 !important;
+  background-color: #1c2536 !important;
+  background-image: none !important;
+  border: 1px solid #2a364a !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] #cal-grid button.cal-cell-hoje {
+  background: #172554 !important;
+  border-color: #60a5fa !important;
+}
+html[data-theme="dark"] #cal-grid button.cal-cell-sel {
+  background: #1c2536 !important;
+  border-color: #f87171 !important;
+  box-shadow: 0 0 0 2px rgba(248,113,113,.35) !important;
+}
+html[data-theme="dark"] #cal-grid .cal-num {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] #cal-grid .cal-cell-hoje .cal-num {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] #cal-grid .cal-nome-evt {
+  color: #fde68a !important;
+  font-weight: 800 !important;
+}
+html[data-theme="dark"] #cal-grid .cal-badge-pend {
+  background: #78350f !important;
+  color: #fde68a !important;
+}
+html[data-theme="dark"] #cal-grid .cal-badge-conc {
+  background: #064e3b !important;
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] #cal-grid .cal-badge-canc {
+  background: #7f1d1d !important;
+  color: #fecaca !important;
+}
+html[data-theme="dark"] .cal-resumo {
+  background: linear-gradient(135deg, #0f172a, #1e293b) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .cal-kpi-val {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .cal-weekdays span {
+  color: #94a3b8 !important;
+}
+
+/* ===== VITRINE ===== */
+html[data-theme="dark"] #aba-vitrine .badge-vitrine-on {
+  background: #064e3b !important;
+  color: #6ee7b7 !important;
+  border-color: #059669 !important;
+}
+html[data-theme="dark"] #aba-vitrine .badge-vitrine-off {
+  background: #7f1d1d !important;
+  color: #fecaca !important;
+  border-color: #ef4444 !important;
+}

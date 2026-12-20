@@ -1,0 +1,71 @@
+<div class="resumo">
+                        <div class="resumo-header-bar">
+                            <h2>Resumo</h2>
+                            <button type="button" class="resumo-fechar-mobile" data-acao="abrirResumoMobile" aria-label="Fechar">✕</button>
+                        </div>
+
+                        <div class="resumo-totais">
+                            <div class="resumo-total-item">
+                                <span>Materiais</span>
+                                <strong>R$ <span id="totalMateriais">0.00</span></strong>
+                            </div>
+                            <div class="resumo-total-item resumo-lucro">
+                                <span>Lucro</span>
+                                <strong>R$ <span id="lucro">0.00</span></strong>
+                            </div>
+                        </div>
+
+                        <details class="resumo-grupo" open>
+                            <summary>👤 Cliente</summary>
+                            <div class="resumo-grupo-body">
+                                <input type="text" id="clienteNome" placeholder="Nome do cliente">
+                                <input type="text" id="clienteTel" placeholder="Telefone / WhatsApp">
+                                <div class="resumo-row-2">
+                                    <input type="text" id="clienteCidade" placeholder="Cidade/UF" value="Sátrio Dias/BA">
+                                    <input type="text" id="clienteEndereco" placeholder="Endereço">
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="resumo-grupo" open>
+                            <summary>🚗 Veículo / Serviço</summary>
+                            <div class="resumo-grupo-body">
+                                <input type="text" id="veiculoModelo" placeholder="Modelo (Ex: Palio)">
+                                <div class="resumo-row-2">
+                                    <input type="text" id="veiculoPlaca" placeholder="Placa">
+                                    <input type="text" id="veiculoAno" placeholder="Ano">
+                                </div>
+                                <div class="resumo-row-2">
+                                    <input type="text" id="veiculoCor" placeholder="Cor">
+                                    <input type="text" id="nomeAvaliador" placeholder="Avaliador">
+                                </div>
+                                <input type="text" id="tipoServico" placeholder="Tipo de serviço (Ex: Pintura geral)">
+                            </div>
+                        </details>
+
+                        <details class="resumo-grupo" open>
+                            <summary>📸 Fotos do serviço</summary>
+                            <div class="resumo-grupo-body">
+                                <p class="resumo-label" style="margin-bottom:8px;">Opcional — até 4 fotos (câmera ou galeria)</p>
+                                <div id="fotosOrcamentoPreview" class="fotos-grid"></div>
+                                <div class="fotos-acoes">
+                                    <label class="btn-foto-add" for="fotosOrcamentoFile">📷 Adicionar foto</label>
+                                    <input type="file" id="fotosOrcamentoFile" accept="image/*" multiple class="prod-foto-input" data-acao-change="onFotosOrcamentoChange" data-args-change='[{"$":"this"}]'>
+                                    <button type="button" class="btn-foto-limpar" data-acao="limparFotosOrcamento">Limpar fotos</button>
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="resumo-grupo" open>
+                            <summary>💰 Cobrança</summary>
+                            <div class="resumo-grupo-body">
+                                <label class="resumo-label">Valor total cobrado do cliente</label>
+                                <input type="number" id="valorCliente" placeholder="0,00" data-acao-input="atualizarResumo">
+                            </div>
+                        </details>
+
+                        <div class="resumo-acoes">
+                            <button class="btn-green" onclick="enviarWhatsApp()">📱 WhatsApp</button>
+                            <button class="btn-primary" data-acao="limparResumo">🗑️ Limpar</button>
+                        </div>
+                    </div>

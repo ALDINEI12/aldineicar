@@ -1,0 +1,15 @@
+/* ---------- 12. Acabamento ---------- */
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+body .sidebar :where(button):focus-visible,
+body .bottom-nav :where(button):focus-visible { outline-color: #fff; }
+
+@media (min-width: 993px) {
+  body .side-nav { scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .vt-card { animation: none; opacity: 1; transform: none; }
+}

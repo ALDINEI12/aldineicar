@@ -1,0 +1,55 @@
+/* ===== FUNDO E TEXTO BASE ===== */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #appContainer {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+html[data-theme="dark"] .content,
+html[data-theme="dark"] .aba-container {
+  color: var(--ink) !important;
+}
+
+/* Títulos e textos — forçar contraste */
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .page-head h2,
+html[data-theme="dark"] .page-head-text h2,
+html[data-theme="dark"] .dash-hero-title,
+html[data-theme="dark"] .cal-mes-label,
+html[data-theme="dark"] #cal-dia-titulo,
+html[data-theme="dark"] .rf-sec-title,
+html[data-theme="dark"] .hist-nome,
+html[data-theme="dark"] .mat-nome,
+html[data-theme="dark"] .ag-nome,
+html[data-theme="dark"] .cliente-item strong,
+html[data-theme="dark"] .gasto-desc,
+html[data-theme="dark"] .admin-oficina-card strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] label,
+html[data-theme="dark"] span,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .dash-hero-sub,
+html[data-theme="dark"] .hist-meta,
+html[data-theme="dark"] .hist-data,
+html[data-theme="dark"] .hist-label,
+html[data-theme="dark"] .ag-sub,
+html[data-theme="dark"] .ag-hora,
+html[data-theme="dark"] .gasto-obs,
+html[data-theme="dark"] .gasto-data,
+html[data-theme="dark"] .grupo-hint,
+html[data-theme="dark"] .cal-empty,
+html[data-theme="dark"] .dash-empty,
+html[data-theme="dark"] .rf-hint,
+html[data-theme="dark"] .admin-oficina-meta,
+html[data-theme="dark"] .cal-resumo-sub,
+html[data-theme="dark"] .cal-kpi-label,
+html[data-theme="dark"] .dash-kpi-label,
+html[data-theme="dark"] .dash-kpi-sub,
+html[data-theme="dark"] .dash-st-lbl {
+  color: #cbd5e1 !important;
+}

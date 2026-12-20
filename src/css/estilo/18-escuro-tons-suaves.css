@@ -1,0 +1,19 @@
+/* Tons suaves (vermelho / laranja / amarelo) no modo escuro.
+   No modo claro estes elementos usam fundos claros (#fff5f5, #fff7ed, #fffbeb, #fff7f7);
+   no escuro viram o mesmo tom com transparência, para não aparecer uma "mancha" clara. */
+html[data-theme="dark"] .mat-icon-del,
+html[data-theme="dark"] .hist-btn-del,
+html[data-theme="dark"] .btn-foto-remover {
+  background: rgba(220, 38, 38, .14);
+}
+html[data-theme="dark"] .chip-alerta,
+html[data-theme="dark"] .agenda-btn-lembrar,
+html[data-theme="dark"] .dash-st-pend {
+  background: rgba(234, 88, 12, .14);
+}
+html[data-theme="dark"] .admin-kpi-warn {
+  background: rgba(245, 158, 11, .14);
+}
+html[data-theme="dark"] .admin-oficina-bloqueada {
+  background: rgba(220, 38, 38, .10) !important;
+}

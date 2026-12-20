@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#12151a">
+
+    <title>ALDINEICAR - Sistema Profissional</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <!-- Fontes (Barlow / Barlow Condensed) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+
+    <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
+    <link rel="stylesheet" href="{{CSS_ESTILO}}">
+    <link rel="stylesheet" href="{{CSS_TEMA}}">
+
+    <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="{{JS_APP}}"></script>
+</head>
+<body>
+
+   <!--@include partials/vitrine-publica.html-->
+
+<!--@include partials/modais/modal-orcamento-cliente.html-->
+
+<!--@include partials/modais/modal-compra-produto.html-->
+
+
+
+<!--@include partials/botao-resumo-flutuante.html-->
+
+    <!--@include partials/login.html-->
+    </div>
+
+
+    <div id="appContainer">
+        <!--@include partials/app/cabecalho.html-->
+
+        <div class="container">
+           <!--@include partials/app/menu-lateral.html-->
+
+            <div class="content">
+                <div class="top-actions" id="top-actions-materiais">
+                    <button class="btn-primary" data-acao="abrirModal">➕ Novo Material</button>
+                    <button class="btn-green" data-acao="salvarOrcamento">💾 Salvar Orçamento</button>
+                    <button class="btn-primary" data-acao="gerarPDFdoResumo">📄 Gerar PDF</button>
+                </div>
+
+                <div class="main-layout">
+                    <div class="aba-container">
+                        
+
+                                                <!-- ===== DASHBOARD ===== -->
+                        <!--@include partials/abas/dashboard.html-->
+
+<!-- ===== VENDAS ===== -->
+                        <!--@include partials/abas/vendas.html-->
+
+                        
+                                                                        <!--@include partials/abas/agenda.html-->
+
+                        <!--@include partials/modais/modal-novo-agendamento.html-->
+
+                        <!--@include partials/abas/materiais.html-->
+
+<!--@include partials/abas/pdfeditor.html-->
+
+                            <!--@include partials/app/conteudo-logistica-eletricista.html-->
+
+                        <!--@include partials/abas/clientes.html-->
+
+                                                                        <!--@include partials/abas/vitrine.html-->
+
+<!--@include partials/abas/loja.html-->
+
+                        <!-- Modal produto -->
+                        <!--@include partials/modais/modal-cadastro-produto.html-->
+
+<!--@include partials/abas/historico.html-->
+
+                        <!-- ===== GASTOS OFICINA ===== -->
+                        
+                        <!--@include partials/abas/admin.html-->
+<!--@include partials/abas/gastos.html-->
+
+                    </div>
+
+                    <!--@include partials/app/resumo-orcamento.html-->
+                </div>
+            </div> 
+        </div> 
+    </div>
+
+    <!--@include partials/modais/modal-material.html-->
+
+    <!--@include partials/modais/modal-oficina.html-->
+
+    <input type="hidden" id="editandoId">
+
+    <!--@include partials/modais/modal-confirmar.html-->
+
+
+
+<!-- ===== SUBTELA RESUMO FINANCEIRO (swipe) ===== -->
+<!--@include partials/resumo-financeiro.html-->
+
+<!-- Bottom Navigation (mobile app style) -->
+<!--@include partials/navegacao-inferior.html-->
+<!--@include partials/menu-mais.html-->
+
+
+</body>
+
+</html>

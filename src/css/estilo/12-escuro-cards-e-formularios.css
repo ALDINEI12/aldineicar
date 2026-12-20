@@ -1,0 +1,56 @@
+/* ===== CARDS ===== */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .mat-card,
+html[data-theme="dark"] .grupo-card,
+html[data-theme="dark"] details.grupo-card,
+html[data-theme="dark"] .cliente-item,
+html[data-theme="dark"] .hist-card,
+html[data-theme="dark"] .agenda-card,
+html[data-theme="dark"] .gasto-item,
+html[data-theme="dark"] .admin-oficina-card,
+html[data-theme="dark"] .dash-chart-card,
+html[data-theme="dark"] .dash-patio-card,
+html[data-theme="dark"] .dash-agenda-card,
+html[data-theme="dark"] .dash-kpi,
+html[data-theme="dark"] .dash-st,
+html[data-theme="dark"] .cidade-pasta,
+html[data-theme="dark"] .rf-sheet,
+html[data-theme="dark"] .rf-kpi,
+html[data-theme="dark"] .menu-mais-panel,
+html[data-theme="dark"] .cal-wrap,
+html[data-theme="dark"] .cal-empty-card,
+html[data-theme="dark"] .ag-item-main,
+html[data-theme="dark"] .ag-item,
+html[data-theme="dark"] .servico-admin-item,
+html[data-theme="dark"] .loja-link-box,
+html[data-theme="dark"] .resumo {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .grupo-card-head,
+html[data-theme="dark"] .grupo-card-summary,
+html[data-theme="dark"] summary.grupo-card-summary,
+html[data-theme="dark"] .grupo-card > summary {
+  background: #111827 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .grupo-card-body {
+  background: var(--surface) !important;
+  color: #f1f5f9 !important;
+}
+
+/* ===== FORMULÁRIOS ===== */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: var(--line-2) !important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1 !important;
+}

@@ -1,0 +1,30 @@
+/* ---------- 6. Botões ---------- */
+body .top-actions button { border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; }
+body .top-actions button:active { transform: none; filter: brightness(.94); }
+
+body .btn-primary {
+  background: var(--brand);
+  box-shadow: none;
+}
+body .btn-primary:hover { background: var(--brand-2); filter: none; }
+body .btn-green {
+  background: var(--ok);
+  box-shadow: none;
+}
+body .btn-green:hover { background: #0b7350; filter: none; }
+
+body .chip-periodo,
+body .chip-refresh,
+body .chip-alerta {
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+body .chip-periodo:hover,
+body .chip-periodo.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+html[data-theme="dark"] body .chip-periodo.active { background: var(--brand); border-color: var(--brand); color: #fff; }

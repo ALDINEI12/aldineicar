@@ -1,0 +1,36 @@
+/* ===== PASTAS CIDADE ===== */
+html[data-theme="dark"] .cidade-pasta-head {
+  background: linear-gradient(180deg, #1e293b, #0f172a) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .cidade-pasta-head.aberta {
+  background: linear-gradient(180deg, #3b1d0f, #1c1209) !important;
+}
+html[data-theme="dark"] .cidade-pasta-body {
+  background: #111827 !important;
+}
+html[data-theme="dark"] .cidade-pasta-nome {
+  color: #ffffff !important;
+}
+
+/* ===== DASHBOARD NÚMEROS ===== */
+html[data-theme="dark"] .dash-st-num,
+html[data-theme="dark"] .dash-kpi-value,
+html[data-theme="dark"] .rf-kpi strong,
+html[data-theme="dark"] .rf-hero-valor {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .dash-table th {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .dash-table td {
+  color: #f1f5f9 !important;
+  border-color: var(--line) !important;
+}
+html[data-theme="dark"] .dash-ag-item {
+  background: #243044 !important;
+  color: #ffffff !important;
+  border-color: var(--line) !important;
+}

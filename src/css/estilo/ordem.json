@@ -1,0 +1,20 @@
+[
+ "01-reset-e-estrutura.css",
+ "02-componentes-e-orcamento.css",
+ "03-clientes-historico-e-agenda.css",
+ "04-modais-login-menu-e-fotos.css",
+ "05-vitrine-publica.css",
+ "06-calendario-gastos-e-admin.css",
+ "07-dashboard-mobile.css",
+ "08-resumo-financeiro.css",
+ "09-desktop-menu-e-layout.css",
+ "10-escuro-variaveis.css",
+ "11-escuro-base-e-titulos.css",
+ "12-escuro-cards-e-formularios.css",
+ "13-escuro-botoes.css",
+ "14-escuro-materiais-e-resumo.css",
+ "15-escuro-agenda-e-vitrine.css",
+ "16-escuro-pastas-e-dashboard.css",
+ "17-escuro-modais-resumo-e-gastos.css",
+ "18-escuro-tons-suaves.css"
+]

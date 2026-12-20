@@ -1,0 +1,56 @@
+/* ---------- 5. Barra inferior e folha "mais" (celular) ---------- */
+@media (max-width: 992px) {
+  body .bottom-nav,
+  body #bottom-nav.bottom-nav {
+    background: var(--chrome) !important;
+    border-top: 1px solid var(--chrome-line);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  body .bn-scroll { padding: 0 6px; gap: 2px; }
+  body .bn-item {
+    min-width: 66px;
+    border-radius: var(--radius-sm);
+    color: var(--chrome-muted);
+  }
+  body .bn-item .bn-icon { font-size: 21px; }
+  body .bn-item .bn-label {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+  body .bn-item.active {
+    color: #fff;
+    background: rgba(255, 255, 255, .07);
+  }
+  body .bn-item.active .bn-icon { transform: none; }
+  /* faixa vermelha no topo do item ativo */
+  body .bn-item.active::after {
+    top: 0;
+    width: 30px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--brand);
+  }
+  body .bn-item.bn-sair { color: #fda4a4; }
+
+  body #btn-resumo-flutuante {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--brand);
+    box-shadow: var(--shadow-lg);
+  }
+}
+body .menu-mais-panel { border-radius: 16px 16px 0 0; box-shadow: var(--shadow-lg); }
+body .menu-mais-handle { background: var(--line-2); }
+body .menu-mais-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+body .menu-mais-panel button { border-radius: var(--radius-sm); font-size: 16px; font-weight: 600; }
+body .menu-mais-sair { border-top-color: var(--line) !important; }

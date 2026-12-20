@@ -1,0 +1,33 @@
+/* ---------- 2. Base e tipografia ---------- */
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+@media (min-width: 993px) {
+  body { background: var(--bg) !important; }
+  html[data-theme="dark"] body { background: var(--bg) !important; }
+}
+button, input, select, textarea { font-family: inherit; }
+body :where(h1, h2, h3) { letter-spacing: 0; }
+
+body .page-head h2,
+body .page-head-text h2,
+body .aba-container > h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+@media (max-width: 992px) {
+  body .page-head h2,
+  body .page-head-text h2,
+  body .aba-container > h2 { font-size: 28px; }
+}
+
+/* números alinhados em tabelas, totais e KPIs */
+body .dash-table td, body .dash-kpi-value, body .resumo-total-item strong,
+body .hf-valor, body .vt-card-price { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,33 @@
+<div id="aba-gastos" style="display:none;">
+                        <div class="gst-topo">
+                            <h2>💸 Gastos</h2>
+                            <button type="button" class="btn-page-action" data-acao="gstAbrirForm" data-args='[true]'>＋ Nova despesa</button>
+                        </div>
+                        <div class="gst-mes">
+                            <button type="button" class="gst-mes-btn" data-acao="gstMudarMes" data-args='[-1]' aria-label="Mês anterior">‹</button>
+                            <input type="month" id="gastosFiltroMes" data-acao-change="onFiltroMesGastosChange">
+                            <button type="button" class="gst-mes-btn" data-acao="gstMudarMes" data-args='[1]' aria-label="Próximo mês">›</button>
+                            <span id="gastosContagemMes" class="gst-mes-cont">—</span>
+                            <strong id="gastosTotalMes" style="display:none">R$ 0,00</strong>
+                        </div>
+                        <div id="gstResumo"></div>
+                        <div id="gstFixasBox"></div>
+                        <div id="lista-gastos-oficina"></div>
+
+                        <div id="gst-form-fundo" style="display:none" data-acao="gstFecharForm"></div>
+                        <div id="gst-form-card" style="display:none">
+                            <div class="gst-form-top"><b id="gst-form-titulo">＋ Nova despesa</b><button type="button" class="gst-x" data-acao="gstFecharForm" aria-label="Fechar">✕</button></div>
+                            <input type="hidden" id="gastoEditId" value="">
+                            <div class="gst-form-grid">
+                                <div><label class="gst-lab" for="gastoData">Data *</label><input type="date" id="gastoData" class="gst-in"></div>
+                                <div><label class="gst-lab" for="gastoValor">Valor (R$) *</label><input type="number" id="gastoValor" class="gst-in" step="0.01" min="0" placeholder="0,00" inputmode="decimal"></div>
+                                <div class="full"><label class="gst-lab" for="gastoCategoria">Categoria</label><select id="gastoCategoria" class="gst-in"></select></div>
+                                <div class="full"><label class="gst-lab" for="gastoDescricao">Descrição *</label><input type="text" id="gastoDescricao" class="gst-in" placeholder="Ex: Conta de luz julho"></div>
+                                <div class="full"><label class="gst-lab" for="gastoObs">Observação (opcional)</label><input type="text" id="gastoObs" class="gst-in" placeholder="Detalhe extra..."></div>
+                            </div>
+                            <div class="gst-form-btns">
+                                <button type="button" class="btn-loja-prim" id="btnSalvarGasto" data-acao="salvarGastoOficina">＋ Adicionar despesa</button>
+                                <button type="button" class="btn-loja-sec" id="btnCancelarEditGasto" style="display:none;" data-acao="cancelarEdicaoGasto">Cancelar edição</button>
+                            </div>
+                        </div>
+                    </div>

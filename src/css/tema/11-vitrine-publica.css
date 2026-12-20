@@ -1,0 +1,58 @@
+/* ---------- 11. Vitrine pública (visão do cliente) ---------- */
+body .vt-header { background: rgba(10, 12, 15, .92); border-bottom: 1px solid var(--chrome-line); }
+body .vt-logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+body .vt-badge { border-radius: var(--radius-xs); font-size: 11px; font-weight: 600; background: var(--chrome-2); }
+
+body .vt-btn-agenda {
+  background: var(--brand);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+body .vt-btn-outline { border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; }
+
+body .vt-hero-inner {
+  background: var(--chrome-2);
+  border: 1px solid var(--chrome-line);
+  border-left: 5px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+body .vt-hero h1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+body .vt-hero p { font-size: 15px; }
+@media (min-width: 720px) {
+  body .vt-hero h1 { font-size: 46px; }
+}
+body .vt-section-head h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+
+body .vt-chip { border-radius: var(--radius-xs); font-size: 13px; font-weight: 600; }
+body .vt-chip.active { background: var(--brand); border-color: var(--brand); box-shadow: none; }
+
+body .vt-card {
+  border-radius: var(--radius);
+  background: var(--chrome-2);
+  border: 1px solid var(--chrome-line);
+  box-shadow: none;
+}
+body .vt-card-cat {
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body .vt-card-title { font-size: 16px; font-weight: 700; letter-spacing: 0; }
+body .vt-card-price { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: 0; }
+body .vt-tab { font-weight: 600; }

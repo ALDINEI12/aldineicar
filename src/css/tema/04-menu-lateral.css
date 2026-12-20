@@ -1,0 +1,83 @@
+/* ---------- 4. Menu lateral (PC) ---------- */
+@media (min-width: 993px) {
+  body .sidebar,
+  body aside.sidebar {
+    background: var(--chrome) !important;
+    background-image: none !important;
+    border-right: 1px solid var(--chrome-line);
+  }
+  body .side-brand { padding: 20px 18px 16px; border-bottom: 1px solid var(--chrome-line); }
+  body .side-brand-mark {
+    border-radius: var(--radius-sm);
+    background: var(--brand);
+    box-shadow: none;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  body .side-brand-txt strong { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: .3px; color: var(--chrome-ink); }
+  body .side-brand-txt span { color: var(--chrome-muted); font-size: 12px; font-weight: 500; }
+
+  body .side-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--chrome-muted) !important;
+    padding: 0 12px !important;
+    margin: 0 0 4px !important;
+  }
+  body .side-group { margin-bottom: 14px; }
+
+  body .sidebar button.side-item,
+  body .sidebar .side-item {
+    position: relative;
+    border-radius: var(--radius-sm) !important;
+    padding: 10px 12px 10px 14px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: var(--chrome-muted) !important;
+  }
+  body .sidebar .side-item .side-ico {
+    background: transparent;
+    width: 26px;
+    height: 26px;
+    font-size: 17px;
+    border-radius: 0;
+  }
+  body .sidebar .side-item:hover {
+    background: rgba(255, 255, 255, .06) !important;
+    color: #fff !important;
+  }
+  /* item ativo: faixa vermelha na lateral, como marcação de vaga no chão */
+  body .sidebar .side-item.active {
+    background: rgba(255, 255, 255, .08) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+  }
+  body .sidebar .side-item.active::before {
+    left: 0; top: 7px; bottom: 7px;
+    width: 4px;
+    border-radius: 0 3px 3px 0;
+    background: var(--brand);
+  }
+  body .sidebar .side-item.active .side-ico { background: transparent; }
+  body .sidebar .side-item-muted { color: var(--chrome-muted) !important; }
+
+  body .side-foot { border-top: 1px solid var(--chrome-line); }
+  body .sidebar .btn-logout,
+  body .sidebar .side-logout {
+    background: transparent !important;
+    border: 1px solid var(--chrome-line) !important;
+    color: #fda4a4 !important;
+    font-weight: 600 !important;
+    border-radius: var(--radius-sm) !important;
+  }
+  body .sidebar .btn-logout:hover,
+  body .sidebar .side-logout:hover {
+    background: rgba(220, 38, 38, .14) !important;
+    color: #fff !important;
+  }
+}

@@ -1,0 +1,16 @@
+<div id="menu-mais-sheet" class="menu-mais-sheet" style="display:none;">
+    <div class="menu-mais-backdrop" onclick="toggleMenuMais()"></div>
+    <div class="menu-mais-panel">
+        <div class="menu-mais-handle"></div>
+        <p class="menu-mais-title">Mais opções</p>
+        <button type="button" onclick="mostrarAba('pdfeditor');toggleMenuMais();"><span>📝</span> Editor de PDF</button>
+        <button type="button" onclick="mostrarAba('clientes');toggleMenuMais();"><span>👤</span> Clientes</button>
+        <button type="button" onclick="mostrarAba('historico');toggleMenuMais();"><span>📋</span> Serviços</button>
+        <button type="button" onclick="mostrarAba('vendas');toggleMenuMais();"><span>💰</span> Vendas</button>
+        <button type="button" onclick="mostrarAba('gastos');toggleMenuMais();"><span>💸</span> Gastos Oficina</button>
+        <button type="button" onclick="mostrarAba('vitrine');toggleMenuMais();"><span>🌐</span> Vitrine</button>
+        <button type="button" onclick="alternarTemaApp();toggleMenuMais();"><span>🎨</span> Tema claro/escuro</button>
+        <button type="button" onclick="abrirModalOficina();toggleMenuMais();"><span>⚙️</span> Configurar Oficina</button>
+        <button type="button" class="menu-mais-sair" onclick="handleLogout();toggleMenuMais();"><span>🚪</span> Sair</button>
+    </div>
+</div>

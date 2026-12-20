@@ -1,0 +1,28 @@
+/* ################################################################
+   MODO ESCURO v80 — sistema completo
+   Estratégia: variáveis + overrides de alta prioridade
+   Texto sempre claro (#f8fafc / #ffffff)
+   ################################################################ */
+
+html[data-theme="dark"] {
+  --bg: #0a0e17;
+  --bg-2: #111827;
+  --surface: #1c2536;
+  --ink: #ffffff;
+  --ink-2: #f1f5f9;
+  --muted: #cbd5e1;
+  --muted-2: #94a3b8;
+  --line: #2a364a;
+  --line-2: #3b4c66;
+  --brand: #f87171;
+  --brand-2: #ef4444;
+  --brand-soft: rgba(248, 113, 113, 0.18);
+  --ok: #4ade80;
+  --ok-soft: rgba(74, 222, 128, 0.16);
+  --warn: #fbbf24;
+  --info: #60a5fa;
+  --shadow: 0 1px 3px rgba(0,0,0,.5), 0 12px 36px rgba(0,0,0,.4);
+  --shadow-md: 0 6px 20px rgba(0,0,0,.45);
+  --shadow-lg: 0 22px 56px rgba(0,0,0,.55);
+  color-scheme: dark;
+}

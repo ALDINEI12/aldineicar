@@ -1,0 +1,46 @@
+<nav id="bottom-nav" class="bottom-nav" aria-label="Menu principal">
+    <div class="bn-scroll" id="bn-scroll">
+        <button type="button" class="bn-item active" data-aba="dashboard" onclick="mostrarAba('dashboard')">
+            <span class="bn-icon">📊</span><span class="bn-label">Início</span>
+        </button>
+        <button type="button" class="bn-item only-leilao" data-aba="leilao" onclick="mostrarAba('leilao')">
+            <span class="bn-icon">🔨</span><span class="bn-label">Leilões</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="materiais" onclick="mostrarAba('materiais')">
+            <span class="bn-icon">📦</span><span class="bn-label">Materiais</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="agenda" onclick="mostrarAba('agenda')">
+            <span class="bn-icon">📅</span><span class="bn-label">Agenda</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="loja" onclick="mostrarAba('loja')">
+            <span class="bn-icon">🛒</span><span class="bn-label">Loja</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="pdfeditor" onclick="mostrarAba('pdfeditor')">
+            <span class="bn-icon">📝</span><span class="bn-label">PDF</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="clientes" onclick="mostrarAba('clientes')">
+            <span class="bn-icon">👤</span><span class="bn-label">Clientes</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="historico" onclick="mostrarAba('historico')">
+            <span class="bn-icon">📋</span><span class="bn-label">Serviços</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="vendas" onclick="mostrarAba('vendas')">
+            <span class="bn-icon">💰</span><span class="bn-label">Vendas</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="gastos" onclick="mostrarAba('gastos')">
+            <span class="bn-icon">💸</span><span class="bn-label">Gastos</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="vitrine" onclick="mostrarAba('vitrine')">
+            <span class="bn-icon">🌐</span><span class="bn-label">Vitrine</span>
+        </button>
+        <button type="button" class="bn-item side-hidden" id="btn-admin-nav" data-aba="admin" onclick="mostrarAba('admin')" style="display:none !important;">
+            <span class="bn-icon">👑</span><span class="bn-label">Admin</span>
+        </button>
+        <button type="button" class="bn-item" data-aba="config" onclick="abrirModalOficina()">
+            <span class="bn-icon">⚙️</span><span class="bn-label">Config</span>
+        </button>
+        <button type="button" class="bn-item bn-sair" data-aba="sair" onclick="handleLogout()">
+            <span class="bn-icon">🚪</span><span class="bn-label">Sair</span>
+        </button>
+    </div>
+</nav>

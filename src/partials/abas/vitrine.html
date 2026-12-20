@@ -1,0 +1,62 @@
+<div id="aba-vitrine" style="display:none;">
+                            <div class="page-head">
+                                <div class="page-head-text"><h2>🌐 Vitrine</h2></div>
+                                <button type="button" class="btn-page-action" data-acao="abrirVitrinePublica">Abrir pública</button>
+                            </div>
+
+                            <div class="grupo-card" id="card-link-vitrine">
+                                <div class="grupo-card-head">
+                                    <span>🔗 Vitrine pública</span>
+                                    <span id="badge-vitrine-status" class="badge-vitrine-on">Aberta</span>
+                                </div>
+                                <div class="grupo-card-body">
+                                    <p id="texto-link-vitrine" class="loja-link-box">Carregando...</p>
+                                    <div class="loja-vitrine-acoes">
+                                        <button type="button" class="btn-loja-prim" data-acao="copiarLinkVitrine">📋 Copiar link</button>
+                                        <button type="button" class="btn-loja-sec" data-acao="abrirVitrinePublica">🌐 Abrir</button>
+                                        <button type="button" class="btn-loja-toggle" id="btn-toggle-vitrine" data-acao="alternarVitrineAberta">⏸ Fechar vitrine</button>
+                                    </div>
+                                    <p class="grupo-hint" style="margin-top:8px;margin-bottom:0;">Compartilhe o link com clientes. Use o botão para abrir ou pausar a vitrine.</p>
+                                </div>
+                            </div>
+
+                            <details class="grupo-card">
+                                <summary class="grupo-card-summary">✏️ Textos da vitrine</summary>
+                                <div class="grupo-card-body">
+                                    <label class="loja-label">Título principal</label>
+                                    <input type="text" id="vitrineHeroTitulo" placeholder="Peças e serviços para o seu veículo" style="width:100%;margin-bottom:10px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);">
+                                    <label class="loja-label">Subtítulo</label>
+                                    <textarea id="vitrineHeroSub" placeholder="Escolha um produto ou agende um atendimento..." style="width:100%;height:64px;margin-bottom:10px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);resize:none;"></textarea>
+                                    <button type="button" class="btn-loja-prim" data-acao="salvarTextosVitrine">💾 Salvar textos da vitrine</button>
+                                    <p class="grupo-hint" style="margin-top:8px;margin-bottom:0;">Aparece na página pública do cliente. Toque para expandir/recolher.</p>
+                                </div>
+                            </details>
+
+                            <details class="grupo-card" open>
+                                <summary class="grupo-card-summary">🔧 Serviços da vitrine (com preços)</summary>
+                                <div class="grupo-card-body">
+                                    <p class="grupo-hint" style="margin-top:0;">O cliente escolhe um destes serviços ao agendar. Você recebe o serviço + valor no agendamento. Adicione uma foto da galeria para destacar na vitrine.</p>
+                                    <div id="lista-servicos-vitrine-admin" class="servicos-admin-lista"></div>
+                                    <label class="loja-label">Foto do serviço (galeria)</label>
+                                    <input type="hidden" id="servVitrineEditIdx" value="">
+                                    <input type="hidden" id="servVitrineFoto" value="">
+                                    <div class="serv-foto-box">
+                                        <div id="servVitrineFotoPreview" class="serv-foto-preview" data-acao="@clicar" data-args='["servVitrineFotoFile"]'>📷 Toque para escolher da galeria</div>
+                                        <input type="file" id="servVitrineFotoFile" accept="image/*" class="prod-foto-input" data-acao-change="onServVitrineFotoChange" data-args-change='[{"$":"this"}]'>
+                                        <div class="prod-foto-acoes" style="margin-top:8px;">
+                                            <label for="servVitrineFotoFile" class="btn-foto-escolher">📁 Escolher foto</label>
+                                            <button type="button" class="btn-foto-remover" data-acao="limparFotoServicoVitrine">Remover</button>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="servVitrineNome" placeholder="Nome do serviço (ex: Polimento técnico)" style="width:100%;margin:10px 0 8px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);">
+                                    <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                                        <input type="number" id="servVitrinePreco" step="0.01" placeholder="Preço R$" style="flex:1;min-width:110px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);">
+                                        <input type="text" id="servVitrineDesc" placeholder="Descrição curta (opcional)" style="flex:2;min-width:140px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);">
+                                    </div>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <button type="button" class="btn-loja-prim" id="btnSalvarServicoVitrine" data-acao="adicionarServicoVitrine">＋ Adicionar serviço</button>
+                                        <button type="button" class="btn-loja-sec" id="btnCancelarEditServico" style="display:none;" data-acao="cancelarEdicaoServicoVitrine">Cancelar edição</button>
+                                    </div>
+                                </div>
+                            </details>
+</div>

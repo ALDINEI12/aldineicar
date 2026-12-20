@@ -1,0 +1,77 @@
+/* ===== BOTÕES ===== */
+html[data-theme="dark"] button {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .btn-page-action,
+html[data-theme="dark"] .btn-loja-prim,
+html[data-theme="dark"] .btn-plus,
+html[data-theme="dark"] .hist-btn-carregar-mais {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+}
+html[data-theme="dark"] .btn-green,
+html[data-theme="dark"] .agenda-btn-ok {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .btn-page-secondary,
+html[data-theme="dark"] .btn-loja-sec,
+html[data-theme="dark"] .btn-loja-toggle,
+html[data-theme="dark"] .btn-cat-add,
+html[data-theme="dark"] .btn-minus,
+html[data-theme="dark"] .mat-icon-btn,
+html[data-theme="dark"] .cal-chip,
+html[data-theme="dark"] .cal-nav-btn,
+html[data-theme="dark"] .dash-qa,
+html[data-theme="dark"] .dash-tab,
+html[data-theme="dark"] .dash-link,
+html[data-theme="dark"] .dash-ag-nav-btn,
+html[data-theme="dark"] .chip-periodo,
+html[data-theme="dark"] .rf-chip,
+html[data-theme="dark"] .rf-btn-sec,
+html[data-theme="dark"] .rf-btn-ghost,
+html[data-theme="dark"] .rf-dot,
+html[data-theme="dark"] .agenda-chip,
+html[data-theme="dark"] .categorias-materiais button,
+html[data-theme="dark"] #botoesCategorias button,
+html[data-theme="dark"] #botoesCategoriasLoja button,
+html[data-theme="dark"] .cat-loja-chip {
+  background: #243044 !important;
+  color: #ffffff !important;
+  border: 1px solid var(--line-2) !important;
+}
+html[data-theme="dark"] .chip-periodo.active,
+html[data-theme="dark"] .dash-tab.active,
+html[data-theme="dark"] .rf-chip.active,
+html[data-theme="dark"] .rf-dot.active,
+html[data-theme="dark"] .agenda-chip.active,
+html[data-theme="dark"] .categorias-materiais button.active,
+html[data-theme="dark"] #botoesCategorias button.active,
+html[data-theme="dark"] #botoesCategoriasLoja button.active,
+html[data-theme="dark"] .cat-loja-chip.active,
+html[data-theme="dark"] .cat-loja-chip.is-active,
+html[data-theme="dark"] .side-item.active {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+}
+html[data-theme="dark"] .bn-item {
+  background: transparent !important;
+  color: #94a3b8 !important;
+  border: none !important;
+}
+html[data-theme="dark"] .bn-item.active {
+  background: rgba(220,38,38,.25) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .side-item {
+  color: #e2e8f0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+html[data-theme="dark"] .side-item.active {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: #ffffff !important;
+}

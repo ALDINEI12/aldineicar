@@ -1,0 +1,67 @@
+/* ==========================================================================
+   ALDINEICAR — tema v93 ("chão de oficina")
+   Camada de estilo carregada DEPOIS de style.min.css. Para voltar ao visual
+   antigo, basta remover o <link> deste arquivo no index.html.
+
+   Ideia: cromo escuro de asfalto (cabeçalho, menu), conteúdo em cinza
+   concreto com cartões planos, tipografia condensada de placa/ordem de
+   serviço nos títulos e números, e o vermelho da marca usado só onde
+   importa: item ativo, botão principal e foco.
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --font: "Barlow", "Bahnschrift", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+
+  --bg: #e5e7ea;
+  --bg-2: #eef0f2;
+  --surface: #ffffff;
+  --ink: #13161b;
+  --ink-2: #262b33;
+  --muted: #59616c;
+  --muted-2: #8a919b;
+  --line: #d5d9de;
+  --line-2: #bcc3cc;
+  --brand: #dc2626;
+  --brand-2: #b91c1c;
+  --brand-soft: rgba(220, 38, 38, .10);
+  --ok: #0f8a5f;
+  --ok-soft: #e4f4ec;
+  --warn: #c77d00;
+  --info: #1f5fbf;
+
+  /* cromo (cabeçalho, menu lateral, barra inferior) */
+  --chrome: #12151a;
+  --chrome-2: #1a1e25;
+  --chrome-line: rgba(255, 255, 255, .08);
+  --chrome-ink: #eceef2;
+  --chrome-muted: #939ba7;
+
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --shadow: 0 1px 0 rgba(19, 22, 27, .04), 0 1px 3px rgba(19, 22, 27, .07);
+  --shadow-md: 0 2px 10px rgba(19, 22, 27, .10);
+  --shadow-lg: 0 14px 36px rgba(19, 22, 27, .20);
+  --nav-h: 66px;
+  --header-h: 60px;
+  --ring: 0 0 0 3px rgba(220, 38, 38, .28);
+}
+
+html[data-theme="dark"] {
+  --bg: #0e1013;
+  --bg-2: #14171c;
+  --surface: #1a1e25;
+  --ink: #f4f5f7;
+  --ink-2: #e6e8ec;
+  --muted: #b3bac4;
+  --muted-2: #8a919b;
+  --line: #2a303a;
+  --line-2: #3a424e;
+  --chrome: #0a0c0f;
+  --chrome-2: #14171c;
+  --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .5);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, .6);
+}

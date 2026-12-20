@@ -1,0 +1,45 @@
+<div id="modal-cadastro-produto" class="modal" style="display:none;">
+                            <div class="modal-content" style="background:#fff;color:var(--ink);max-width:460px;border:1px solid #e2e8f0;">
+                                <h3 id="titulo-modal-produto" style="margin:0 0 14px;font-size:17px;font-weight:800;color:var(--ink);">Novo Produto</h3>
+                                <input type="hidden" id="editandoId">
+
+                                <label class="loja-label">Categoria *</label>
+                                <div style="display:flex;gap:8px;margin-bottom:12px;">
+                                    <select id="prodCategoria" style="flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);"></select>
+                                    <button type="button" data-acao="promptNovaCategoriaLoja" data-args='[true]' style="padding:10px 12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;">＋ Nova</button>
+                                </div>
+
+                                <label class="loja-label">Foto do produto</label>
+                                <input type="hidden" id="prodImgUrl" value="">
+                                <div class="prod-foto-box">
+                                    <div id="prodImgPreview" class="prod-foto-preview" data-acao="@clicar" data-args='["prodImgFile"]'>📷 Toque para escolher da galeria</div>
+                                    <input type="file" id="prodImgFile" accept="image/*" class="prod-foto-input" data-acao-change="onProdImgFileChange" data-args-change='[{"$":"this"}]'>
+                                    <div class="prod-foto-acoes">
+                                        <label for="prodImgFile" class="btn-foto-escolher">📁 Escolher foto</label>
+                                        <button type="button" class="btn-foto-remover" data-acao="limparFotoProduto">Remover</button>
+                                    </div>
+                                </div>
+
+                                <label class="loja-label">Nome do produto *</label>
+                                <input type="text" id="prodNome" placeholder="Ex: Pastilha de freio" style="width:100%;margin-bottom:12px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);">
+
+                                <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+                                    <div style="flex:1;min-width:120px;">
+                                        <label class="loja-label">Preço (R$) *</label>
+                                        <input type="number" id="prodPreco" step="0.01" placeholder="0,00" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);">
+                                    </div>
+                                    <div style="flex:1;min-width:100px;">
+                                        <label class="loja-label">Estoque</label>
+                                        <input type="number" id="prodEstoque" placeholder="0" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);">
+                                    </div>
+                                </div>
+
+                                <label class="loja-label">Descrição</label>
+                                <textarea id="prodDesc" placeholder="Detalhes..." style="width:100%;height:70px;margin-bottom:16px;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:var(--bg-2);color:var(--ink);resize:none;"></textarea>
+
+                                <div style="display:flex;gap:10px;">
+                                    <button type="button" data-acao="salvarProdutoLoja" style="flex:2;padding:12px;background:#10b981;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Salvar</button>
+                                    <button type="button" data-acao="fecharModalProduto" style="flex:1;padding:12px;background:var(--bg-2);color:var(--muted);border:1px solid #e2e8f0;border-radius:8px;font-weight:600;cursor:pointer;">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>

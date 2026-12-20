@@ -1,0 +1,14 @@
+{
+  "name": "aldineicar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ALDINEICAR - sistema de gestão para oficinas (PWA + Supabase)",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:debug": "node build.mjs --debug",
+    "serve": "node build.mjs && npx --yes serve dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

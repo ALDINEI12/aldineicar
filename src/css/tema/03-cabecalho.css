@@ -1,0 +1,55 @@
+/* ---------- 3. Cabeçalho do app ---------- */
+body #appContainer > header {
+  background: var(--chrome);
+  border-bottom: 1px solid var(--chrome-line);
+  box-shadow: none;
+}
+@media (min-width: 993px) {
+  body #appContainer > header {
+    background: var(--chrome);
+    border-bottom: 1px solid var(--chrome-line);
+    box-shadow: none;
+  }
+}
+body .logo-img { height: 34px; }
+body #headerTextoFallback { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+
+body #appContainer > header .search {
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--chrome-line);
+  font-size: 15px;
+  padding: 10px 14px;
+}
+body #appContainer > header .search:focus {
+  border-color: var(--brand);
+  background: rgba(255, 255, 255, .10);
+  box-shadow: var(--ring);
+}
+body #statusRedeBadge {
+  border-radius: var(--radius-xs) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 5px 10px !important;
+  box-shadow: none !important;
+}
+
+/* celular: cabeçalho enxuto, sai da tela ao rolar (sobra mais espaço para o conteúdo) */
+@media (max-width: 992px) {
+  body #appContainer > header {
+    position: static;
+    padding: 10px 14px 12px;
+    gap: 10px;
+    align-items: stretch;
+  }
+  body #appContainer > header > div:first-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+  body #appContainer > header .logo-container { justify-content: flex-start; }
+  body #appContainer > header .search {
+    width: 100%;
+    height: 42px;
+    font-size: 16px;
+  }
+}

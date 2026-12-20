@@ -1,0 +1,77 @@
+<div id="aba-agenda" style="display:none;">
+                            <div class="page-head">
+                                <div class="page-head-text"><h2>📅 Agenda</h2></div>
+                                <div class="page-head-actions">
+                                    <button type="button" class="btn-page-action btn-page-secondary" data-acao="togglePainelBloqueio">🚫 Bloqueio</button>
+                                    <button type="button" class="btn-page-action" data-acao="abrirModalNovoAgendamento">＋ Novo</button>
+                                </div>
+                            </div>
+
+                            <div id="painel-bloqueio-agenda" class="painel-bloqueio-agenda" style="display:none;">
+                                <details class="grupo-card" id="painel-disponibilidade-wrap" open>
+                                <summary class="grupo-card-summary">🚫 Bloqueio de agenda</summary>
+                                <div class="grupo-card-body" id="painel-disponibilidade">
+                                    <div id="painel-disp-conteudo">
+                                        <p class="grupo-hint">Defina dias/horários de atendimento e bloqueie datas. O cliente só vê horários livres.</p>
+                                        <p class="grupo-label">Dias da semana</p>
+                                        <div id="disp-dias-semana" class="disp-chips"></div>
+                                        <p class="grupo-label">Horários</p>
+                                        <div id="disp-horarios" class="disp-chips"></div>
+                                        <p class="grupo-label">Bloquear data</p>
+                                        <div class="disp-bloquear-row">
+                                            <input type="date" id="disp-data-bloquear">
+                                            <button type="button" data-acao="bloquearDataDisponibilidade" class="btn-bloq">Bloquear</button>
+                                            <button type="button" data-acao="salvarDisponibilidadeAgenda" class="btn-salvar-disp">💾 Salvar</button>
+                                        </div>
+                                        <div id="disp-lista-bloqueados" class="disp-bloqueados"></div>
+                                    </div>
+                                </div>
+                            </details>
+                            </div>
+
+                            <!-- Navegação do mês -->
+                            <div class="cal-toolbar">
+                                <div class="cal-nav">
+                                    <button type="button" class="cal-nav-btn" data-acao="calMudarMes" data-args='[-1]' aria-label="Mês anterior">‹</button>
+                                    <h3 id="cal-mes-label" class="cal-mes-label">—</h3>
+                                    <button type="button" class="cal-nav-btn" data-acao="calMudarMes" data-args='[1]' aria-label="Próximo mês">›</button>
+                                </div>
+                                <div class="cal-toolbar-actions">
+                                    <button type="button" class="cal-chip" data-acao="calIrHoje">Hoje</button>
+                                    <button type="button" class="cal-chip cal-chip-refresh" data-acao="renderAgenda" title="Atualizar">🔄</button>
+                                </div>
+                            </div>
+
+                            <!-- Resumo do mês -->
+                            <div class="cal-resumo" id="agenda-resumo-contadores">
+                                <div class="cal-resumo-head">
+                                    <strong>Resumo da agenda</strong>
+                                    <span class="cal-resumo-sub">Total dos serviços do mês visualizado, separado por status</span>
+                                </div>
+                                <div class="cal-resumo-grid">
+                                    <div class="cal-kpi"><span class="cal-kpi-label">Total</span><span class="cal-kpi-val" id="cal-kpi-total">0</span></div>
+                                    <div class="cal-kpi cal-kpi-pend"><span class="cal-kpi-label">Pendentes</span><span class="cal-kpi-val" id="cal-kpi-pend">0</span></div>
+                                    <div class="cal-kpi cal-kpi-ok"><span class="cal-kpi-label">Concluídos</span><span class="cal-kpi-val" id="cal-kpi-conc">0</span></div>
+                                    <div class="cal-kpi cal-kpi-cancel"><span class="cal-kpi-label">Cancelados</span><span class="cal-kpi-val" id="cal-kpi-canc">0</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Grade do calendário -->
+                            <div class="cal-wrap">
+                                <div class="cal-weekdays" aria-hidden="true">
+                                    <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                                </div>
+                                <div id="cal-grid" class="cal-grid"></div>
+                            </div>
+
+                            <!-- Lista do dia selecionado -->
+                            <div class="cal-dia-painel">
+                                <div class="cal-dia-head">
+                                    <h3 id="cal-dia-titulo">Selecione um dia</h3>
+                                    <button type="button" class="cal-chip" data-acao="abrirModalNovoAgendamento">＋ Agendar</button>
+                                </div>
+                                <div id="lista-agenda" class="agenda-lista">
+                                    <p class="cal-empty">Toque em um dia do calendário para ver os agendamentos.</p>
+                                </div>
+                            </div>
+                        </div>

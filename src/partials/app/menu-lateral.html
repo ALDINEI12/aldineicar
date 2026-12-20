@@ -1,0 +1,86 @@
+<aside class="sidebar" id="appSidebar" aria-label="Menu lateral">
+            <div class="side-brand">
+              <div class="side-brand-mark">A</div>
+              <div class="side-brand-txt">
+                <strong>ALDINEICAR</strong>
+                <span>Gestão de oficina</span>
+              </div>
+            </div>
+
+            <nav class="side-nav">
+              <div class="side-group">
+                <p class="side-label">Principal</p>
+                <button type="button" id="btn-menu-dashboard" class="side-item active" data-aba="dashboard" onclick="mostrarAba('dashboard')">
+                  <span class="side-ico" aria-hidden="true">📊</span>
+                  <span class="side-txt">Dashboard</span>
+                </button>
+                <button type="button" id="btn-admin-side" class="side-item side-hidden" data-aba="admin" style="display:none !important;" onclick="mostrarAba('admin')">
+                  <span class="side-ico" aria-hidden="true">👑</span>
+                  <span class="side-txt">Admin</span>
+                </button>
+              </div>
+
+              <div class="side-group">
+                <p class="side-label">Operação</p>
+                <button type="button" class="side-item only-leilao" data-aba="leilao" onclick="mostrarAba('leilao')">
+                  <span class="side-ico" aria-hidden="true">🔨</span>
+                  <span class="side-txt">Leilões</span>
+                </button>
+                <button type="button" class="side-item" data-aba="materiais" onclick="mostrarAba('materiais')">
+                  <span class="side-ico" aria-hidden="true">📦</span>
+                  <span class="side-txt">Materiais</span>
+                </button>
+                <button type="button" id="btn-menu-pdfeditor" class="side-item" data-aba="pdfeditor" onclick="mostrarAba('pdfeditor')">
+                  <span class="side-ico" aria-hidden="true">📝</span>
+                  <span class="side-txt">Editor de PDF</span>
+                </button>
+                <button type="button" class="side-item" data-aba="agenda" onclick="mostrarAba('agenda')">
+                  <span class="side-ico" aria-hidden="true">📅</span>
+                  <span class="side-txt">Agenda</span>
+                </button>
+                <button type="button" class="side-item" data-aba="historico" onclick="mostrarAba('historico')">
+                  <span class="side-ico" aria-hidden="true">📋</span>
+                  <span class="side-txt">Serviços</span>
+                </button>
+                <button type="button" class="side-item" data-aba="clientes" onclick="mostrarAba('clientes')">
+                  <span class="side-ico" aria-hidden="true">👤</span>
+                  <span class="side-txt">Clientes</span>
+                </button>
+              </div>
+
+              <div class="side-group">
+                <p class="side-label">Negócio</p>
+                <button type="button" class="side-item" data-aba="loja" onclick="mostrarAba('loja')">
+                  <span class="side-ico" aria-hidden="true">🛒</span>
+                  <span class="side-txt">Minha loja</span>
+                </button>
+                <button type="button" class="side-item" data-aba="vitrine" onclick="mostrarAba('vitrine')">
+                  <span class="side-ico" aria-hidden="true">🌐</span>
+                  <span class="side-txt">Vitrine</span>
+                </button>
+                <button type="button" class="side-item" data-aba="vendas" onclick="mostrarAba('vendas')">
+                  <span class="side-ico" aria-hidden="true">💰</span>
+                  <span class="side-txt">Vendas</span>
+                </button>
+                <button type="button" class="side-item" data-aba="gastos" onclick="mostrarAba('gastos')">
+                  <span class="side-ico" aria-hidden="true">💸</span>
+                  <span class="side-txt">Gastos</span>
+                </button>
+              </div>
+
+              <div class="side-group">
+                <p class="side-label">Sistema</p>
+                <button type="button" class="side-item side-item-muted" onclick="abrirModalOficina()">
+                  <span class="side-ico" aria-hidden="true">⚙️</span>
+                  <span class="side-txt">Configurações</span>
+                </button>
+              </div>
+            </nav>
+
+            <div class="side-foot">
+              <button type="button" onclick="handleLogout()" class="btn-logout side-logout">
+                <span class="side-ico" aria-hidden="true">🚪</span>
+                <span class="side-txt">Sair da conta</span>
+              </button>
+            </div>
+           </aside>
