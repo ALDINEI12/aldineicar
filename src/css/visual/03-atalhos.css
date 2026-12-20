@@ -1,0 +1,31 @@
+/* ---------- Atalhos da tela inicial (botões grandes com ícone) ---------- */
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+@media (min-width: 640px) { .atalhos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.atalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 96px;
+  padding: 16px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.atalho .ico { width: 30px; height: 30px; color: var(--brand); }
+.atalho:active { transform: scale(.97); box-shadow: none; }
+.atalho:focus-visible { outline: none; box-shadow: var(--ring); }

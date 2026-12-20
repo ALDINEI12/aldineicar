@@ -30,8 +30,9 @@ src/
 │   ├── app/                cabeçalho, menu lateral, resumo do orçamento
 │   └── login.html, vitrine-publica.html, resumo-financeiro.html, navegacao-inferior.html ...
 ├── css/
-│   ├── estilo/             estilo base, na ordem de ordem.json (01..17)
-│   └── tema/               tema "chão de oficina" (carrega DEPOIS do estilo)
+│   ├── estilo/             estilo base, na ordem de ordem.json (01..18)
+│   ├── tema/               tema "chão de oficina" (carrega DEPOIS do estilo)
+│   └── visual/             visual "app de celular" (carrega por último; ver docs/VISUAL.md)
 ├── js/
 │   ├── modulos/            só funções, uma pasta por assunto (agenda.js, loja.js, ...)
 │   ├── boot/               o que roda ao carregar (variáveis, listeners, "remendos"), em ordem

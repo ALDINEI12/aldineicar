@@ -26,6 +26,7 @@ async function css(pasta, nome) {
 }
 const cssEstilo = await css("estilo", "estilo");
 const cssTema = await css("tema", "tema");
+const cssVisual = await css("visual", "visual");   // visual novo (app de celular); para voltar ao antigo, remova o <link> dele
 
 // ---------- JS: concatena na ordem (módulos primeiro, depois a inicialização) ----------
 // Obs.: NÃO usa bundle/IIFE de propósito: o código depende de funções globais
@@ -41,7 +42,7 @@ escrever(`${DIST}/${jsArq}`, jsFinal);
 // ---------- HTML: resolve <!--@include ...--> e troca os nomes dos arquivos ----------
 const incluir = (t) => t.replace(/<!--@include ([^>]+?)-->/g, (_, p) => incluir(ler(`${SRC}/${p.trim()}`)));
 let html = incluir(ler(`${SRC}/index.html`))
-  .replace("{{CSS_ESTILO}}", cssEstilo).replace("{{CSS_TEMA}}", cssTema).replace("{{JS_APP}}", jsArq);
+  .replace("{{CSS_ESTILO}}", cssEstilo).replace("{{CSS_TEMA}}", cssTema).replace("{{CSS_VISUAL}}", cssVisual).replace("{{JS_APP}}", jsArq);
 escrever(`${DIST}/index.html`, html);
 
 // ---------- arquivos públicos (manifest, ícones) ----------
@@ -49,13 +50,13 @@ fs.cpSync(`${SRC}/public/icons`, `${DIST}/icons`, { recursive: true });
 fs.copyFileSync(`${SRC}/public/manifest.json`, `${DIST}/manifest.json`);
 
 // ---------- service worker ----------
-const assets = ["./", "./index.html", "./manifest.json", `./${cssEstilo}`, `./${cssTema}`, `./${jsArq}`,
+const assets = ["./", "./index.html", "./manifest.json", `./${cssEstilo}`, `./${cssTema}`, `./${cssVisual}`, `./${jsArq}`,
   "./icons/icon-192.png", "./icons/icon-512.png"];
-const cacheNome = "aldineicar-" + hash(html + cssEstilo + cssTema + jsArq);
+const cacheNome = "aldineicar-" + hash(html + cssEstilo + cssTema + cssVisual + jsArq);
 escrever(`${DIST}/sw.js`, ler(`${SRC}/public/sw.template.js`)
   .replace("__CACHE_NAME__", cacheNome).replace("__ASSETS__", JSON.stringify(assets, null, 2)));
 
 const kb = (f) => (fs.statSync(`${DIST}/${f}`).size / 1024).toFixed(0) + " KB";
 console.log(`${DEBUG ? "[debug] " : ""}dist/ pronto:`);
-for (const f of ["index.html", cssEstilo, cssTema, jsArq, "sw.js", "manifest.json"]) console.log("  ", f.padEnd(28), kb(f));
+for (const f of ["index.html", cssEstilo, cssTema, cssVisual, jsArq, "sw.js", "manifest.json"]) console.log("  ", f.padEnd(28), kb(f));
 console.log("   cache do service worker:", cacheNome);
