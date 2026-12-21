@@ -21,11 +21,11 @@
     <link rel="stylesheet" href="estilo.58efba1e.css">
     <link rel="stylesheet" href="tema.d1b470ad.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
-    <link rel="stylesheet" href="visual.5b8f123b.css">
+    <link rel="stylesheet" href="visual.0e4b6b5b.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.b3d707e7.js"></script>
+    <script src="app.475ae731.js"></script>
 </head>
 <body>
 
@@ -635,6 +635,9 @@
                                     <button type="button" class="btn-page-action" data-acao="abrirModalNovoAgendamento">＋ Novo</button>
                                 </div>
                             </div>
+
+                            <!-- Próximo atendimento (preenchido por renderProximoAtendimento) -->
+                            <div id="agenda-proximo"></div>
 
                             <div id="painel-bloqueio-agenda" class="painel-bloqueio-agenda" style="display:none;">
                                 <details class="grupo-card" id="painel-disponibilidade-wrap" open>

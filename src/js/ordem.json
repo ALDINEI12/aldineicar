@@ -59,5 +59,6 @@
  "boot/32-tema.js",
  "boot/33-editor-pdf.js",
  "boot/34-tema.js",
+ "boot/98-proximo-atendimento.js",
  "boot/99-pwa-registrar-sw.js"
 ]

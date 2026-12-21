@@ -15,6 +15,19 @@ Fica em `src/css/visual/` e vira um arquivo separado no build (`visual.<hash>.cs
   ícone, substitua o `<svg class="ico">` por outro; a cor vem do texto (`currentColor`).
 - **Atalhos**: são os botões `.dash-qa` que já existiam no dashboard; só trocaram os emojis por ícones.
 
+## Agenda: cartão "Próximo atendimento" (ideia E)
+- Fica no topo da aba Agenda (`<div id="agenda-proximo">` em `partials/abas/agenda.html`) e é desenhado por
+  `renderProximoAtendimento()` em `js/modulos/agenda.js`; o estilo está em `css/visual/04-proximo-atendimento.css`.
+- **Qual atendimento aparece:** se houver um "Em Execução", ele; senão o próximo da fila (até 30 min depois do
+  horário ainda conta como "agora"). Concluídos, pagos e cancelados não entram.
+- **Botão principal segue o status:** Agendado → *Confirmar*, Confirmado → *Iniciar*, Em Execução → *Concluir*
+  (usa `alterarStatusAgendamento`, a mesma função dos botões antigos). Ligar e WhatsApp só aparecem se o cliente
+  tiver telefone.
+- **"Depois":** os 3 seguintes; tocar abre aquele dia no calendário. Atrasados viram um aviso "N atendimentos
+  atrasados · ver".
+- Atualiza sozinho a cada minuto com a aba aberta (`js/boot/98-proximo-atendimento.js`).
+- O restante da Agenda (resumo, calendário, lista do dia, bloqueio) continua como estava.
+
 ## Ainda com o visual antigo (próximas etapas)
 Tela de login, menu "Mais" (emojis) e o interior das abas
 (materiais, agenda, clientes, loja, vitrine, gastos...).

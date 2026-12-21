@@ -1,0 +1,50 @@
+/* ---------- Agenda: cartão "Próximo atendimento" ---------- */
+.prox-wrap { margin: 4px 0 16px; }
+.prox-card {
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: var(--radius, 16px);
+  padding: 16px;
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(15, 23, 42, .12));
+}
+html[data-theme="dark"] .prox-card { background: #1b2230; border: 1px solid var(--line); }
+.prox-quando { font-size: 12px; font-weight: 600; letter-spacing: .2px; color: #fca5a5; }
+.prox-exec .prox-quando { color: #86efac; }
+.prox-titulo { font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.2; }
+.prox-sub { font-size: 14px; color: #cbd5e1; margin: 3px 0 14px; }
+.prox-acoes { display: flex; gap: 8px; }
+.prox-btn {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 46px; border: 0; border-radius: 12px;
+  font-family: var(--font); font-size: 15px; font-weight: 600;
+  text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.prox-btn-main { flex: 1; background: var(--brand, #dc2626); color: #ffffff; }
+.prox-btn-ico { width: 52px; background: #1e293b; color: #e2e8f0; }
+.prox-btn-wa { color: #4ade80; }
+.prox-btn .ico { width: 21px; height: 21px; }
+.prox-btn:active { transform: scale(.97); }
+.prox-depois-titulo {
+  margin: 18px 2px 8px; font-size: 12px; font-weight: 600;
+  letter-spacing: .4px; text-transform: uppercase; color: var(--muted);
+}
+.prox-linha {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px;
+  padding: 11px 12px; margin-bottom: 8px; cursor: pointer;
+  font-family: var(--font); -webkit-tap-highlight-color: transparent;
+}
+.prox-hora { font-weight: 700; font-size: 15px; min-width: 46px; }
+.prox-linha-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.prox-linha-txt b { font-weight: 600; font-size: 15px; }
+.prox-linha-txt small { color: var(--muted); font-size: 12px; margin-top: 1px; }
+.prox-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.prox-dot-ok { background: #16a34a; }
+.prox-dot-pend { background: #f59e0b; }
+.prox-atrasados {
+  display: block; width: 100%; margin-top: 4px; padding: 10px 12px;
+  border: 0; border-radius: 12px; background: #fff7ed; color: #c2410c;
+  font-family: var(--font); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+html[data-theme="dark"] .prox-atrasados { background: rgba(234, 88, 12, .16); color: #fdba74; }

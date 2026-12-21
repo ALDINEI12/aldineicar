@@ -610,6 +610,9 @@ function renderAgenda() {
  renderCalResumo(todos);
  renderCalGrid(todos);
  renderListaDiaSelecionado(todos);
+ if (typeof renderProximoAtendimento === 'function') {
+ try { renderProximoAtendimento(todos); } catch (e) { console.warn('[agenda] próximo atendimento:', e); }
+ }
 }
 
 async function alterarStatusAgendamento(idx, novoStatus) {
@@ -1175,6 +1178,124 @@ function agdGarantirCampoDuracao() {
  alvo.parentNode.insertBefore(wrap, alvo);
  }
  inp.value = '1';
+}
+
+/* ======================================================================
+   Próximo atendimento — cartão no topo da Agenda
+   Mostra o serviço em execução (se houver) ou o próximo da fila, com os
+   botões de avançar o status, ligar e WhatsApp, e os 3 seguintes.
+   ====================================================================== */
+const _PROX_ICO_FONE = "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2\" /></svg>";
+const _PROX_ICO_WA = "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" /><path d=\"M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9\" /><path d=\"M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1\" /></svg>";
+
+function _proxEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+// Data/hora do agendamento (sem hora informada = fim do dia, para não virar "atrasado" cedo)
+function _agdDataHora(item) {
+  const ag = (item && item.agendamento) || {};
+  if (!ag.data) return null;
+  const h = /^\d{1,2}:\d{2}/.test(String(ag.hora || '')) ? String(ag.hora).slice(0, 5).padStart(5, '0') : '23:59';
+  const d = new Date(ag.data + 'T' + h + ':00');
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function _proxDuracao(min) {
+  if (min < 60) return min + ' min';
+  const h = Math.floor(min / 60), m = min % 60;
+  return h + ' h' + (m ? ' ' + m + ' min' : '');
+}
+
+// Texto curto de quando: "em 40 min", "agora", "amanhã às 10:00", "Seg, 21/12 às 09:00"
+function _proxQuando(item, agora) {
+  const ag = item.agendamento || {};
+  const dt = _agdDataHora(item);
+  if (!dt) return '';
+  const hora = ag.hora ? String(ag.hora).slice(0, 5) : '';
+  if (ag.data === _hojeISO()) {
+    if (!hora) return 'hoje';
+    const diff = Math.round((dt - agora) / 60000);
+    if (diff > 0) return 'em ' + _proxDuracao(diff);
+    return diff > -2 ? 'agora' : 'começou há ' + _proxDuracao(-diff);
+  }
+  const amanha = new Date(agora.getTime()); amanha.setDate(amanha.getDate() + 1);
+  if (ag.data === dataISO(amanha)) return 'amanhã' + (hora ? ' às ' + hora : '');
+  const dia = (typeof NOMES_DIA_AGENDA !== 'undefined' ? NOMES_DIA_AGENDA[dt.getDay()] : '');
+  return dia + ', ' + formatarDataBR_ISO(ag.data).slice(0, 5) + (hora ? ' às ' + hora : '');
+}
+
+function _proxBotaoPrincipal(item, idx) {
+  const st = String(item.status || 'Agendado');
+  let rotulo = 'Confirmar', novo = 'Confirmado';
+  if (st === 'Em Execução') { rotulo = 'Concluir'; novo = 'Concluído'; }
+  else if (st === 'Confirmado') { rotulo = 'Iniciar'; novo = 'Em Execução'; }
+  return '<button type="button" class="prox-btn prox-btn-main" data-acao="alterarStatusAgendamento" data-args=\'' +
+    JSON.stringify([idx, novo]).replace(/'/g, '&#39;') + '\'>' + rotulo + '</button>';
+}
+
+function renderProximoAtendimento(todos) {
+  const box = document.getElementById('agenda-proximo');
+  if (!box) return;
+  todos = todos || coletarAgendamentos();
+  const agora = new Date();
+  const limite = agora.getTime() - 30 * 60000;   // até 30 min depois do horário ainda conta como "agora"
+
+  const ativos = todos.filter(function (x) { return agdAtivo(x.item) && _agdDataHora(x.item); });
+  const emExec = ativos.find(function (x) { return /exec/i.test(String(x.item.status || '')); });
+  const futuros = ativos.filter(function (x) { return x !== emExec && _agdDataHora(x.item).getTime() >= limite; });
+  const atual = emExec || futuros[0];
+  const fila = futuros.filter(function (x) { return x !== atual; }).slice(0, 3);
+  const atrasados = ativos.filter(function (x) { return x !== emExec && _agdDataHora(x.item).getTime() < limite; });
+
+  let html = '<div class="prox-wrap">';
+  if (!atual) {
+    html += '<div class="prox-card prox-vazio"><div class="prox-quando">Próximo atendimento</div>' +
+      '<div class="prox-titulo">Nenhum atendimento à frente</div>' +
+      '<div class="prox-sub">Quando agendar um serviço, ele aparece aqui.</div>' +
+      '<div class="prox-acoes"><button type="button" class="prox-btn prox-btn-main" data-acao="abrirModalNovoAgendamento">+ Agendar</button></div></div>';
+  } else {
+    const item = atual.item, idx = atual.idx;
+    const cli = item.cliente || {}, vei = item.veiculo || {}, ag = item.agendamento || {};
+    const quando = emExec ? 'Em execução agora' : 'Próximo atendimento · ' + _proxQuando(item, agora);
+    const titulo = (ag.hora ? String(ag.hora).slice(0, 5) + ' · ' : '') + (vei.tipo_servico || 'Atendimento');
+    const sub = [vei.modelo, cli.nome].filter(Boolean).join(' · ') || '—';
+    const tel = String(cli.tel || '').replace(/\D/g, '');
+    const oficina = (typeof dadosOficina !== 'undefined' && dadosOficina && dadosOficina.nome) ? dadosOficina.nome : 'ALDINEICAR';
+    const msg = encodeURIComponent('Olá ' + (cli.nome || '') + '! Sobre seu agendamento em ' + (ag.label || '') + ' — ' + oficina);
+    html += '<div class="prox-card' + (emExec ? ' prox-exec' : '') + '">' +
+      '<div class="prox-quando">' + _proxEsc(quando) + '</div>' +
+      '<div class="prox-titulo">' + _proxEsc(titulo) + '</div>' +
+      '<div class="prox-sub">' + _proxEsc(sub) + '</div>' +
+      '<div class="prox-acoes">' + _proxBotaoPrincipal(item, idx) +
+      (tel ? '<a class="prox-btn prox-btn-ico" href="tel:' + (tel.length >= 10 && tel.length <= 11 ? '+55' : '') + tel + '" aria-label="Ligar">' + _PROX_ICO_FONE + '</a>' +
+             '<a class="prox-btn prox-btn-ico prox-btn-wa" href="https://wa.me/55' + tel + '?text=' + msg + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + _PROX_ICO_WA + '</a>' : '') +
+      '</div></div>';
+  }
+
+  if (fila.length) {
+    html += '<div class="prox-depois-titulo">Depois</div>';
+    fila.forEach(function (x) {
+      const it = x.item, ag = it.agendamento || {}, vei = it.veiculo || {}, cli = it.cliente || {};
+      const hoje = ag.data === _hojeISO();
+      const quando = hoje ? '' : _proxQuando(it, agora).replace(/ às .*/, '');
+      const sub = [vei.modelo, cli.nome, quando].filter(Boolean).join(' · ');
+      const ok = String(it.status || '') === 'Confirmado';
+      html += '<button type="button" class="prox-linha" data-acao="calSelecionarDia" data-args=\'' + JSON.stringify([ag.data]) + '\'>' +
+        '<span class="prox-hora">' + _proxEsc(ag.hora ? String(ag.hora).slice(0, 5) : '--:--') + '</span>' +
+        '<span class="prox-linha-txt"><b>' + _proxEsc(vei.tipo_servico || 'Atendimento') + '</b><small>' + _proxEsc(sub) + '</small></span>' +
+        '<span class="prox-dot ' + (ok ? 'prox-dot-ok' : 'prox-dot-pend') + '"></span></button>';
+    });
+  }
+  if (atrasados.length) {
+    html += '<button type="button" class="prox-atrasados" data-acao="calSelecionarDia" data-args=\'' +
+      JSON.stringify([atrasados[0].item.agendamento.data]) + '\'>' + atrasados.length +
+      (atrasados.length > 1 ? ' atendimentos atrasados' : ' atendimento atrasado') + ' · ver</button>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
 }
 
 /* exportações globais */
