@@ -1,0 +1,24 @@
+/* Novo agendamento em 3 passos */
+#modal-novo-agendamento { padding: 16px 10px; }
+#modal-novo-agendamento .agw { display: flex; flex-direction: column; max-width: 480px; min-height: min(760px, calc(100dvh - 32px)); margin: auto; padding: 24px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; text-align: left; }
+#modal-novo-agendamento .agw button { width: auto; margin: 0; cursor: pointer; font-family: inherit; }
+#modal-novo-agendamento .agw-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+#modal-novo-agendamento .agw h3 { margin: 0; color: var(--ink); font-size: 28px; }
+#modal-novo-agendamento .agw h4 { margin: 4px 0 10px; font-size: 16px; font-weight: 700; color: var(--ink); }
+#modal-novo-agendamento .agw .agw-x { background: transparent; border: 0; color: var(--muted); font-size: 18px; padding: 6px 8px; }
+#modal-novo-agendamento .agw-passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+#modal-novo-agendamento .agw .agw-passo { background: transparent; border: 0; border-top: 4px solid var(--line); border-radius: 0; padding: 8px 0 0; text-align: left; font-size: 13px; font-weight: 500; color: var(--ink); }
+#modal-novo-agendamento .agw .agw-passo.feito { border-top-color: var(--brand); }
+#modal-novo-agendamento .agw label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+#modal-novo-agendamento .agw input,
+#modal-novo-agendamento .agw textarea { box-sizing: border-box; width: 100%; margin: 0 0 14px; padding: 12px; font-size: 16px; font-family: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; resize: none; }
+#modal-novo-agendamento .agw .agw-outra { font-weight: 500; color: var(--muted); }
+#modal-novo-agendamento .agw-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+#modal-novo-agendamento .agw .agw-chip { padding: 13px 4px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; font-size: 14px; font-weight: 500; }
+#modal-novo-agendamento .agw .agw-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+#modal-novo-agendamento .agw-resumo { display: flex; flex-direction: column; gap: 3px; padding: 16px; margin-bottom: 14px; background: #14182b; color: #fff; border-radius: 14px; font-size: 14px; overflow-wrap: anywhere; }
+#modal-novo-agendamento .agw-rodape { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+#modal-novo-agendamento .agw .agw-voltar { flex: 0 0 30%; padding: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; }
+#modal-novo-agendamento .agw .agw-avancar { flex: 1; padding: 14px; background: var(--brand); color: #fff; border: 0; border-radius: 10px; font-weight: 700; }
+html[data-theme="dark"] #modal-novo-agendamento .agw .agw-chip[aria-pressed="true"] { background: #b91c1c !important; border-color: #b91c1c !important; color: #fff !important; }
+html[data-theme="dark"] #modal-novo-agendamento .agw .agw-avancar { background: #dc2626 !important; color: #fff !important; }

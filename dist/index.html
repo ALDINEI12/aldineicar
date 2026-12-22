@@ -18,14 +18,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 
     <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
-    <link rel="stylesheet" href="estilo.58efba1e.css">
+    <link rel="stylesheet" href="estilo.2c15d05e.css">
     <link rel="stylesheet" href="tema.d1b470ad.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
-    <link rel="stylesheet" href="visual.0e4b6b5b.css">
+    <link rel="stylesheet" href="visual.aa53cfce.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.475ae731.js"></script>
+    <script src="app.dc06681d.js"></script>
 </head>
 <body>
 
@@ -631,13 +631,10 @@
                             <div class="page-head">
                                 <div class="page-head-text"><h2>📅 Agenda</h2></div>
                                 <div class="page-head-actions">
-                                    <button type="button" class="btn-page-action btn-page-secondary" data-acao="togglePainelBloqueio">🚫 Bloqueio</button>
-                                    <button type="button" class="btn-page-action" data-acao="abrirModalNovoAgendamento">＋ Novo</button>
+                                    <button type="button" class="btn-page-action btn-page-secondary" data-acao="togglePainelBloqueio" aria-label="Bloqueio de agenda" title="Bloqueio de agenda">⊘</button>
+                                    <button type="button" class="btn-page-action" data-acao="abrirModalNovoAgendamento" aria-label="Novo agendamento" title="Novo agendamento">＋</button>
                                 </div>
                             </div>
-
-                            <!-- Próximo atendimento (preenchido por renderProximoAtendimento) -->
-                            <div id="agenda-proximo"></div>
 
                             <div id="painel-bloqueio-agenda" class="painel-bloqueio-agenda" style="display:none;">
                                 <details class="grupo-card" id="painel-disponibilidade-wrap" open>
@@ -661,7 +658,9 @@
                             </details>
                             </div>
 
-                            <!-- Navegação do mês -->
+                            <div class="ag-colunas">
+<div class="ag-col-cal">
+<!-- Navegação do mês -->
                             <div class="cal-toolbar">
                                 <div class="cal-nav">
                                     <button type="button" class="cal-nav-btn" data-acao="calMudarMes" data-args='[-1]' aria-label="Mês anterior">‹</button>
@@ -674,7 +673,17 @@
                                 </div>
                             </div>
 
-                            <!-- Resumo do mês -->
+                            <!-- Grade do calendário -->
+                            <div class="cal-wrap">
+                                <div class="cal-weekdays" aria-hidden="true">
+                                    <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+                                </div>
+                                <div id="cal-grid" class="cal-grid"></div>
+                            </div>
+
+                            </div>
+<div class="ag-col-dia">
+<!-- Resumo do mês -->
                             <div class="cal-resumo" id="agenda-resumo-contadores">
                                 <div class="cal-resumo-head">
                                     <strong>Resumo da agenda</strong>
@@ -688,13 +697,8 @@
                                 </div>
                             </div>
 
-                            <!-- Grade do calendário -->
-                            <div class="cal-wrap">
-                                <div class="cal-weekdays" aria-hidden="true">
-                                    <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
-                                </div>
-                                <div id="cal-grid" class="cal-grid"></div>
-                            </div>
+                            <!-- Próximo atendimento (preenchido por renderProximoAtendimento) -->
+                            <div id="agenda-proximo"></div>
 
                             <!-- Lista do dia selecionado -->
                             <div class="cal-dia-painel">
@@ -707,39 +711,63 @@
                                 </div>
                             </div>
                         </div>
+</div>
+</div>
 
                         <div id="modal-novo-agendamento" class="modal" style="display:none;">
-                            <div class="modal-content" style="background:var(--surface); color:var(--ink); max-width:460px; border:1px solid #e2e8f0;">
-                                <h3 style="font-size:18px; font-weight:800; margin:0 0 6px; color:var(--ink);">＋ Novo Agendamento</h3>
-                                <p style="font-size:13px; color:var(--muted); margin:0 0 18px;">Crie um horário direto pelo painel.</p>
-                                <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Nome do cliente *</label>
-                                <input type="text" id="agdNome" placeholder="Ex: João Silva" style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink);">
-                                <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Telefone / WhatsApp</label>
-                                <input type="text" id="agdTel" placeholder="(75) 99999-9999" style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink);">
-                                <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Veículo / Equipamento</label>
-                                <input type="text" id="agdVeiculo" placeholder="Ex: Gol 2018" style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink);">
-                                <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Serviço</label>
-                                <input type="text" id="agdServico" placeholder="Ex: Pintura" style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink);">
-                                <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Valor do serviço <span style="font-weight:500;color:#94a3b8;">(opcional)</span></label>
-                                <input type="number" id="agdValor" inputmode="decimal" min="0" step="0.01" placeholder="Ex: 150,00 — deixe em branco se ainda não souber" style="width:100%; padding:11px; margin-bottom:12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink);">
-                                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-                                    <div style="flex:1; min-width:140px;">
-                                        <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Data *</label>
-                                        <input type="date" id="agdData" style="width:100%; padding:11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink);">
-                                    </div>
-                                    <div style="flex:1; min-width:120px;">
-                                        <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Horário *</label>
-                                        <select id="agdHora" style="width:100%; padding:11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink);"><option value="">Selecione</option></select>
-                                    </div>
-                                </div>
-                                <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:4px;">Observações</label>
-                                <textarea id="agdObs" placeholder="Opcional..." style="width:100%; height:70px; padding:11px; margin-bottom:16px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:var(--bg-2); color:var(--ink); resize:none;"></textarea>
-                                <div style="display:flex; gap:10px;">
-                                    <button type="button" data-acao="salvarNovoAgendamento" style="flex:2; padding:13px; background:#e11d48; color:white; border:none; border-radius:8px; font-weight:700; font-size:14px; cursor:pointer;">Salvar</button>
-                                    <button type="button" data-acao="fecharModalNovoAgendamento" style="flex:1; padding:13px; background:var(--bg-2); color:var(--muted); border:1px solid #e2e8f0; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer;">Cancelar</button>
-                                </div>
-                            </div>
-                        </div>
+    <div class="modal-content agw" role="dialog" aria-modal="true" aria-labelledby="agwTitulo">
+        <div class="agw-topo">
+            <h3 id="agwTitulo">Novo agendamento</h3>
+            <button type="button" class="agw-x" data-acao="fecharModalNovoAgendamento" aria-label="Fechar">✕</button>
+        </div>
+        <div class="agw-passos">
+            <button type="button" class="agw-passo" data-acao="agwIrPasso" data-args="[1]">1. Cliente</button>
+            <button type="button" class="agw-passo" data-acao="agwIrPasso" data-args="[2]">2. Serviço</button>
+            <button type="button" class="agw-passo" data-acao="agwIrPasso" data-args="[3]">3. Quando</button>
+        </div>
+
+        <div class="agw-tela" data-passo="1">
+            <label for="agdNome">Nome do cliente *</label>
+            <input type="text" id="agdNome" placeholder="Ex: João Silva">
+            <label for="agdTel">Telefone / WhatsApp</label>
+            <input type="tel" id="agdTel" placeholder="(75) 99999-9999">
+            <label for="agdVeiculo">Veículo / Equipamento</label>
+            <input type="text" id="agdVeiculo" placeholder="Ex: Gol 2018">
+        </div>
+
+        <div class="agw-tela" data-passo="2">
+            <label for="agdServico">Serviço</label>
+            <input type="text" id="agdServico" placeholder="Ex: Pintura">
+            <label for="agdValor">Valor do serviço (opcional)</label>
+            <input type="number" id="agdValor" inputmode="decimal" min="0" step="0.01" placeholder="Deixe em branco se ainda não souber">
+            <label for="agdObs">Observações</label>
+            <textarea id="agdObs" rows="3" placeholder="Opcional..."></textarea>
+        </div>
+
+        <div class="agw-tela" data-passo="3">
+            <h4>Escolha o dia</h4>
+            <div class="agw-chips" id="agwDias"></div>
+            <label for="agdData" class="agw-outra">Outra data *</label>
+            <input type="date" id="agdData" data-acao-change="agwRenderQuando">
+            <h4>Escolha o horário</h4>
+            <div class="agw-chips" id="agwHoras"></div>
+            <select id="agdHora" hidden><option value="">Selecione</option></select>
+            <label for="agdDias">Duração (dias)</label>
+            <input type="number" id="agdDias" min="1" max="60" inputmode="numeric" value="1">
+            <div class="agw-resumo" aria-live="polite">
+                <strong>Resumo</strong>
+                <span id="agwResumoCliente"></span>
+                <span id="agwResumoServico"></span>
+            </div>
+        </div>
+
+        <div class="agw-rodape">
+            <button type="button" class="agw-voltar" id="agwVoltar" data-acao="agwVoltar">Voltar</button>
+            <button type="button" class="agw-avancar" id="agwAvancar" data-acao="agwAvancar">Continuar</button>
+        </div>
+    </div>
+</div>
+
 
                         <div id="aba-materiais">
                             <div class="page-head">

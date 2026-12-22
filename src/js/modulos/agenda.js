@@ -1018,9 +1018,11 @@ function abrirModalNovoAgendamento() {
  if (inputData && typeof _hojeISO === 'function') {
  const hoje = _hojeISO();
  inputData.min = hoje;
- inputData.value = hoje;
+ const livres = listarProximasDatasDisponiveis(obterDisponibilidadeOficina(), 60);
+ inputData.value = livres[0] || hoje;
  }
  if (typeof preencherHorariosNovoAgendamento === 'function') preencherHorariosNovoAgendamento();
+ agwIrPasso(1);
  animAbrirModal(modal, 'block');
  const c = modal.querySelector('.modal-content');
  if (c) c.scrollTop = 0;
@@ -1052,6 +1054,7 @@ function agendarOrcamento(index, dataPre) {
  const total = parseFloat(item.totalCobrado) || 0;
  set('agdValor', total > 0 ? String(total) : '');
  set('agdObs', 'Orçamento aceito');
+ if (cli.nome) agwIrPasso(3);
  if (typeof mostrarToast === 'function') mostrarToast('Escolha a data e o horário do serviço.', 'sucesso');
 }
 
@@ -1313,3 +1316,101 @@ window.agendarOrcamento = agendarOrcamento;
 window.abrirMiniOrcamentosAgenda = abrirMiniOrcamentosAgenda;
 window.fecharMiniOrcamentosAgenda = fecharMiniOrcamentosAgenda;
 window.novoAgendamentoNoDia = novoAgendamentoNoDia;
+
+/* ======================================================================
+   Novo agendamento em 3 passos (Cliente > Serviço > Quando)
+   ====================================================================== */
+function agwValor(id) {
+  const el = document.getElementById(id);
+  return el ? String(el.value || '').trim() : '';
+}
+
+function agwPassoAtual() {
+  const modal = document.getElementById('modal-novo-agendamento');
+  return parseInt(modal && modal.dataset.passo, 10) || 1;
+}
+
+function agwIrPasso(n) {
+  const modal = document.getElementById('modal-novo-agendamento');
+  if (!modal) return;
+  if (n > 1 && !agwValor('agdNome')) {
+    if (typeof mostrarToast === 'function') mostrarToast('Informe o nome do cliente.', 'aviso');
+    else alert('Informe o nome do cliente.');
+    n = 1;
+  }
+  modal.dataset.passo = n;
+  modal.querySelectorAll('.agw-tela').forEach(function(t) { t.hidden = Number(t.dataset.passo) !== n; });
+  modal.querySelectorAll('.agw-passo').forEach(function(p, i) {
+    p.classList.toggle('feito', i < n);
+    if (i === n - 1) p.setAttribute('aria-current', 'step');
+    else p.removeAttribute('aria-current');
+  });
+  document.getElementById('agwVoltar').textContent = n === 1 ? 'Cancelar' : 'Voltar';
+  document.getElementById('agwAvancar').textContent = n === 3 ? 'Confirmar' : 'Continuar';
+  if (n === 3) agwRenderQuando();
+  modal.scrollTop = 0;
+}
+
+function agwVoltar() {
+  const n = agwPassoAtual();
+  if (n === 1) fecharModalNovoAgendamento();
+  else agwIrPasso(n - 1);
+}
+
+function agwAvancar() {
+  const n = agwPassoAtual();
+  if (n < 3) agwIrPasso(n + 1);
+  else salvarNovoAgendamento();
+}
+
+function agwChip(texto, ativo, aoTocar) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'agw-chip';
+  b.textContent = texto;
+  b.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+  b.onclick = aoTocar;
+  return b;
+}
+
+function agwRenderQuando() {
+  const dias = document.getElementById('agwDias');
+  const horas = document.getElementById('agwHoras');
+  const inData = document.getElementById('agdData');
+  const selHora = document.getElementById('agdHora');
+  if (!dias || !horas || !inData || !selHora) return;
+
+  // 4 próximos dias de atendimento (respeita dias da semana e datas bloqueadas)
+  let lista = listarProximasDatasDisponiveis(obterDisponibilidadeOficina(), 60).slice(0, 4);
+  if (inData.value && lista.indexOf(inData.value) < 0) lista = [inData.value].concat(lista.slice(0, 3)).sort();
+  dias.textContent = '';
+  lista.forEach(function(iso) {
+    const d = new Date(iso + 'T12:00:00');
+    const sem = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+    dias.appendChild(agwChip(sem.charAt(0).toUpperCase() + sem.slice(1) + ' ' + d.getDate(), iso === inData.value, function() {
+      inData.value = iso;
+      agwRenderQuando();
+    }));
+  });
+
+  horas.textContent = '';
+  Array.from(selHora.options).forEach(function(o) {
+    if (!o.value) return;
+    horas.appendChild(agwChip(o.value, o.value === selHora.value, function() {
+      selHora.value = o.value;
+      agwRenderQuando();
+    }));
+  });
+
+  document.getElementById('agwResumoCliente').textContent =
+    [agwValor('agdNome'), agwValor('agdVeiculo')].filter(Boolean).join(' · ');
+  let quando = 'escolha o dia e o horário';
+  if (inData.value) {
+    const d = new Date(inData.value + 'T12:00:00');
+    quando = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '') + ' ' +
+      d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) +
+      (selHora.value ? ' às ' + selHora.value : ' · escolha o horário');
+  }
+  document.getElementById('agwResumoServico').textContent =
+    [agwValor('agdServico'), quando].filter(Boolean).join(' · ');
+}
