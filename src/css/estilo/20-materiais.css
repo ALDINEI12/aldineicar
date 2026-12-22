@@ -32,9 +32,12 @@ html[data-theme="dark"] #aba-materiais .mat-qtd .mat-mais { background: #b91c1c 
 @media (max-width: 992px) {
   body #btn-resumo-flutuante { bottom: calc(var(--nav-h) + 205px + env(safe-area-inset-bottom, 0px)) !important; }
 }
-/* Computador */
+/* Computador: a barra se ajusta à largura da coluna, não à da tela */
+#aba-materiais { container-type: inline-size; min-width: 0; }
 @media (min-width: 993px) {
   #aba-materiais .mat-barra { bottom: 16px; }
+}
+@container (min-width: 560px) {
   #aba-materiais .mat-acoes { grid-template-columns: 1.6fr 1fr 1.2fr; }
   #aba-materiais .mat-acoes .mat-zap { grid-column: auto; }
 }

@@ -26,7 +26,8 @@
 html[data-theme="dark"] .resumo .folha-acoes .folha-salvar { background: #b91c1c !important; }
 .resumo button.folha-link { grid-column: 1 / -1; min-height: 36px; margin: 0; padding: 4px; background: transparent !important; border: 0 !important; color: var(--muted) !important; font-size: 13px; text-decoration: underline; cursor: pointer; }
 @media (min-width: 993px) {
-  body .resumo { width: 420px; }
+  body .resumo { width: clamp(300px, 30vw, 420px) !important; flex: 0 0 auto; }
+  body .main-layout .aba-container { flex: 1 1 0; min-width: 0; }
 }
 .resumo .resumo-header-bar .resumo-fechar-mobile { width: 44px; min-height: 44px; flex: 0 0 auto; margin: 0; }
 #btn-fechar-resumo { display: none; }
@@ -34,3 +35,9 @@ html[data-theme="dark"] .resumo .folha-acoes .folha-salvar { background: #b91c1c
   body .resumo { padding-bottom: calc(var(--nav-h) + 32px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 html[data-theme="dark"] body .resumo .orc-folha .folha-linha input { background: transparent !important; }
+@media (min-width: 993px) and (max-width: 1199px) {
+  body .content { padding-left: 16px !important; padding-right: 16px !important; }
+  body .main-layout { gap: 16px; }
+  body .resumo { padding: 14px; }
+  body .resumo .folha-linha > span { max-width: 42%; }
+}
