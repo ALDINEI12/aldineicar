@@ -437,7 +437,7 @@ function renderCalGrid(todos) {
  if (!document.getElementById('cal-legenda') && document.getElementById('cal-grid')) {
  const lg = document.createElement('div');
  lg.id = 'cal-legenda';
- lg.innerHTML = '<span><i class="lg-1"></i>1 serviço</span><span><i class="lg-2"></i>2 serviços</span><span><i class="lg-3"></i>3+ (sobrecarga)</span>';
+ lg.innerHTML = '<span>menos</span><i></i><i class="lg-1"></i><i class="lg-2"></i><i class="lg-3"></i><span>mais</span>';
  document.getElementById('cal-grid').parentNode.insertBefore(lg, document.getElementById('cal-grid'));
  }
  const grid = document.getElementById('cal-grid');
@@ -480,6 +480,8 @@ function renderCalGrid(todos) {
  if (lista.length) classes.push('cal-cell-has');
  const cargaDia = cargaMapa[iso];
  if (cargaDia) classes.push(cargaDia.n >= 3 ? 'cal-carga-3' : (cargaDia.n === 2 ? 'cal-carga-2' : 'cal-carga-1'));
+ const nivel = Math.min(3, Math.max(cargaDia ? cargaDia.n : 0, nPend + nConc));
+ if (nivel) classes.push('cal-calor-' + nivel);
  const focoCls = calCelulaFoco(nPend, nConc, nCanc, lista.length);
  if (focoCls) classes.push(focoCls.trim());
 

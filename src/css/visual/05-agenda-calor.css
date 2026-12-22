@@ -1,0 +1,28 @@
+/* ---------- Agenda: mapa de calor do mês ---------- */
+#aba-agenda { --c0:#e8ebf2; --c1:#f6cccc; --c2:#e77975; --c3:#cb3a31; --t0:#94a0b8; --t1:#7f1d1d; --sel:#12172a; }
+html[data-theme="dark"] #aba-agenda { --c0:#232b3b; --c1:#5b2a2e; --c2:#a4413f; --c3:#dc4a40; --t0:#8894ab; --t1:#fecaca; --sel:#fff; }
+#aba-agenda .page-head-actions button { min-width:44px; min-height:44px; font-size:22px; }
+#aba-agenda .cal-weekdays, #aba-agenda #cal-grid { display:grid !important; grid-template-columns:repeat(7,minmax(0,1fr)) !important; gap:6px !important; background:none !important; border:0 !important; text-align:center; }
+#aba-agenda #cal-grid button.cal-cell { aspect-ratio:1; min-height:0 !important; height:auto !important; padding:0 !important; display:flex; align-items:center; justify-content:center; border:0 !important; border-radius:12px !important; background:var(--c0) !important; color:var(--t0) !important; box-shadow:none; }
+#aba-agenda #cal-grid button.cal-calor-1 { background:var(--c1) !important; color:var(--t1) !important; }
+#aba-agenda #cal-grid button.cal-calor-2 { background:var(--c2) !important; color:#fff !important; }
+#aba-agenda #cal-grid button.cal-calor-3 { background:var(--c3) !important; color:#fff !important; }
+#aba-agenda #cal-grid .cal-cell-hoje .cal-num { text-decoration:underline; text-underline-offset:4px; font-weight:800; }
+#aba-agenda #cal-grid button.cal-cell-sel { box-shadow:0 0 0 2px #fff, 0 0 0 5px var(--sel) !important; position:relative; z-index:1; }
+#aba-agenda #cal-grid .cal-cell-empty { background:none !important; border:0 !important; min-height:0 !important; }
+#aba-agenda #cal-grid .cal-num { background:none !important; color:inherit !important; font-size:14px; position:static; }
+#aba-agenda #cal-grid .cal-cell-body { display:none !important; }
+#aba-agenda #cal-grid button[class*="cal-foco-"] { outline:2px dashed var(--sel); outline-offset:-4px; }
+#aba-agenda #cal-legenda { display:flex; justify-content:flex-end; align-items:center; gap:3px; margin:0 0 8px; font-size:12px; color:var(--t0); }
+#aba-agenda #cal-legenda i { width:14px; height:14px; margin:0; border-radius:4px; background:var(--c0); }
+#aba-agenda #cal-legenda i.lg-1 { background:var(--c1); } #aba-agenda #cal-legenda i.lg-2 { background:var(--c2); } #aba-agenda #cal-legenda i.lg-3 { background:var(--c3); }
+#aba-agenda .cal-resumo { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; margin:12px 0; }
+#aba-agenda .cal-resumo-head { display:none; }
+#aba-agenda .cal-resumo-grid { display:flex !important; flex-wrap:wrap; gap:8px; }
+#aba-agenda .cal-resumo .cal-kpi { display:flex; flex-direction:row-reverse; gap:5px; align-items:center; width:auto; min-height:36px; padding:4px 14px !important; border-radius:999px !important; box-shadow:none !important; }
+#aba-agenda .cal-resumo .cal-kpi span { font-size:13px !important; margin:0 !important; }
+@media (min-width:1100px) {
+  #aba-agenda .ag-colunas { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr); gap:24px; align-items:start; }
+  #aba-agenda #cal-grid button.cal-cell { aspect-ratio:1.15; }
+  #aba-agenda .cal-resumo { margin-top:0; }
+}
