@@ -1,71 +1,44 @@
 <div class="resumo">
-                        <div class="resumo-header-bar">
-                            <h2>Resumo</h2>
-                            <button type="button" class="resumo-fechar-mobile" data-acao="abrirResumoMobile" aria-label="Fechar">✕</button>
-                        </div>
+    <div class="resumo-header-bar">
+        <h2>Resumo</h2>
+        <button type="button" class="resumo-fechar-mobile" data-acao="abrirResumoMobile" aria-label="Fechar">✕</button>
+    </div>
 
-                        <div class="resumo-totais">
-                            <div class="resumo-total-item">
-                                <span>Materiais</span>
-                                <strong>R$ <span id="totalMateriais">0.00</span></strong>
-                            </div>
-                            <div class="resumo-total-item resumo-lucro">
-                                <span>Lucro</span>
-                                <strong>R$ <span id="lucro">0.00</span></strong>
-                            </div>
-                        </div>
+    <div class="orc-folha">
+        <div class="folha-topo">
+            <strong id="folhaOficina">ALDINEICAR</strong>
+            <small>Orçamento · <span id="folhaData"></span></small>
+        </div>
+            <div class="folha-linha"><span>Cliente</span><input type="text" id="clienteNome" aria-label="Nome do cliente" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Telefone</span><input type="tel" id="clienteTel" aria-label="Telefone / WhatsApp" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Cidade</span><input type="text" id="clienteCidade" aria-label="Cidade/UF" placeholder="tocar para preencher" value="Sátrio Dias/BA"></div>
+            <div class="folha-linha"><span>Endereço</span><input type="text" id="clienteEndereco" aria-label="Endereço" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Veículo</span><input type="text" id="veiculoModelo" aria-label="Modelo do veículo" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Placa</span><input type="text" id="veiculoPlaca" aria-label="Placa" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Ano</span><input type="text" id="veiculoAno" aria-label="Ano" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Cor</span><input type="text" id="veiculoCor" aria-label="Cor" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Avaliador</span><input type="text" id="nomeAvaliador" aria-label="Avaliador" placeholder="tocar para preencher"></div>
+            <div class="folha-linha"><span>Serviço</span><input type="text" id="tipoServico" aria-label="Tipo de serviço" placeholder="tocar para preencher"></div>
+        <ul id="folhaItens" class="folha-itens"></ul>
+        <div class="folha-linha folha-total"><span>Total R$</span><input type="number" id="valorCliente" aria-label="Valor total cobrado do cliente" inputmode="decimal" placeholder="0,00" data-acao-input="atualizarResumo"></div>
+    </div>
 
-                        <details class="resumo-grupo" open>
-                            <summary>👤 Cliente</summary>
-                            <div class="resumo-grupo-body">
-                                <input type="text" id="clienteNome" placeholder="Nome do cliente">
-                                <input type="text" id="clienteTel" placeholder="Telefone / WhatsApp">
-                                <div class="resumo-row-2">
-                                    <input type="text" id="clienteCidade" placeholder="Cidade/UF" value="Sátrio Dias/BA">
-                                    <input type="text" id="clienteEndereco" placeholder="Endereço">
-                                </div>
-                            </div>
-                        </details>
+    <div class="folha-interno">
+        <div><span>Materiais (só você vê)</span><strong>R$ <span id="totalMateriais">0.00</span></strong></div>
+        <div><span>Lucro (só você vê)</span><strong>R$ <span id="lucro">—</span></strong></div>
+    </div>
 
-                        <details class="resumo-grupo" open>
-                            <summary>🚗 Veículo / Serviço</summary>
-                            <div class="resumo-grupo-body">
-                                <input type="text" id="veiculoModelo" placeholder="Modelo (Ex: Palio)">
-                                <div class="resumo-row-2">
-                                    <input type="text" id="veiculoPlaca" placeholder="Placa">
-                                    <input type="text" id="veiculoAno" placeholder="Ano">
-                                </div>
-                                <div class="resumo-row-2">
-                                    <input type="text" id="veiculoCor" placeholder="Cor">
-                                    <input type="text" id="nomeAvaliador" placeholder="Avaliador">
-                                </div>
-                                <input type="text" id="tipoServico" placeholder="Tipo de serviço (Ex: Pintura geral)">
-                            </div>
-                        </details>
+    <div class="folha-fotos">
+        <div id="fotosOrcamentoPreview" class="fotos-grid"></div>
+        <label class="folha-foto-add" for="fotosOrcamentoFile">+ Fotos do serviço (até 4)</label>
+        <input type="file" id="fotosOrcamentoFile" accept="image/*" multiple class="prod-foto-input" data-acao-change="onFotosOrcamentoChange" data-args-change='[{"$":"this"}]'>
+        <button type="button" class="folha-link" data-acao="limparFotosOrcamento">Limpar fotos</button>
+    </div>
 
-                        <details class="resumo-grupo" open>
-                            <summary>📸 Fotos do serviço</summary>
-                            <div class="resumo-grupo-body">
-                                <p class="resumo-label" style="margin-bottom:8px;">Opcional — até 4 fotos (câmera ou galeria)</p>
-                                <div id="fotosOrcamentoPreview" class="fotos-grid"></div>
-                                <div class="fotos-acoes">
-                                    <label class="btn-foto-add" for="fotosOrcamentoFile">📷 Adicionar foto</label>
-                                    <input type="file" id="fotosOrcamentoFile" accept="image/*" multiple class="prod-foto-input" data-acao-change="onFotosOrcamentoChange" data-args-change='[{"$":"this"}]'>
-                                    <button type="button" class="btn-foto-limpar" data-acao="limparFotosOrcamento">Limpar fotos</button>
-                                </div>
-                            </div>
-                        </details>
-
-                        <details class="resumo-grupo" open>
-                            <summary>💰 Cobrança</summary>
-                            <div class="resumo-grupo-body">
-                                <label class="resumo-label">Valor total cobrado do cliente</label>
-                                <input type="number" id="valorCliente" placeholder="0,00" data-acao-input="atualizarResumo">
-                            </div>
-                        </details>
-
-                        <div class="resumo-acoes">
-                            <button class="btn-green" onclick="enviarWhatsApp()">📱 WhatsApp</button>
-                            <button class="btn-primary" data-acao="limparResumo">🗑️ Limpar</button>
-                        </div>
-                    </div>
+    <div class="folha-acoes">
+        <button type="button" class="folha-enviar" onclick="enviarWhatsApp()">Enviar ao cliente</button>
+        <button type="button" data-acao="gerarPDFdoResumo">Gerar PDF</button>
+        <button type="button" class="folha-salvar" data-acao="salvarOrcamento">Salvar orçamento</button>
+        <button type="button" class="folha-link" data-acao="limparResumo">Limpar tudo</button>
+    </div>
+</div>

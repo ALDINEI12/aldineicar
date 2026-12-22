@@ -374,45 +374,6 @@
   margin-bottom: 0;
 }
 
-.resumo div:has(#valorMaterial),
-.resumo div:has([id*=Material]) {
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  padding: 12px 16px;
-  border-radius: 10px;
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.resumo div:has(#valorCliente),
-.resumo div:has([id*=Cliente]) {
-  background: #0f172a;
-  color: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 24px;
-  border: none;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
-}
-
-.resumo div:has(#valorCliente) input,
-.resumo div:has([id*=Cliente]) input {
-  background: #1e293b;
-  border: 1px solid #334155;
-  color: white;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  padding: 12px;
-  margin-top: 8px;
-  text-align: center;
-  border-radius: 8px;
-}
-
 .resumo.resumo-anim {
   opacity: 0;
   transform: translateY(40px);

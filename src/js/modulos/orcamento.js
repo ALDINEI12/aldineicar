@@ -81,7 +81,24 @@ function atualizarResumo(){
  const tb = document.getElementById('matBarraTotal');
  if(tb) tb.innerText = totalMateriais.toFixed(2).replace('.', ',');
  if(tmo) tmo.innerText = totalMaoObra.toFixed(2);
- if(l) l.innerText = lucroReal.toFixed(2);
+ if(l) l.innerText = valorCobrado > 0 ? lucroReal.toFixed(2) : '—';
+ atualizarFolha();
+}
+
+// Folha do orçamento: nome da oficina, data e materiais escolhidos (sem preços)
+function atualizarFolha(){
+ const nome = document.getElementById('folhaOficina');
+ if (nome) nome.textContent = dadosOficina.nome || 'ALDINEICAR';
+ const data = document.getElementById('folhaData');
+ if (data) data.textContent = new Date().toLocaleDateString('pt-BR');
+ const ul = document.getElementById('folhaItens');
+ if (!ul) return;
+ ul.textContent = '';
+ materiais.filter(m => m.qtd > 0).forEach(m => {
+ const li = document.createElement('li');
+ li.textContent = m.qtd + 'x ' + m.nome;
+ ul.appendChild(li);
+ });
 }
 
 async function salvarMaterial(){

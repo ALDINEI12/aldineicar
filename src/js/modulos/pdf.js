@@ -147,6 +147,9 @@ function enviarWhatsApp() {
  textoWhats += `💰 *Valor Total:* R$ ${valor.toFixed(2)}\n\n`;
  textoWhats += `Aguardamos sua aprovação!`;
 
- window.open(`https://wa.me/?text=${encodeURIComponent(textoWhats)}`, '_blank');
+ let fone = (document.getElementById('clienteTel').value || '').replace(/\D/g, '');
+ if (fone.length === 10 || fone.length === 11) fone = '55' + fone;
+ else if (!(fone.startsWith('55') && (fone.length === 12 || fone.length === 13))) fone = '';
+ window.open(`https://wa.me/${fone}?text=${encodeURIComponent(textoWhats)}`, '_blank');
  }
 
