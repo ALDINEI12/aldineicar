@@ -18,14 +18,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 
     <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
-    <link rel="stylesheet" href="estilo.2c15d05e.css">
+    <link rel="stylesheet" href="estilo.958178f4.css">
     <link rel="stylesheet" href="tema.d1b470ad.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
     <link rel="stylesheet" href="visual.aa53cfce.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.dc06681d.js"></script>
+    <script src="app.34e51212.js"></script>
 </head>
 <body>
 
@@ -390,11 +390,6 @@
            </aside>
 
             <div class="content">
-                <div class="top-actions" id="top-actions-materiais">
-                    <button class="btn-primary" data-acao="abrirModal">➕ Novo Material</button>
-                    <button class="btn-green" data-acao="salvarOrcamento">💾 Salvar Orçamento</button>
-                    <button class="btn-primary" data-acao="gerarPDFdoResumo">📄 Gerar PDF</button>
-                </div>
 
                 <div class="main-layout">
                     <div class="aba-container">
@@ -770,15 +765,22 @@
 
 
                         <div id="aba-materiais">
-                            <div class="page-head">
-                                <div class="page-head-text"><h2>📦 Materiais</h2></div>
-                            </div>
-                            <div class="grupo-card grupo-card-tight">
-                                <div class="grupo-card-head"><span>Categorias</span></div>
-                                <div class="categorias-materiais" id="botoesCategorias"></div>
-                            </div>
-                            <div class="cards" id="lista"></div>
-                        </div>
+    <div class="mat-topo">
+        <h2>Materiais</h2>
+        <button type="button" class="mat-novo" data-acao="abrirModal">+ Novo</button>
+    </div>
+    <div class="categorias-materiais" id="botoesCategorias"></div>
+    <div class="mat-lista" id="lista"></div>
+    <div class="mat-barra">
+        <div class="mat-total"><span>Total de materiais</span><strong>R$ <span id="matBarraTotal">0,00</span></strong></div>
+        <div class="mat-acoes">
+            <button type="button" class="mat-zap" data-acao="compartilharListaMateriais">Enviar lista pelo WhatsApp</button>
+            <button type="button" class="mat-pdf" data-acao="gerarPDFdoResumo">Gerar PDF</button>
+            <button type="button" class="mat-salvar" data-acao="salvarOrcamento">Salvar orçamento</button>
+        </div>
+    </div>
+</div>
+
 
 <div id="aba-pdfeditor" style="display:none"></div>
 

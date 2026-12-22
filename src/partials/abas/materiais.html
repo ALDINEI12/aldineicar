@@ -1,10 +1,16 @@
 <div id="aba-materiais">
-                            <div class="page-head">
-                                <div class="page-head-text"><h2>📦 Materiais</h2></div>
-                            </div>
-                            <div class="grupo-card grupo-card-tight">
-                                <div class="grupo-card-head"><span>Categorias</span></div>
-                                <div class="categorias-materiais" id="botoesCategorias"></div>
-                            </div>
-                            <div class="cards" id="lista"></div>
-                        </div>
+    <div class="mat-topo">
+        <h2>Materiais</h2>
+        <button type="button" class="mat-novo" data-acao="abrirModal">+ Novo</button>
+    </div>
+    <div class="categorias-materiais" id="botoesCategorias"></div>
+    <div class="mat-lista" id="lista"></div>
+    <div class="mat-barra">
+        <div class="mat-total"><span>Total de materiais</span><strong>R$ <span id="matBarraTotal">0,00</span></strong></div>
+        <div class="mat-acoes">
+            <button type="button" class="mat-zap" data-acao="compartilharListaMateriais">Enviar lista pelo WhatsApp</button>
+            <button type="button" class="mat-pdf" data-acao="gerarPDFdoResumo">Gerar PDF</button>
+            <button type="button" class="mat-salvar" data-acao="salvarOrcamento">Salvar orçamento</button>
+        </div>
+    </div>
+</div>

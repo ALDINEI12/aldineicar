@@ -1,0 +1,42 @@
+/* Aba Materiais: lista compacta */
+#aba-materiais .mat-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+#aba-materiais .mat-topo h2 { margin: 0; font-size: 30px; color: var(--ink); }
+#aba-materiais button { width: auto; margin: 0; cursor: pointer; font-family: inherit; box-shadow: none; }
+#aba-materiais .mat-novo { min-height: 44px; padding: 0 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; font-weight: 700; }
+#aba-materiais #botoesCategorias { display: flex; flex-wrap: wrap !important; gap: 6px; margin-bottom: 12px; overflow: visible; padding: 0; }
+#aba-materiais #botoesCategorias button { min-height: 40px; padding: 0 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; font-size: 14px; font-weight: 500; }
+#aba-materiais #botoesCategorias button.active { background: #14182b !important; border-color: #14182b !important; color: #fff !important; }
+html[data-theme="dark"] #aba-materiais #botoesCategorias button.active { background: #b91c1c !important; border-color: #b91c1c !important; }
+#aba-materiais .mat-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap: 28px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+#aba-materiais .mat-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+#aba-materiais .mat-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+#aba-materiais .mat-nome { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+#aba-materiais .mat-sub { font-size: 14px; color: var(--muted); }
+#aba-materiais .mat-links { display: flex; gap: 14px; }
+#aba-materiais .mat-links button { padding: 4px 0; background: transparent; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; }
+#aba-materiais .mat-qtd { display: flex; align-items: center; gap: 6px; }
+#aba-materiais .mat-qtd span { min-width: 26px; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); }
+#aba-materiais .mat-qtd button { width: 44px; height: 44px; padding: 0; border-radius: 10px; font-size: 20px; }
+#aba-materiais .mat-qtd .mat-menos { background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); }
+#aba-materiais .mat-qtd .mat-mais { background: #14182b !important; color: #fff !important; border: 0; }
+html[data-theme="dark"] #aba-materiais .mat-qtd .mat-mais { background: #b91c1c !important; }
+#aba-materiais .lista-vazia { padding: 24px 0; grid-column: 1 / -1; text-align: center; }
+#aba-materiais .mat-barra { position: sticky; bottom: calc(var(--nav-h) + 8px + env(safe-area-inset-bottom, 0px)); z-index: 20; margin-top: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); }
+#aba-materiais .mat-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; color: var(--muted); font-size: 14px; }
+#aba-materiais .mat-total strong { font-size: 22px; color: var(--ink); }
+#aba-materiais .mat-acoes { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+#aba-materiais .mat-acoes button { min-height: 46px; border-radius: 12px; font-size: 15px; font-weight: 700; }
+#aba-materiais .mat-acoes .mat-zap { grid-column: 1 / -1; background: #0b7a50 !important; color: #fff !important; border: 0; }
+#aba-materiais .mat-pdf { background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); }
+#aba-materiais .mat-salvar { background: #b92d27 !important; color: #fff !important; border: 0; }
+@media (max-width: 992px) {
+  body #btn-resumo-flutuante { bottom: calc(var(--nav-h) + 205px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+/* Computador */
+@media (min-width: 993px) {
+  #aba-materiais .mat-barra { bottom: 16px; }
+  #aba-materiais .mat-acoes { grid-template-columns: 1.6fr 1fr 1.2fr; }
+  #aba-materiais .mat-acoes .mat-zap { grid-column: auto; }
+}
+/* mantém a barra do total fixa ao rolar: o body não pode virar uma segunda área de rolagem */
+body:has(#aba-materiais[style*="display: block"]) { overflow-x: clip !important; overflow-y: visible !important; }

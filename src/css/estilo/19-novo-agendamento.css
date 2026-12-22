@@ -22,3 +22,8 @@
 #modal-novo-agendamento .agw .agw-avancar { flex: 1; padding: 14px; background: var(--brand); color: #fff; border: 0; border-radius: 10px; font-weight: 700; }
 html[data-theme="dark"] #modal-novo-agendamento .agw .agw-chip[aria-pressed="true"] { background: #b91c1c !important; border-color: #b91c1c !important; color: #fff !important; }
 html[data-theme="dark"] #modal-novo-agendamento .agw .agw-avancar { background: #dc2626 !important; color: #fff !important; }
+/* Computador: mais largo e sem esticar a altura */
+@media (min-width: 993px) {
+  #modal-novo-agendamento .agw { max-width: 600px; min-height: 0; }
+  #modal-novo-agendamento #agwHoras { grid-template-columns: repeat(6, 1fr); }
+}

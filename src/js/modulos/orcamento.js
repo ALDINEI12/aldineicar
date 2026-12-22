@@ -18,21 +18,19 @@ function render(){
  }
  filtrados.forEach(({ item, index }) => {
  lista.innerHTML += `
- <div class="card mat-card${item.qtd > 0 ? ' mat-card-ativo' : ''}">
- <div class="mat-line1">
+ <div class="mat-row${item.qtd > 0 ? ' mat-row-ativo' : ''}">
+ <div class="mat-info">
  <h3 class="mat-nome">${item.nome}</h3>
- <div class="mat-card-menu">
- <button type="button" class="mat-icon-btn" onclick="editarMaterial(${index})">✏️</button>
- <button type="button" class="mat-icon-btn mat-icon-del" onclick="deletarMaterial(${index})">🗑️</button>
+ <span class="mat-sub">${item.cat} · R$ ${Number(item.valor).toFixed(2).replace('.', ',')}</span>
+ <span class="mat-links">
+ <button type="button" onclick="editarMaterial(${index})">Editar</button>
+ <button type="button" onclick="deletarMaterial(${index})">Excluir</button>
+ </span>
  </div>
- </div>
- <div class="mat-line2">
- <span class="mat-preco">R$ ${Number(item.valor).toFixed(2)}</span>
- <div class="controls">
- <button type="button" class="btn-minus" onclick="menos(${index})">−</button>
- <div class="qtd">${item.qtd}</div>
- <button type="button" class="btn-plus" onclick="mais(${index})">+</button>
- </div>
+ <div class="mat-qtd">
+ <button type="button" class="mat-menos" aria-label="Diminuir" onclick="menos(${index})">−</button>
+ <span>${item.qtd}</span>
+ <button type="button" class="mat-mais" aria-label="Aumentar" onclick="mais(${index})">+</button>
  </div>
  </div>
  `;
@@ -80,6 +78,8 @@ function atualizarResumo(){
  const l = document.getElementById('lucro');
 
  if(tm) tm.innerText = totalMateriais.toFixed(2);
+ const tb = document.getElementById('matBarraTotal');
+ if(tb) tb.innerText = totalMateriais.toFixed(2).replace('.', ',');
  if(tmo) tmo.innerText = totalMaoObra.toFixed(2);
  if(l) l.innerText = lucroReal.toFixed(2);
 }
@@ -115,8 +115,8 @@ async function editarMaterial(index){
 
 function buscar(texto){
  texto = texto.toLowerCase();
- document.querySelectorAll('#lista .card').forEach(card=>{
- card.style.display = card.innerText.toLowerCase().includes(texto) ? 'block' : 'none';
+ document.querySelectorAll('#lista .mat-row').forEach(card=>{
+ card.style.display = card.innerText.toLowerCase().includes(texto) ? '' : 'none';
  });
  }
 
@@ -303,7 +303,6 @@ function filtrarCategoria(cat){
  box.querySelectorAll('button').forEach(b => {
  const t = (b.innerText || '').trim();
  b.classList.toggle('active', t === cat);
- if (t === 'Todos') b.classList.toggle('btn-green', t === cat);
  });
  }
  render();
@@ -391,7 +390,7 @@ function renderCategoriasETelas() {
  containerBotoes.innerHTML = '';
  config.categorias.forEach(cat => {
  const isActive = cat === categoriaAtual;
- const btnClass = cat === 'Todos' ? 'btn-green' : (isActive ? 'active' : '');
+ const btnClass = isActive ? 'active' : '';
  containerBotoes.innerHTML += `<button onclick="filtrarCategoria('${cat}')" class="${btnClass}">${cat}</button>`;
  });
  }
@@ -418,3 +417,24 @@ function fecharModalMaterial() {
  animFecharModal(document.getElementById('modal'));
 }
 
+// Lista para o fornecedor: só nomes, tipos e quantidades (sem valores nem dados do cliente)
+function montarListaMateriais() {
+ const grupos = {};
+ materiais.filter(m => m.qtd > 0).forEach(m => {
+ const cat = m.cat || 'Outros';
+ (grupos[cat] = grupos[cat] || []).push('• ' + m.qtd + 'x ' + m.nome);
+ });
+ const cats = Object.keys(grupos);
+ if (!cats.length) return '';
+ return '*LISTA DE MATERIAIS*\n\n' + cats.map(c => '*' + c + '*\n' + grupos[c].join('\n')).join('\n\n');
+}
+
+function compartilharListaMateriais() {
+ const texto = montarListaMateriais();
+ if (!texto) {
+ if (typeof mostrarToast === 'function') mostrarToast('Escolha a quantidade de pelo menos um material.', 'aviso');
+ else alert('Escolha a quantidade de pelo menos um material.');
+ return;
+ }
+ window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
+}
