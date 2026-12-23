@@ -19,13 +19,13 @@
 
     <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
     <link rel="stylesheet" href="estilo.7d101171.css">
-    <link rel="stylesheet" href="tema.05f819b9.css">
+    <link rel="stylesheet" href="tema.a3157dac.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
     <link rel="stylesheet" href="visual.aa53cfce.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.3983088f.js"></script>
+    <script src="app.3fe82823.js"></script>
 </head>
 <body>
 
@@ -1105,10 +1105,21 @@
     </div>
 
     <div class="modal" id="modalOficina">
-        <div class="modal-content">
-            <h2>Dados da Minha Oficina</h2>
-
-            <label style="font-size:11px; font-weight:bold; color:#ffd700; display:block; margin-top:10px;">RAMO DE ATUAÇÃO / ESPECIALIDADE</label>
+<div class="modal-content cfg">
+<h2>Minha Oficina</h2>
+<div class="cfg-corpo">
+<nav class="cfg-inicio">
+<div id="cfgPendencias" class="cfg-card"></div>
+<button type="button" class="cfg-linha" data-sec="dados" data-acao="cfgAbrir" data-args='["dados"]'><span class="cfg-ico">🏪</span><span class="cfg-txt">Dados da oficina<small id="cfgRes-dados"></small></span><span class="cfg-seta">›</span></button>
+<button type="button" class="cfg-linha" data-sec="pagamentos" data-acao="cfgAbrir" data-args='["pagamentos"]'><span class="cfg-ico">💰</span><span class="cfg-txt">Pagamentos<small id="cfgRes-pagamentos"></small></span><span class="cfg-seta">›</span></button>
+<button type="button" class="cfg-linha" data-sec="vitrine" data-acao="cfgAbrir" data-args='["vitrine"]'><span class="cfg-ico">🌐</span><span class="cfg-txt">Vitrine<small id="cfgRes-vitrine"></small></span><span class="cfg-seta">›</span></button>
+<button type="button" class="cfg-linha" data-sec="alarme" data-acao="cfgAbrir" data-args='["alarme"]'><span class="cfg-ico">⏰</span><span class="cfg-txt">Alarme da agenda<small id="cfgRes-alarme"></small></span><span class="cfg-seta">›</span></button>
+<button type="button" class="cfg-linha" data-sec="aparencia" data-acao="cfgAbrir" data-args='["aparencia"]'><span class="cfg-ico">🎨</span><span class="cfg-txt">Aparência<small id="cfgRes-aparencia"></small></span><span class="cfg-seta">›</span></button>
+</nav>
+<div class="cfg-paineis">
+<section class="cfg-sec" data-sec="dados">
+<div class="cfg-topo"><button type="button" class="cfg-voltar" data-acao="cfgAbrir" data-args='[""]' aria-label="Voltar">‹</button><h3>Dados da oficina</h3></div>
+<label style="font-size:11px; font-weight:bold; color:#ffd700; display:block; margin-top:10px;">RAMO DE ATUAÇÃO / ESPECIALIDADE</label>
             <select id="oficinaProfissao" style="background:#2d2d2d; color:white; border:none; padding:12px; width:100%; border-radius:8px; margin-top:6px;">
             <option value="pintor">🎨 Pintura Automotiva</option>
             <option value="mecanico">🔧 Mecânica Geral</option>
@@ -1116,41 +1127,46 @@
             <option value="funileiro">🔨 Funilaria / Chapista</option>
             <option value="leiloeiro">🔨 Leiloeiro</option>
             </select>
-            
-            <label style="font-size:11px; font-weight:bold; color:#ffd700; display:block; margin-top:10px;">LOGO DA OFICINA</label>
+<p class="cfg-nota">Trocar o ramo pode carregar outra lista de materiais.</p>
+<label style="font-size:11px; font-weight:bold; color:#ffd700; display:block; margin-top:10px;">LOGO DA OFICINA</label>
             <input type="file" id="oficinaLogoFile" accept="image/*" data-acao-change="processarNovaLogo" data-args-change='[{"$":"this"}]' style="background: #2d2d2d; color: white; border: none; padding: 5px;">
             <div id="previewLogoModal" style="margin-top: 5px; text-align: center;"></div>
-            
-            <label style="font-size:11px; font-weight:bold; color:#ffd700; display:block; margin-top:10px;">NOME COMERCIAL</label>
+<label style="font-size:11px; font-weight:bold; color:#ffd700; display:block; margin-top:10px;">NOME COMERCIAL</label>
             <input type="text" id="oficinaNome" placeholder="Nome Comercial" value="ALDINEICAR">
-            
-            <input type="text" id="oficinaCnpj" placeholder="CNPJ / CPF">
-            <input type="text" id="oficinaEnd" placeholder="Endereço Completo">
-            <input type="text" id="oficinaCep" placeholder="CEP e Cidade/UF">
-            <input type="text" id="oficinaFone" placeholder="Telefone(s)">
-            <input type="text" id="oficinaEmail" placeholder="E-mail">
-            <input type="text" id="oficinaPix" placeholder="Chave PIX para pagamento (modo manual)">
-            <label style="font-size:11px; font-weight:bold; color:#22c55e; display:block; margin-top:14px;">MERCADO PAGO — PIX AUTOMÁTICO NA LOJA</label>
+<label class="cfg-rot" for="oficinaCnpj">CNPJ ou CPF</label>
+<input type="text" id="oficinaCnpj" placeholder="CNPJ / CPF">
+<label class="cfg-rot" for="oficinaEnd">Endereço</label>
+<input type="text" id="oficinaEnd" placeholder="Endereço Completo">
+<label class="cfg-rot" for="oficinaCep">CEP e cidade/UF</label>
+<input type="text" id="oficinaCep" placeholder="CEP e Cidade/UF">
+<label class="cfg-rot" for="oficinaFone">Telefone</label>
+<input type="text" id="oficinaFone" placeholder="Telefone(s)">
+<label class="cfg-rot" for="oficinaEmail">E-mail</label>
+<input type="text" id="oficinaEmail" placeholder="E-mail">
+</section>
+<section class="cfg-sec" data-sec="pagamentos">
+<div class="cfg-topo"><button type="button" class="cfg-voltar" data-acao="cfgAbrir" data-args='[""]' aria-label="Voltar">‹</button><h3>Pagamentos</h3></div>
+<label class="cfg-rot" for="oficinaPix">Chave PIX (pagamento manual)</label>
+<input type="text" id="oficinaPix" placeholder="Chave PIX para pagamento (modo manual)">
+<label style="font-size:11px; font-weight:bold; color:#22c55e; display:block; margin-top:14px;">MERCADO PAGO — PIX AUTOMÁTICO NA LOJA</label>
             <p style="font-size:11px;color:#94a3b8;margin:4px 0 10px;line-height:1.45;">Conecte a conta Mercado Pago da oficina com <b>um toque</b>. O cliente paga e o dinheiro cai <b>na conta dela</b>, com confirmação automática. Não precisa copiar token.</p>
             <p id="oficinaMpStatus" style="font-size:12px;margin:0 0 10px;color:#94a3b8;"></p>
             <button type="button" id="btnConectarMp" data-acao="conectarMercadoPagoOficina" style="width:100%;padding:14px;background:linear-gradient(135deg,#009ee3,#007eb5);color:#fff;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:8px;">🔗 Conectar Mercado Pago</button>
             <button type="button" id="btnDesconectarMp" data-acao="desconectarMercadoPagoOficina" style="display:none;width:100%;padding:12px;background:#3f3f46;color:#e4e4e7;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">Desconectar Mercado Pago</button>
             <input type="hidden" id="oficinaMpToken" value="">
-            <label style="font-size:11px; font-weight:bold; color:#ffd700; display:block; margin-top:14px;">CONTATOS NA VITRINE</label>
-            <input type="text" id="oficinaWhatsapp" placeholder="WhatsApp (DDD, ex: 75999999999)">
-            <input type="text" id="oficinaInstagram" placeholder="Instagram (@usuario)">
-            <input type="text" id="oficinaMaps" placeholder="Link Google Maps (opcional)">
-            <label style="font-size:11px; font-weight:bold; color:#a78bfa; display:block; margin-top:16px;">🎨 APARÊNCIA</label>
-            <p style="font-size:11px;color:#94a3b8;margin:4px 0 10px;line-height:1.45;">Escolha o tema claro ou escuro do aplicativo.</p>
-            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-              <button type="button" id="btnToggleTema" data-acao="alternarTemaApp" style="flex:1;min-width:140px;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;background:#1e293b;color:#e2e8f0;">🌙 Tema escuro</button>
-              <select id="selectTemaApp" data-acao-change="definirTemaApp" data-args-change='[{"$":"this.value"}]' style="flex:1;min-width:120px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-weight:700;">
-                <option value="light">Claro</option>
-                <option value="dark">Escuro</option>
-              </select>
-            </div>
-            <label style="font-size:11px; font-weight:bold; color:#fbbf24; display:block; margin-top:16px;">⏰ ALARME DA AGENDA</label>
-            <p style="font-size:11px;color:#94a3b8;margin:4px 0 10px;line-height:1.45;">Um dia antes de cada agendamento, o app avisa como um alarme do celular (notificação). O site precisa estar instalado ou aberto ao menos uma vez no dia para disparar.</p>
+</section>
+<section class="cfg-sec" data-sec="vitrine">
+<div class="cfg-topo"><button type="button" class="cfg-voltar" data-acao="cfgAbrir" data-args='[""]' aria-label="Voltar">‹</button><h3>Vitrine</h3></div>
+<label class="cfg-rot" for="oficinaWhatsapp">WhatsApp com DDD</label>
+<input type="text" id="oficinaWhatsapp" placeholder="WhatsApp (DDD, ex: 75999999999)">
+<label class="cfg-rot" for="oficinaInstagram">Instagram</label>
+<input type="text" id="oficinaInstagram" placeholder="Instagram (@usuario)">
+<label class="cfg-rot" for="oficinaMaps">Link do Google Maps (opcional)</label>
+<input type="text" id="oficinaMaps" placeholder="Link Google Maps (opcional)">
+</section>
+<section class="cfg-sec" data-sec="alarme">
+<div class="cfg-topo"><button type="button" class="cfg-voltar" data-acao="cfgAbrir" data-args='[""]' aria-label="Voltar">‹</button><h3>Alarme da agenda</h3></div>
+<p style="font-size:11px;color:#94a3b8;margin:4px 0 10px;line-height:1.45;">Um dia antes de cada agendamento, o app avisa como um alarme do celular (notificação). O site precisa estar instalado ou aberto ao menos uma vez no dia para disparar.</p>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
               <button type="button" id="btn-toggle-notif" onclick="alternarNotificacoes()" style="flex:1;min-width:140px;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;background:#10b981;color:#fff;">🔔 Ativadas</button>
               <label style="font-size:12px;color:#e2e8f0;font-weight:700;">Horário do aviso
@@ -1158,10 +1174,27 @@
               </label>
             </div>
             <button type="button" data-acao="testarAlarmeAgenda" style="width:100%;padding:11px;margin-bottom:10px;background:#334155;color:#e2e8f0;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">🔔 Testar alarme agora</button>
-            <button class="btn-green" data-acao="salvarDadosOficina">Salvar Dados</button>
-            <button class="btn-primary" data-acao="fecharModalOficina">Fechar</button>
-        </div>
-    </div>
+</section>
+<section class="cfg-sec" data-sec="aparencia">
+<div class="cfg-topo"><button type="button" class="cfg-voltar" data-acao="cfgAbrir" data-args='[""]' aria-label="Voltar">‹</button><h3>Aparência</h3></div>
+<p style="font-size:11px;color:#94a3b8;margin:4px 0 10px;line-height:1.45;">Escolha o tema claro ou escuro do aplicativo.</p>
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <button type="button" id="btnToggleTema" data-acao="alternarTemaApp" style="flex:1;min-width:140px;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;background:#1e293b;color:#e2e8f0;">🌙 Tema escuro</button>
+              <select id="selectTemaApp" data-acao-change="definirTemaApp" data-args-change='[{"$":"this.value"}]' style="flex:1;min-width:120px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-weight:700;">
+                <option value="light">Claro</option>
+                <option value="dark">Escuro</option>
+              </select>
+            </div>
+</section>
+</div>
+</div>
+<div class="cfg-rodape">
+<button class="btn-green" id="cfgSalvar" data-acao="salvarDadosOficina">Salvar Dados</button>
+<button class="btn-primary" data-acao="fecharModalOficina">Fechar</button>
+</div>
+</div>
+</div>
+
 
     <input type="hidden" id="editandoId">
 

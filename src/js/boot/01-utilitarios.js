@@ -102,7 +102,7 @@ let dadosOficina = {
  cep: '',
  fone: '',
  email: '',
- pix: '11684388538',
+ pix: '',
  logoBase64: '',
  profissao: 'pintor',
  whatsapp: '',

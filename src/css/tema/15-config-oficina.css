@@ -1,0 +1,28 @@
+/* ---------- Configuração da oficina: lista + pendências ---------- */
+body .modal-content.cfg{display:flex;flex-direction:column;padding:18px;max-height:90vh;max-height:90dvh;overflow:hidden}
+.cfg-corpo{flex:1;min-height:0;overflow-y:auto;margin-top:10px}
+.cfg-card{border:1px solid #323945;border-radius:10px;padding:12px;margin-bottom:8px;font-size:13px}
+.cfg-barra{height:6px;background:#2a303a;border-radius:3px;margin:8px 0;overflow:hidden}
+.cfg-barra i{display:block;height:100%;background:#22c55e}
+body .cfg button.cfg-falta{display:block;background:none;color:#fbbf24;text-align:left;padding:5px 0;margin:0;font-size:12px}
+body .cfg button.cfg-linha{display:flex;align-items:center;gap:12px;text-align:left;background:none;color:#f4f5f7;border-bottom:1px solid #2a303a;border-radius:0;padding:13px 4px;margin:0}
+.cfg-ico{font-size:18px}.cfg-txt{flex:1;min-width:0}.cfg-seta{color:#8a919b;font-size:20px}
+.cfg-txt small{display:block;color:#939ba7;font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfg-sec{display:none}.cfg-sec.ativa{display:block}
+.cfg:not([data-aberta=""]) .cfg-inicio{display:none}
+.cfg-topo{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cfg-topo h3{margin:0}
+body .cfg button.cfg-voltar{width:40px;height:40px;padding:0;margin:0;background:#1d2128;color:#fff;font-size:22px}
+.cfg-rot{display:block;font-size:12px;color:#b3bac4;font-weight:600;margin-top:4px}
+.cfg-nota{font-size:12px;color:#94a3b8;margin:6px 0 0}
+.cfg-rodape{padding-top:8px;border-top:1px solid #2a303a}
+@media (min-width:760px){
+ body .modal-content.cfg{max-width:760px;height:600px}
+ .cfg-corpo{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;overflow:hidden}
+ .cfg:not([data-aberta=""]) .cfg-inicio{display:block}
+ .cfg-inicio,.cfg-paineis{overflow-y:auto;min-height:0}
+ body .cfg button.cfg-linha.ativa{background:#1d2128}
+ body .cfg button.cfg-voltar{display:none}
+}
+.cfg-rodape{display:flex;gap:8px;flex-direction:row-reverse}
+body .cfg .cfg-rodape button{flex:1;margin:0}

@@ -9,5 +9,5 @@ const NOTIF_KEY = 'aldineicar_notif_ativas';
 
 const NOTIF_SEEN_KEY = 'aldineicar_notif_seen_ids';
 
-const CHAVE_PIX_PADRAO = '11684388538';
+const CHAVE_PIX_PADRAO = '';
 

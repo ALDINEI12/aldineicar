@@ -145,6 +145,7 @@ async function salvarDadosOficina() {
 function abrirModalOficina() {
  if (typeof atualizarInputsOficina === 'function') atualizarInputsOficina();
  if (typeof carregarHoraAlarmeAgendaUI === 'function') carregarHoraAlarmeAgendaUI();
+ cfgIniciar();
  animAbrirModal(document.getElementById('modalOficina'), 'flex');
 }
 
@@ -152,3 +153,80 @@ function fecharModalOficina() {
  animFecharModal(document.getElementById('modalOficina'));
 }
 
+
+/* ---------- Layout da configuração: lista de seções + pendências ---------- */
+let cfgAlterado = false;
+
+function cfgValor(id) {
+ const el = document.getElementById(id);
+ return el ? String(el.value || '').trim() : '';
+}
+
+function cfgPendencias() {
+ return [
+  ['Nome, endereço e telefone', 'dados', !!(cfgValor('oficinaNome') && cfgValor('oficinaEnd') && cfgValor('oficinaFone'))],
+  ['Logo da oficina', 'dados', !!dadosOficina.logoBase64],
+  ['Chave PIX', 'pagamentos', !!cfgValor('oficinaPix')],
+  ['Mercado Pago', 'pagamentos', !!dadosOficina.mp_access_token],
+  ['WhatsApp na vitrine', 'vitrine', !!cfgValor('oficinaWhatsapp')]
+ ];
+}
+
+function cfgAtualizar() {
+ const itens = cfgPendencias();
+ const faltam = itens.filter(function(i) { return !i[2]; });
+ const feitos = itens.length - faltam.length;
+ const card = document.getElementById('cfgPendencias');
+ card.style.display = faltam.length ? '' : 'none';
+ card.innerHTML = '<b>Perfil ' + feitos + ' de ' + itens.length + ' completo</b>' +
+  '<div class="cfg-barra"><i style="width:' + (feitos / itens.length * 100) + '%"></i></div>' +
+  faltam.map(function(i) {
+   return '<button type="button" class="cfg-falta" data-acao="cfgAbrir" data-args=\'["' + i[1] + '"]\'>Falta: ' + i[0] + ' ›</button>';
+  }).join('');
+
+ const ramo = document.getElementById('oficinaProfissao');
+ const notif = document.getElementById('btn-toggle-notif');
+ const ligado = notif && !/desativ/i.test(notif.textContent);
+ const resumos = {
+  dados: (cfgValor('oficinaNome') || 'Sem nome') + ' · ' + (ramo.selectedOptions[0] ? ramo.selectedOptions[0].text.replace(/^\S+\s/, '') : ''),
+  pagamentos: dadosOficina.mp_access_token ? 'Mercado Pago conectado' : (cfgValor('oficinaPix') ? 'PIX manual' : 'Não configurado'),
+  vitrine: cfgValor('oficinaWhatsapp') || 'Sem contatos',
+  alarme: ligado ? 'Ativado, ' + cfgValor('alarmeAgendaHora') : 'Desativado',
+  aparencia: cfgValor('selectTemaApp') === 'dark' ? 'Tema escuro' : 'Tema claro'
+ };
+ Object.keys(resumos).forEach(function(k) {
+  document.getElementById('cfgRes-' + k).textContent = resumos[k];
+ });
+}
+
+function cfgAbrir(sec) {
+ const caixa = document.querySelector('#modalOficina .cfg');
+ // no PC a lista fica ao lado, então sempre há uma seção aberta
+ if (!sec && window.matchMedia('(min-width: 760px)').matches) sec = 'dados';
+ caixa.dataset.aberta = sec || '';
+ caixa.querySelectorAll('.cfg-sec, .cfg-linha').forEach(function(el) {
+  el.classList.toggle('ativa', el.dataset.sec === sec);
+ });
+ const formulario = ['dados', 'pagamentos', 'vitrine'].indexOf(sec) >= 0;
+ document.getElementById('cfgSalvar').style.display = (formulario || cfgAlterado) ? '' : 'none';
+ cfgAtualizar();
+ caixa.querySelector('.cfg-corpo').scrollTop = 0;
+}
+
+function cfgIniciar() {
+ cfgAlterado = false;
+ const caixa = document.querySelector('#modalOficina .cfg');
+ if (!caixa.dataset.pronto) {
+  caixa.dataset.pronto = '1';
+  const aoMudar = function(ev) {
+   if (ev.target.closest('[data-sec="dados"], [data-sec="pagamentos"], [data-sec="vitrine"]')) {
+    cfgAlterado = true;
+    document.getElementById('cfgSalvar').style.display = '';
+   }
+   cfgAtualizar();
+  };
+  caixa.addEventListener('input', aoMudar);
+  caixa.addEventListener('change', aoMudar);
+ }
+ cfgAbrir('');
+}
