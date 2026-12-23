@@ -1,0 +1,5 @@
+/* Correções do modo escuro: só cores, o layout não muda */
+html[data-theme="dark"] { --brand: #dc2626; --brand-2: #b91c1c; }
+html[data-theme="dark"] body .dash-fat-card :is(.dash-fat-label, .dash-fat-valor, .dash-fat-hint, .dash-fat-icon, .dash-fat-eye, .dash-fat-expand) { color: #1c1300 !important; }
+html[data-theme="dark"] body #btn-resumo-flutuante { background: #dc2626 !important; }
+html[data-theme="dark"] body :is(#servVitrineFotoPreview, .btn-foto-escolher) { background: #14171c !important; color: #e6e8ec !important; border-color: #3a424e !important; }
