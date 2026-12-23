@@ -35,7 +35,7 @@ function preencherSelectCategoriasGastos() {
  sel.innerHTML = CATEGORIAS_GASTOS.map(c =>
  '<option value="' + c + '">' + c + '</option>'
  ).join('');
- if (atual && CATEGORIAS_GASTOS.indexOf(atual) >= 0) sel.value = atual;
+ if (atual) { if (CATEGORIAS_GASTOS.indexOf(atual) < 0) sel.add(new Option(atual, atual)); sel.value = atual; }
 }
 
 function limparFormGasto() {
@@ -52,6 +52,8 @@ function limparFormGasto() {
  if (val) val.value = '';
  const obs = document.getElementById('gastoObs');
  if (obs) obs.value = '';
+ const chkPago = document.getElementById('gastoPago');
+ if (chkPago) chkPago.checked = true;
  const cat = document.getElementById('gastoCategoria');
  if (cat) cat.value = CATEGORIAS_GASTOS[0];
  const btn = document.getElementById('btnSalvarGasto');
@@ -85,6 +87,7 @@ async function salvarGastoOficina() {
  }
 
  if (!Array.isArray(gastosOficina)) gastosOficina = [];
+ const pago = !document.getElementById('gastoPago') || document.getElementById('gastoPago').checked;
 
  if (editId) {
  const idx = gastosOficina.findIndex(g => String(g.id) === String(editId));
@@ -95,7 +98,8 @@ async function salvarGastoOficina() {
  descricao: descricao,
  categoria: categoria,
  valor: valor,
- obs: obs
+ obs: obs,
+ pago: pago
  };
  if (typeof mostrarToast === 'function') mostrarToast('Despesa atualizada!', 'sucesso');
  }
@@ -107,6 +111,7 @@ async function salvarGastoOficina() {
  categoria: categoria,
  valor: valor,
  obs: obs,
+ pago: pago,
  created_at: new Date().toISOString()
  });
  if (typeof mostrarToast === 'function') mostrarToast('Despesa adicionada!', 'sucesso');
@@ -151,6 +156,8 @@ function prepararEdicaoGasto(id) {
  if (val) val.value = g.valor != null ? g.valor : '';
  const obs = document.getElementById('gastoObs');
  if (obs) obs.value = g.obs || '';
+ const chkPago = document.getElementById('gastoPago');
+ if (chkPago) chkPago.checked = gstEstaPago(g);
  const btn = document.getElementById('btnSalvarGasto');
  if (btn) btn.textContent = '💾 Salvar alteração';
  const btnCancel = document.getElementById('btnCancelarEditGasto');
@@ -178,6 +185,47 @@ async function removerGastoOficina(id) {
  }
 }
 
+function gstEstaPago(g) {
+ return (parseFloat(g.valor) || 0) > 0 && g.pago !== false;
+}
+
+async function gstMarcarPago(id, pago) {
+ const g = (gastosOficina || []).find(x => String(x.id) === String(id));
+ if (!g) return;
+ g.pago = !!pago;
+ renderGastosOficina();
+ try { await salvarNoBanco(false, true); } catch (e) {}
+ if (typeof mostrarToast === 'function') mostrarToast(g.descricao + (pago ? ': marcada como paga' : ': voltou para a pagar'), 'sucesso');
+}
+
+function gstCartao(g) {
+ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const brl = v => typeof formatarBRL === 'function' ? formatarBRL(v) : ('R$ ' + v.toFixed(2));
+ const v = parseFloat(g.valor) || 0, pago = gstEstaPago(g);
+ const id = esc(g.id).replace(/'/g, "\\'");
+ const p = String(g.data || '').split('-').map(Number);
+ const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+ const dias = Math.round((new Date(p[0], p[1] - 1, p[2]) - hoje) / 86400000);
+ let quando = 'Paga', atrasada = false;
+ if (!pago) {
+  atrasada = dias < 0;
+  quando = atrasada ? 'Venceu há ' + (-dias) + (dias === -1 ? ' dia' : ' dias') : dias === 0 ? 'Vence hoje' : dias === 1 ? 'Vence amanhã' : 'Vence em ' + dias + ' dias';
+ }
+ let h = '<div class="gv-item' + (pago ? ' paga' : atrasada || dias <= 1 ? ' urgente' : '') + '"><div class="gv-linha">'
+  + '<span class="gv-dia">' + esc(String(g.data || '').slice(8, 10)) + '</span>'
+  + '<div class="gv-info"><b>' + esc(g.descricao || 'Despesa') + '</b><span>' + quando + ' · ' + esc(g.recorrente_id ? 'Conta fixa' : (g.categoria || 'Outros')) + '</span></div>'
+  + (v > 0 ? '<b class="gv-valor">' + brl(v) + '</b>' : '') + '</div>';
+ if (v <= 0) h += '<label class="gv-digitar">Valor (R$)<input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00" onchange="gstSalvarValorFixa(\'' + id + '\', this.value)"></label>';
+ else if (!pago) h += '<button type="button" class="gv-pagar" onclick="gstMarcarPago(\'' + id + '\', true)">Marcar como paga</button>';
+ h += '<details><summary>Opções</summary>' + (g.obs ? '<p>' + esc(g.obs) + '</p>' : '') + '<div class="gv-acoes">'
+  + (pago ? '<button type="button" onclick="gstMarcarPago(\'' + id + '\', false)">Desfazer pagamento</button>' : '')
+  + '<button type="button" onclick="prepararEdicaoGasto(\'' + id + '\')">Editar</button>'
+  + '<button type="button" onclick="removerGastoOficina(\'' + id + '\')">Excluir</button>'
+  + (g.recorrente_id ? '<button type="button" onclick="gstPararRecorrente(\'' + esc(g.recorrente_id) + '\')">Parar de repetir</button>' : '')
+  + '</div></details></div>';
+ return h;
+}
+
 function renderGastosOficina() { if (typeof gstGarantirEstilosOrg === 'function') gstGarantirEstilosOrg();
  if (typeof gstGarantirBotaoCheck === "function") gstGarantirBotaoCheck();
  preencherSelectCategoriasGastos();
@@ -199,83 +247,41 @@ function renderGastosOficina() { if (typeof gstGarantirEstilosOrg === 'function'
  if (gstGerarContasFixasDoMes(mes)) { try { salvarNoBanco(true); } catch (e) {} }
 
  const doMes = gastosOficina.filter(g => g && !g.modelo_recorrente && String(g.data || '').slice(0, 7) === mes);
- const fixas = doMes.filter(g => g.recorrente_id).sort((a, b) => String(a.descricao || '').localeCompare(String(b.descricao || ''), 'pt-BR'));
- const avulsas = doMes.filter(g => !g.recorrente_id).sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
- let total = 0, totalFixas = 0, pendentes = 0;
- doMes.forEach(g => { total += parseFloat(g.valor) || 0; });
- fixas.forEach(g => { const v = parseFloat(g.valor) || 0; totalFixas += v; if (v <= 0) pendentes++; });
  const brl = v => typeof formatarBRL === 'function' ? formatarBRL(v) : ('R$ ' + v.toFixed(2));
  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const soma = l => l.reduce((t, g) => t + (parseFloat(g.valor) || 0), 0);
+ const total = soma(doMes);
  if (totalEl) totalEl.textContent = brl(total);
- const qtdComValor = doMes.filter(g => (parseFloat(g.valor) || 0) > 0).length;
- if (contEl) contEl.textContent = qtdComValor ? (qtdComValor + ' despesa' + (qtdComValor > 1 ? 's' : '')) : 'Nenhuma despesa';
- if (!listaEl) return;
+ if (contEl) contEl.textContent = 'Total do mês: ' + brl(total);
+ const boxAberto = document.getElementById('gstFixasBox');
+ const boxPago = listaEl;
+ if (!boxAberto) return;
 
- // Resumo do mês
- let resumo = document.getElementById('gstResumo');
- if (!resumo) { resumo = document.createElement('div'); resumo.id = 'gstResumo'; listaEl.parentNode.insertBefore(resumo, listaEl); }
- resumo.innerHTML = '<div class="gst-resumo">'
- + '<div><span>Total do mês</span><b>' + brl(total) + '</b></div>'
- + '<div><span>Contas fixas</span><b>' + brl(totalFixas) + '</b></div>'
- + '<div><span>Outras</span><b>' + brl(total - totalFixas) + '</b></div></div>';
+ const semValor = doMes.filter(g => !((parseFloat(g.valor) || 0) > 0)).length;
+ document.getElementById('gstResumo').innerHTML = '<div class="gv-resumo">'
+  + '<div class="falta"><span>Falta pagar</span><b>' + brl(soma(doMes.filter(g => !gstEstaPago(g)))) + '</b>' + (semValor ? '<small>' + semValor + ' sem valor</small>' : '') + '</div>'
+  + '<div><span>Já pago</span><b>' + brl(soma(doMes.filter(gstEstaPago))) + '</b></div></div>';
 
- // Contas fixas
- let boxRec = document.getElementById('gstFixasBox');
- if (!boxRec) { boxRec = document.createElement('div'); boxRec.id = 'gstFixasBox'; listaEl.parentNode.insertBefore(boxRec, listaEl); }
- let hRec = '<div class="gst-secao"><div class="gst-secao-top"><b>🔁 Contas fixas do mês</b>'
- + (pendentes ? '<span class="gst-pend">' + pendentes + ' sem valor</span>' : (fixas.length ? '<span class="gst-ok">✓ tudo lançado</span>' : ''))
- + '</div>';
- if (!fixas.length) {
- hRec += '<p class="gst-dica">Contas que se repetem todo mês. O nome aparece sozinho em cada mês e você só digita o valor.</p>'
- + '<button type="button" class="sv-btn sv-azul gst-largo" onclick="gstAdicionarPadrao()">＋ Adicionar Energia, Água e Internet</button>';
- } else {
- fixas.forEach(g => {
- const v = parseFloat(g.valor) || 0;
- const idE = esc(g.id).replace(/'/g, "\\'");
- hRec += '<div class="gst-fixa' + (v > 0 ? ' paga' : '') + '">'
- + '<div class="gst-fixa-info"><b>' + esc(g.descricao) + '</b><span class="sv-sub">' + esc(g.categoria || 'Outros') + ' · dia ' + esc(String(g.data || '').slice(8, 10)) + '</span></div>'
- + '<div class="gst-fixa-valor"><span>R$</span><input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00" value="' + (v > 0 ? v : '') + '" onchange="gstSalvarValorFixa(\'' + idE + '\', this.value)"></div>'
- + '<button type="button" class="gst-x" title="Parar de repetir" onclick="gstPararRecorrente(\'' + esc(g.recorrente_id) + '\')">✕</button>'
- + '</div>';
- });
- }
- hRec += '<button type="button" class="sv-btn gst-largo" onclick="gstNovaContaFixa()">＋ Nova conta fixa</button></div>';
- boxRec.innerHTML = hRec;
-
- // Busca e categorias
- let bar = document.getElementById('gstBarra');
- if (!bar) {
- bar = document.createElement('div'); bar.id = 'gstBarra';
- listaEl.parentNode.insertBefore(bar, listaEl);
- bar.innerHTML = '<div class="gst-titulo">🧾 Outras despesas</div><input class="sv-busca" type="search" placeholder="🔍 Buscar despesa" oninput="window.__gstBusca=this.value;renderGastosOficina()"><div id="gstChips" class="sv-chips"></div>';
- }
- const catAtual = window.__gstCat || 'todas';
  const cats = {};
- avulsas.forEach(g => { const c = g.categoria || 'Outros'; cats[c] = (cats[c] || 0) + 1; });
- document.getElementById('gstChips').innerHTML = '<button type="button" class="sv-chip' + (catAtual === 'todas' ? ' ativo' : '') + '" onclick="window.__gstCat=\'todas\';renderGastosOficina()">Todas <b>' + avulsas.length + '</b></button>'
- + Object.keys(cats).sort().map(c => '<button type="button" class="sv-chip' + (catAtual === c ? ' ativo' : '') + '" onclick="window.__gstCat=\'' + esc(c).replace(/'/g, "\\'") + '\';renderGastosOficina()">' + esc(c) + ' <b>' + cats[c] + '</b></button>').join('');
+ doMes.forEach(g => { const c = g.categoria || 'Outros'; cats[c] = (cats[c] || 0) + 1; });
+ const catAtual = cats[window.__gstCat] ? window.__gstCat : 'todas';
+ document.getElementById('gstChips').innerHTML = ['todas'].concat(Object.keys(cats).sort()).map(c =>
+  '<button type="button" class="sv-chip' + (catAtual === c ? ' ativo' : '') + '" onclick="window.__gstCat=\'' + esc(c).replace(/'/g, "\\'") + '\';renderGastosOficina()">'
+  + (c === 'todas' ? 'Todas' : esc(c)) + ' <b>' + (c === 'todas' ? doMes.length : cats[c]) + '</b></button>').join('');
 
  const busca = String(window.__gstBusca || '').toLowerCase().trim();
- const lista = avulsas.filter(g => (catAtual === 'todas' || (g.categoria || 'Outros') === catAtual)
- && (!busca || [g.descricao, g.categoria, g.obs].join(' ').toLowerCase().indexOf(busca) >= 0));
- if (!lista.length) {
- listaEl.innerHTML = '<p class="gst-dica" style="text-align:center;padding:16px">' + ((busca || catAtual !== 'todas') ? 'Nenhuma despesa encontrada com esse filtro.' : 'Nenhuma outra despesa neste mês.') + '</p>';
- return;
- }
- listaEl.innerHTML = lista.map(g => {
- const p = String(g.data || '').split('-');
- const dataBr = p.length === 3 ? p[2] + '/' + p[1] : (g.data || '—');
- const v = parseFloat(g.valor) || 0;
- const idE = esc(g.id).replace(/'/g, "\\'");
- return '<details class="sv-card gst-card"><summary class="sv-row">'
- + '<div class="sv-info"><b class="sv-nome">' + esc(g.descricao || 'Despesa') + '</b><span class="sv-sub">' + esc(g.categoria || 'Outros') + ' · ' + esc(dataBr) + '</span></div>'
- + '<div class="sv-dir"><b class="sv-valor gst-neg">− ' + brl(v) + '</b></div>'
- + '</summary><div class="sv-body">'
- + (g.obs ? '<p class="sv-sub" style="white-space:normal;margin-top:8px">📝 ' + esc(g.obs) + '</p>' : '')
- + '<div class="sv-acoes"><button type="button" class="sv-btn" onclick="prepararEdicaoGasto(\'' + idE + '\')">✏️ Editar</button>'
- + '<button type="button" class="sv-btn sv-vermelho" onclick="removerGastoOficina(\'' + idE + '\')">🗑️ Excluir</button></div>'
- + '</div></details>';
- }).join('');
+ const lista = doMes.filter(g => (catAtual === 'todas' || (g.categoria || 'Outros') === catAtual)
+  && (!busca || [g.descricao, g.categoria, g.obs].join(' ').toLowerCase().indexOf(busca) >= 0));
+ const porData = (a, b) => String(a.data).localeCompare(String(b.data));
+ const abertas = lista.filter(g => !gstEstaPago(g)).sort(porData);
+ const pagas = lista.filter(gstEstaPago).sort((a, b) => porData(b, a));
+ const temModelo = gastosOficina.some(g => g && g.modelo_recorrente && !g.mes_fim);
+
+ boxAberto.innerHTML = '<h3>A vencer</h3>'
+  + (abertas.map(gstCartao).join('') || '<p class="gst-dica">Nada a pagar por aqui.</p>')
+  + (temModelo ? '' : '<button type="button" class="sv-btn sv-azul gst-largo" onclick="gstAdicionarPadrao()">＋ Adicionar Energia, Água e Internet</button>')
+  + '<button type="button" class="sv-btn gst-largo" onclick="gstNovaContaFixa()">＋ Nova conta fixa</button>';
+ boxPago.innerHTML = '<h3>Pagas</h3>' + (pagas.map(gstCartao).join('') || '<p class="gst-dica">Nenhuma despesa paga neste filtro.</p>');
 }
 
 function onFiltroMesGastosChange() {
@@ -313,6 +319,7 @@ function gstGerarContasFixasDoMes(mes) {
  categoria: m.categoria,
  valor: 0,
  obs: '',
+ pago: false,
  recorrente_id: m.id,
  created_at: new Date().toISOString()
  });
@@ -325,6 +332,7 @@ async function gstSalvarValorFixa(id, valor) {
  const g = (gastosOficina || []).find(x => String(x.id) === String(id));
  if (!g) return;
  const v = parseFloat(String(valor).replace(',', '.'));
+ if (g.pago === undefined && !(parseFloat(g.valor) > 0)) g.pago = false;
  g.valor = Number.isFinite(v) && v > 0 ? v : 0;
  renderGastosOficina();
  try { await salvarNoBanco(false, true); } catch (e) {}
@@ -458,6 +466,7 @@ function gstMudarMes(d) {
 
 /* exportações globais */
 window.gstSalvarValorFixa = gstSalvarValorFixa;
+window.gstMarcarPago = gstMarcarPago;
 window.gstAdicionarPadrao = gstAdicionarPadrao;
 window.gstNovaContaFixa = gstNovaContaFixa;
 window.gstPararRecorrente = gstPararRecorrente;

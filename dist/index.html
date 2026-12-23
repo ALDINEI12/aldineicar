@@ -19,13 +19,13 @@
 
     <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
     <link rel="stylesheet" href="estilo.7d101171.css">
-    <link rel="stylesheet" href="tema.c72f31b4.css">
+    <link rel="stylesheet" href="tema.05f819b9.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
     <link rel="stylesheet" href="visual.aa53cfce.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.77735cd8.js"></script>
+    <script src="app.3983088f.js"></script>
 </head>
 <body>
 
@@ -1012,20 +1012,21 @@
                             <strong id="gastosTotalMes" style="display:none">R$ 0,00</strong>
                         </div>
                         <div id="gstResumo"></div>
-                        <div id="gstFixasBox"></div>
-                        <div id="lista-gastos-oficina"></div>
+                        <div id="gstBarra"><input class="sv-busca" type="search" placeholder="🔍 Buscar despesa" aria-label="Buscar despesa" oninput="window.__gstBusca=this.value;renderGastosOficina()"><div id="gstChips" class="sv-chips"></div></div>
+                        <div class="gv-colunas"><div id="gstFixasBox"></div><div id="lista-gastos-oficina"></div></div>
 
                         <div id="gst-form-fundo" style="display:none" data-acao="gstFecharForm"></div>
                         <div id="gst-form-card" style="display:none">
                             <div class="gst-form-top"><b id="gst-form-titulo">＋ Nova despesa</b><button type="button" class="gst-x" data-acao="gstFecharForm" aria-label="Fechar">✕</button></div>
                             <input type="hidden" id="gastoEditId" value="">
                             <div class="gst-form-grid">
-                                <div><label class="gst-lab" for="gastoData">Data *</label><input type="date" id="gastoData" class="gst-in"></div>
+                                <div><label class="gst-lab" for="gastoData">Data / vencimento *</label><input type="date" id="gastoData" class="gst-in"></div>
                                 <div><label class="gst-lab" for="gastoValor">Valor (R$) *</label><input type="number" id="gastoValor" class="gst-in" step="0.01" min="0" placeholder="0,00" inputmode="decimal"></div>
                                 <div class="full"><label class="gst-lab" for="gastoCategoria">Categoria</label><select id="gastoCategoria" class="gst-in"></select></div>
                                 <div class="full"><label class="gst-lab" for="gastoDescricao">Descrição *</label><input type="text" id="gastoDescricao" class="gst-in" placeholder="Ex: Conta de luz julho"></div>
                                 <div class="full"><label class="gst-lab" for="gastoObs">Observação (opcional)</label><input type="text" id="gastoObs" class="gst-in" placeholder="Detalhe extra..."></div>
                             </div>
+                            <label class="gst-check"><input type="checkbox" id="gastoPago" checked> Já está paga</label>
                             <div class="gst-form-btns">
                                 <button type="button" class="btn-loja-prim" id="btnSalvarGasto" data-acao="salvarGastoOficina">＋ Adicionar despesa</button>
                                 <button type="button" class="btn-loja-sec" id="btnCancelarEditGasto" style="display:none;" data-acao="cancelarEdicaoGasto">Cancelar edição</button>

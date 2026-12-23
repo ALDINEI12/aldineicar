@@ -1,0 +1,23 @@
+/* Aba Gastos: vencimentos. Tudo limitado a #aba-gastos; as cores seguem o tema */
+#aba-gastos .gv-resumo, #aba-gastos .gv-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+#aba-gastos .gv-colunas { align-items: start; }
+#aba-gastos .gv-colunas > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+#aba-gastos h3 { font-size: 16px; margin: 0; color: var(--ink); }
+#aba-gastos :is(.gv-resumo > div, .gv-item) { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+#aba-gastos .gv-resumo span, #aba-gastos .gv-resumo small { display: block; color: var(--muted); }
+#aba-gastos .gv-resumo b { font: 700 28px var(--font-display); }
+#aba-gastos .gv-resumo .falta b { color: var(--brand); }
+#aba-gastos .gv-linha { display: flex; align-items: center; gap: 12px; }
+#aba-gastos .gv-dia { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 700 20px var(--font-display); background: #334155; color: #fff; }
+#aba-gastos .urgente .gv-dia { background: #b91c1c; }
+#aba-gastos .paga .gv-dia { background: #64748b; }
+#aba-gastos .gv-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#aba-gastos .gv-info span { display: block; font-size: 13px; color: var(--muted); }
+#aba-gastos .gv-valor { white-space: nowrap; }
+#aba-gastos .gv-pagar { width: 100%; min-height: 46px; margin-top: 10px; border: 0; border-radius: 12px; background: #dc2626; color: #fff; font-weight: 700; }
+#aba-gastos .gv-digitar { display: flex; align-items: center; gap: 10px; margin-top: 10px; white-space: nowrap; }
+#aba-gastos .gv-digitar input { flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); color: var(--ink); }
+#aba-gastos summary { cursor: pointer; font-size: 13px; color: var(--muted); padding-top: 8px; }
+#aba-gastos .gv-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#aba-gastos .gv-acoes button { min-height: 40px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--ink); }
+@media (max-width: 992px) { #aba-gastos .gv-colunas { grid-template-columns: 1fr; } }
