@@ -100,63 +100,86 @@ function pdfEdForm() {
     return '<div><label class="pe-lab" for="' + id + '">' + lab + '</label><input class="pe-in" id="' + id + '" type="' + (tipo || 'text') + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '></div>';
   };
   const ehObra = R.secao !== 'VEÍCULO';
-  const chips = [
-    ['origem', 'Origem'], ['doc', 'Documento'], ['cli', 'Cliente'], ['vei', ehObra ? 'Obra' : 'Veículo'],
-    ['serv', 'Serviço e valores'], ['pix', 'PIX / QR Code'], ['obs', 'Observações'], ['emp', 'Empresa']
-  ];
+  // Lista que abre e fecha: cada seção mostra um resumo do que já foi preenchido
   const painel = function (k, titulo, ajuda, corpo) {
-    return '<section class="pe-painel" data-pe="' + k + '"><h3 class="pe-ptit">' + titulo + '</h3>'
-      + (ajuda ? '<p class="pe-ajuda">' + ajuda + '</p>' : '')
-      + '<div class="pe-sec-body">' + corpo + '</div></section>';
+    return '<section class="pe-painel" data-pe="' + k + '"><button type="button" class="pe-cab" aria-expanded="false" onclick="pdfEdIrSecao(\'' + k + '\')">'
+      + '<span><strong>' + titulo + '</strong><span class="pe-res" id="pe-res-' + k + '"></span></span><b class="pe-seta" aria-hidden="true">+</b></button>'
+      + '<div class="pe-sec-body">' + (ajuda ? '<p class="pe-ajuda">' + ajuda + '</p>' : '') + corpo + '</div></section>';
   };
-  const barra = '<div class="pe-chips-wrap"><div class="sv-chips pe-chips" id="pe-chips">'
-    + chips.map(function (c) { return '<button type="button" class="sv-chip" data-pe="' + c[0] + '" onclick="pdfEdIrSecao(\'' + c[0] + '\')">' + c[1] + '</button>'; }).join('')
-    + '</div></div>';
-  return barra
-    + painel('origem', 'De onde vêm os dados', 'Escolha um serviço ou cliente para preencher tudo de uma vez. Depois você pode editar qualquer campo.',
-      '<select class="pe-in" id="pe-fonte" onchange="pdfEdCarregarFonte(this.value)">' + pdfEdOpcoesFonte() + '</select>')
-    + painel('doc', 'Aparência do documento', 'Título, data e cor que aparecem no topo do PDF.',
+  const origem = '<select class="pe-in pe-origem" id="pe-fonte" aria-label="Preencher com os dados de um serviço ou cliente" onchange="pdfEdCarregarFonte(this.value)">' + pdfEdOpcoesFonte() + '</select>';
+  const secoes = {};
+  secoes.doc = painel('doc', 'Aparência do documento', 'Título, data e cor que aparecem no topo do PDF.',
       campo('pe-titulo', 'Título do documento', 'text', 'ORÇAMENTO') + campo('pe-data', 'Data', 'text')
       + '<div><label class="pe-lab" for="pe-cor">Cor de destaque</label><input class="pe-in" id="pe-cor" type="color"></div>'
       + '<label class="pe-chk"><input class="pe-in" id="pe-logo" type="checkbox"> Mostrar a logo da oficina</label>')
-    + painel('cli', 'Dados do cliente', '',
+  ;
+  secoes.cli = painel('cli', 'Dados do cliente', '',
       campo('pe-cli-nome', 'Nome', 'text') + campo('pe-cli-tel', 'Telefone', 'text') + campo('pe-cli-end', 'Endereço', 'text') + campo('pe-cli-cidade', 'Cidade', 'text'))
-    + painel('vei', ehObra ? 'Dados da obra' : 'Dados do veículo', '',
+  ;
+  secoes.vei = painel('vei', ehObra ? 'Dados da obra' : 'Dados do veículo', '',
       campo('pe-vei-modelo', R.modelo, 'text') + campo('pe-vei-placa', R.placa, 'text') + campo('pe-vei-ano', R.ano, 'text') + campo('pe-vei-cor', R.cor, 'text') + campo('pe-vei-avaliador', 'Avaliador', 'text'))
-    + painel('serv', 'Serviço e valores', 'Descreva o serviço, adicione os itens e confira o total.',
+  ;
+  secoes.serv = painel('serv', 'Serviço e valores', 'Descreva o serviço, adicione os itens e confira o total.',
       '<div><label class="pe-lab" for="pe-servico">Serviço a ser realizado</label><textarea class="pe-in" id="pe-servico" rows="2"></textarea></div>'
       + '<label class="pe-lab">Itens (descrição e valor)</label><div id="pe-itens" style="display:grid;gap:6px"></div>'
       + '<button type="button" class="pe-btn" onclick="pdfEdAddItem()">＋ Adicionar item</button>'
       + '<label class="pe-chk"><input class="pe-in" id="pe-total-auto" type="checkbox"> Total = soma dos itens</label>'
       + '<div id="pe-total-manual-box">' + campo('pe-total-manual', 'Total manual (R$)', 'number') + '</div>'
       + '<div class="pe-soma" id="pe-soma"></div>')
-    + painel('pix', 'Pagamento por PIX', 'O QR Code é gerado com o total do documento.',
+  ;
+  secoes.pix = painel('pix', 'Pagamento por PIX', 'O QR Code é gerado com o total do documento.',
       '<label class="pe-chk"><input class="pe-in" id="pe-pix-ativo" type="checkbox"> Incluir QR Code PIX no PDF</label>'
       + campo('pe-pix-chave', 'Chave PIX', 'text', 'CPF, CNPJ, e-mail, telefone ou aleatória')
       + campo('pe-pix-cidade', 'Cidade do recebedor', 'text')
       + '<div class="pe-soma" id="pe-pix-aviso" style="text-align:left"></div>'
       + '<button type="button" class="pe-btn" onclick="pdfEdCopiarPix()">📋 Copiar código PIX (copia e cola)</button>')
-    + painel('obs', 'Observações e assinatura', '',
+  ;
+  secoes.obs = painel('obs', 'Observações e assinatura', '',
       '<label class="pe-lab" for="pe-obs">Observações</label><textarea class="pe-in" id="pe-obs" rows="3"></textarea>'
       + '<label class="pe-chk"><input class="pe-in" id="pe-assin" type="checkbox"> Linha de assinatura do cliente</label>')
-    + painel('emp', 'Dados da empresa', 'Valem só para este PDF e não alteram o cadastro da oficina.',
+  ;
+  secoes.emp = painel('emp', 'Dados da empresa', 'Valem só para este PDF e não alteram o cadastro da oficina.',
       campo('pe-emp-nome', 'Nome', 'text') + campo('pe-emp-cnpj', 'CNPJ / CPF', 'text') + campo('pe-emp-end', 'Endereço', 'text') + campo('pe-emp-cep', 'CEP', 'text')
       + campo('pe-emp-fone', 'Telefone', 'text') + campo('pe-emp-email', 'E-mail', 'text') + campo('pe-emp-pix', 'PIX (texto do cabeçalho)', 'text'))
-    + '<div class="pe-acoes">'
-    + '<button type="button" class="pe-btn pe-btn-red" onclick="pdfEdBaixar()">⬇ Baixar PDF</button>'
-    + '<button type="button" class="pe-btn" onclick="pdfEdSalvarPadrao()">💾 Salvar como padrão</button></div>';
+  ;
+  return origem + ['cli', 'vei', 'serv', 'pix', 'obs', 'doc', 'emp'].map(function (k) { return secoes[k]; }).join('')
+    + '<div class="pe-acoes"><div class="pe-total-rodape"><span>Total do documento</span><strong id="pe-total-rodape"></strong></div>'
+    + '<button type="button" class="pe-btn" onclick="pdfEdSalvarPadrao()">Salvar padrão</button>'
+    + '<button type="button" class="pe-btn pe-btn-red" onclick="pdfEdBaixar()">Baixar PDF</button></div>';
 }
 
+// Abre a seção escolhida e fecha as outras; tocar na que está aberta fecha
 function pdfEdIrSecao(k) {
-  window.__peSec = k;
   const f = document.getElementById('pe-form'); if (!f) return;
-  f.querySelectorAll('.pe-painel').forEach(function (p) { p.classList.toggle('ativo', p.getAttribute('data-pe') === k); });
-  f.querySelectorAll('#pe-chips .sv-chip').forEach(function (c) {
-    const on = c.getAttribute('data-pe') === k;
-    c.classList.toggle('ativo', on);
-    if (on && c.scrollIntoView) { try { c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+  const alvo = f.querySelector('.pe-painel[data-pe="' + k + '"]');
+  const abrir = !!alvo && !alvo.classList.contains('ativo');
+  window.__peSec = abrir ? k : '';
+  f.querySelectorAll('.pe-painel').forEach(function (p) {
+    const on = abrir && p === alvo;
+    p.classList.toggle('ativo', on);
+    p.querySelector('.pe-cab').setAttribute('aria-expanded', on ? 'true' : 'false');
+    p.querySelector('.pe-seta').textContent = on ? '−' : '+';
   });
-  const col = document.querySelector('.pe-form-col'); if (col) col.scrollTop = 0;
+  if (abrir) {
+    const topo = alvo.getBoundingClientRect().top - f.getBoundingClientRect().top;
+    if (topo < 0) f.scrollTop += topo - 4;
+  }
+}
+
+function pdfEdResumos(s, total) {
+  const junta = function (lista, vazio) { return lista.map(peLimpa).filter(Boolean).join(' · ') || vazio; };
+  const n = (s.itens || []).filter(function (i) { return peLimpa(i.desc) || peLimpa(i.valor); }).length;
+  const textos = {
+    cli: junta([s.cli.nome, s.cli.tel], 'Toque para preencher'),
+    vei: junta([s.vei.modelo, s.vei.placa], 'Toque para preencher'),
+    serv: (n === 1 ? '1 item' : n + ' itens') + ' · ' + appBRL(total),
+    pix: s.pix.ativo ? 'QR Code ligado' : 'QR Code desligado',
+    obs: junta([s.obs, s.assinatura ? 'com assinatura' : ''], 'Sem observações'),
+    doc: junta([s.titulo, s.logo ? 'com logo' : 'sem logo'], ''),
+    emp: junta([s.emp.nome, s.emp.fone], 'Toque para preencher')
+  };
+  Object.keys(textos).forEach(function (k) { const el = document.getElementById('pe-res-' + k); if (el) el.textContent = textos[k]; });
+  const t = document.getElementById('pe-total-rodape'); if (t) t.textContent = appBRL(total);
 }
 
 function pdfEdRenderItens() {
@@ -243,6 +266,7 @@ function pdfEdPreview() {
     + (qrHtml ? '' : '<div style="text-align:center;margin:22px 0"><div style="display:inline-block;width:300px;border:1.5px solid ' + cor + ';padding:8px"><div style="font-size:12px;color:#555">TOTAL R$</div><div style="font-size:22px;font-weight:700">' + appBRL(total) + '</div></div></div>')
     + qrHtml + '<div style="border:1px solid #000;padding:9px 11px;min-height:60px"><div style="font-weight:700;font-size:12px;margin-bottom:5px">OBSERVAÇÕES</div><div style="font-size:12px;white-space:pre-wrap">' + e(s.obs) + '</div></div>'
     + (s.assinatura ? '<div style="margin:55px auto 0;width:340px;border-top:1px solid #000;text-align:center;padding-top:6px;font-size:12px;font-weight:700">ASSINATURA DO CLIENTE</div>' : '');
+  pdfEdResumos(s, total);
   const som = document.getElementById('pe-soma');
   if (som) som.textContent = 'Total do documento: ' + appBRL(total);
   const avPix = document.getElementById('pe-pix-aviso');
@@ -266,6 +290,8 @@ function pdfEdAba(qual) {
   const a = document.getElementById('pe-tab-ed'), b = document.getElementById('pe-tab-pv');
   if (a) a.classList.toggle('ativo', qual !== 'pv');
   if (b) b.classList.toggle('ativo', qual === 'pv');
+  const ver = document.getElementById('pe-ver');
+  if (ver) ver.textContent = qual === 'pv' ? '← Editar' : 'Ver PDF';
   if (qual === 'pv') setTimeout(pdfEdEscala, 30);
 }
 
@@ -276,8 +302,8 @@ function pdfEdAbrir() {
   const aba = document.getElementById('aba-pdfeditor'); if (!aba) return;
   if (!window.__pdfEd) window.__pdfEd = pdfEdEstadoInicial();
   aba.innerHTML = '<div class="page-head"><div class="page-head-text"><h2>📝 Editor de PDF</h2>'
-    + '<p style="font-size:13px;color:var(--muted);margin-top:4px">Edite os campos e veja o documento mudando na hora.</p></div></div>'
-    + '<div class="pe-tabs"><button type="button" id="pe-tab-ed" class="ativo" onclick="pdfEdAba(\'ed\')">✏️ Editar</button><button type="button" id="pe-tab-pv" onclick="pdfEdAba(\'pv\')">👁️ Prévia</button></div>'
+    + '<p style="font-size:13px;color:var(--muted);margin-top:4px">Abra só a parte que quer mudar.</p></div>'
+    + '<button type="button" class="pe-btn" id="pe-ver" onclick="pdfEdAba(document.getElementById(\'pe-grid\').classList.contains(\'show-pv\') ? \'ed\' : \'pv\')">Ver PDF</button></div>'
     + '<div class="pe-grid" id="pe-grid"><div class="pe-form-col" id="pe-form">' + pdfEdForm() + '</div>'
     + '<div class="pe-prev-col"><div id="pe-prev-wrap"><div class="pe-papel" id="pe-papel"></div></div></div></div>';
   const form = document.getElementById('pe-form');
@@ -286,7 +312,7 @@ function pdfEdAbrir() {
   form.addEventListener('change', function () { pdfEdTudo(); });
     pdfEdPreencher();
   pdfEdPreview();
-  pdfEdIrSecao(window.__peSec || 'origem');
+  { const sec = window.__peSec == null ? 'cli' : window.__peSec; if (sec) pdfEdIrSecao(sec); }
   setTimeout(pdfEdEscala, 50);
 }
 
