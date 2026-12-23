@@ -19,7 +19,7 @@
 
     <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
     <link rel="stylesheet" href="estilo.7d101171.css">
-    <link rel="stylesheet" href="tema.5563c07e.css">
+    <link rel="stylesheet" href="tema.4d254ab6.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
     <link rel="stylesheet" href="visual.aa53cfce.css">
 
@@ -895,12 +895,9 @@
 
                             <div id="lojaResumo" class="loja-resumo"></div>
 
-                            <div class="grupo-card grupo-card-tight">
-                                <div class="grupo-card-head">
-                                    <span>Categorias da loja</span>
-                                    <button type="button" class="btn-cat-add" data-acao="promptNovaCategoriaLoja">＋ Categoria</button>
-                                </div>
-                                <div class="categorias-materiais" id="botoesCategoriasLoja"></div>
+                            <div class="loja-cats" aria-label="Categorias da loja">
+                                <div id="botoesCategoriasLoja"></div>
+                                <button type="button" class="loja-nova-cat" data-acao="promptNovaCategoriaLoja">＋ Categoria</button>
                             </div>
 
                             <div id="vitrine-produtos" class="loja-listas"></div>
