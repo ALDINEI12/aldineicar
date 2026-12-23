@@ -4,200 +4,187 @@
    hoisting do script original)
    ====================================================================== */
 
-function renderHistorico(){
- const h = document.getElementById('historicoLista');
- if(!h) return; h.innerHTML='';
+// Serviços: totais do mês, lista com barra de etapas e ficha do serviço
+function svVisivel(it) {
+  if (!it || it.tipo_registro === 'VENDA_DIRETA_BALCAO' || it.tipo_registro === 'LOJA_VIRTUAL') return false;
+  if (it.tipo_registro === 'AGENDAMENTO' || (it.agendamento && it.agendamento.data)) {
+    let s = String(it.status || '').toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    if (s.indexOf('cancel') >= 0) return false;
+    if (s.indexOf('confirm') >= 0) return true;
+    return /execu|conclu|pronto|pago/.test(s);
+  }
+  return true;
+}
 
+function svGrupo(st) {
+  const s = String(st || 'Orçamento');
+  if (s === 'Orçamento') return 'orc';
+  if (s === 'Pago') return 'pago';
+  if (s === 'Concluído' || s === 'Pronto') return 'conc';
+  return 'and';
+}
 
- const statusAgdVisivel = function(st) {
-   var s = String(st || '').toLowerCase();
-   try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (eN) {}
-   if (s.indexOf('cancel') >= 0) return false;
-   if (s.indexOf('agendado') >= 0 && s.indexOf('confirm') < 0) return false;
-   if (s.indexOf('confirm') >= 0) return true;
-   if (s.indexOf('execu') >= 0) return true;
-   if (s.indexOf('conclu') >= 0 || s.indexOf('pronto') >= 0) return true;
-   if (s.indexOf('pago') >= 0) return true;
-   return false;
- };
+// data do serviço (a do agendamento, se houver; senão a do registro)
+function svData(it) {
+  const ag = String((it.agendamento && it.agendamento.data) || '');
+  let m = ag.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = String(ag || it.data || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null;
+}
 
- svGarantirEstilos();
- const filtroSv = window.__svFiltro || 'todos';
- const buscaSv = String(window.__svBusca || '').toLowerCase().trim();
- const grupoSt = function(st) {
- const s = String(st || 'Orçamento');
- if (s === 'Orçamento') return 'orc';
- if (s === 'Pago') return 'pago';
- if (s === 'Concluído' || s === 'Pronto') return 'conc';
- return 'and';
- };
- let barSv = document.getElementById('svBarra');
- if (!barSv) {
- barSv = document.createElement('div');
- barSv.id = 'svBarra';
- h.parentNode.insertBefore(barSv, h);
- barSv.innerHTML = '<input id="svBuscaInput" class="sv-busca" type="search" placeholder="🔍 Buscar cliente, veículo ou serviço" oninput="window.__svBusca=this.value;renderHistorico()"><div id="svChips" class="sv-chips"></div>';
- }
- const contSv = { todos: 0, orc: 0, and: 0, conc: 0, pago: 0 };
- historico.forEach(function(it) {
- if (!it || it.tipo_registro === 'VENDA_DIRETA_BALCAO' || it.tipo_registro === 'LOJA_VIRTUAL') return;
- if ((it.tipo_registro === 'AGENDAMENTO' || (it.agendamento && it.agendamento.data)) && !statusAgdVisivel(it.status)) return;
- contSv.todos++; contSv[grupoSt(it.status)]++;
- });
- const chipsDef = [['todos','Todos'],['orc','📋 Orçamento'],['and','🔧 Em andamento'],['conc','✅ Concluído'],['pago','💰 Pago']];
- document.getElementById('svChips').innerHTML = chipsDef.map(function(c) {
- return '<button type="button" class="sv-chip' + (filtroSv === c[0] ? ' ativo' : '') + '" onclick="window.__svFiltro=\'' + c[0] + '\';renderHistorico()">' + c[1] + ' <b>' + contSv[c[0]] + '</b></button>';
- }).join('');
- const passaSv = function(it) {
- if (filtroSv !== 'todos' && grupoSt(it.status) !== filtroSv) return false;
- if (!buscaSv) return true;
- const c = it.cliente || {}, v = it.veiculo || {};
- return [c.nome, c.tel, v.modelo, v.placa, v.tipo_servico, it.servico_nome].join(' ').toLowerCase().indexOf(buscaSv) >= 0;
- };
-  const indices = [];
- for (let i = 0; i < historico.length; i++) {
- const it = historico[i];
- if (!it) continue;
- if (it.tipo_registro === 'VENDA_DIRETA_BALCAO' || it.tipo_registro === 'LOJA_VIRTUAL') continue;
- if (it.tipo_registro === 'AGENDAMENTO' || (it.agendamento && it.agendamento.data)) {
-   if (!statusAgdVisivel(it.status)) continue;
- }
- if (passaSv(it)) indices.push(i);
- }
- const totalHist = indices.length;
- if (!historicoLimiteExibicao || historicoLimiteExibicao < HISTORICO_PAGE_SIZE) historicoLimiteExibicao = HISTORICO_PAGE_SIZE;
- const mostrarIdx = indices.slice(0, Math.max(historicoLimiteExibicao, totalHist));
- const meta = document.getElementById('historicoMeta');
- if (meta) {
- if (totalHist === 0) meta.textContent = 'Nenhum serviço registrado.';
- else meta.textContent = totalHist + ' serviço(s) · por cidade';
- }
- if (totalHist === 0) {
- h.innerHTML = '<p style="color:#64748b;font-size:14px;padding:16px 4px;">' + ((filtroSv !== 'todos' || buscaSv) ? 'Nenhum serviço encontrado com esse filtro.' : 'Nenhum serviço salvo ainda. Orçamentos e agendamentos confirmados aparecem aqui.') + '</p>';
- return;
- }
+function svEtapa(it) {
+  const s = String(it.status || 'Orçamento');
+  if (s === 'Pago') return 3;
+  if (s === 'Concluído' || s === 'Pronto') return 2;
+  if (s === 'Em Execução') return 1;
+  return 0;
+}
 
- const gruposHist = {};
- mostrarIdx.forEach(function(index) {
-   const it = historico[index];
-   const cli = (it && it.cliente) || {};
-   const cidade = (typeof normalizarCidadePasta === 'function')
-     ? normalizarCidadePasta(cli.cidade || cli.city || '')
-     : (String(cli.cidade || cli.city || '').trim() || 'Sem cidade');
-   if (!gruposHist[cidade]) gruposHist[cidade] = [];
-   gruposHist[cidade].push(index);
- });
- const cidadesHist = Object.keys(gruposHist).sort(function(a, b) {
-   if (a === 'Sem cidade') return 1;
-   if (b === 'Sem cidade') return -1;
-   return a.localeCompare(b, 'pt-BR');
- });
+const SV_CORES = ['#64748b', '#b45309', '#0b7a50', '#1d4ed8'];
 
- h.innerHTML = '';
- cidadesHist.forEach(function(cidade, gi) {
-   const idxs = gruposHist[cidade];
-   const aberto = gi === 0;
-   const pasta = document.createElement('div');
-   pasta.className = 'cidade-pasta';
-   pasta.innerHTML = '<button type="button" class="cidade-pasta-head' + (aberto ? ' aberta' : '') + '" onclick="togglePastaCidade(this)">'
-     + '<span class="cidade-pasta-ico">📁</span>'
-     + '<span class="cidade-pasta-nome">' + String(cidade).replace(/</g,'&lt;') + '</span>'
-     + '<span class="cidade-pasta-qtd">' + idxs.length + '</span>'
-     + '<span class="cidade-chev">' + (aberto ? '▾' : '▸') + '</span>'
-     + '</button><div class="cidade-pasta-body" data-aberto="' + (aberto ? '1' : '0') + '" style="display:' + (aberto ? 'block' : 'none') + '"></div>';
-   const bodyEl = pasta.querySelector('.cidade-pasta-body');
-   h.appendChild(pasta);
-   idxs.forEach(function(index) {
+function svMarca(it) {
+  const e = svEtapa(it);
+  return '<span class="mf-st" style="color:' + SV_CORES[e] + '">● ' + appEsc(it.status || 'Orçamento') + '</span>';
+}
 
- const item = historico[index];
- const cliente = item.cliente || { nome: 'Sem nome', endereco: '', tel: '', cidade: '' };
- const veiculo = item.veiculo || { modelo: 'Não informado', placa: '---', ano: '', cor: '', avaliador: '', tipo_servico: '---' };
+function svBarraEtapas(it) {
+  const e = svEtapa(it);
+  return '<span class="mf-etapas" aria-hidden="true">' + [0, 1, 2, 3].map(function (p) {
+    return '<i' + (p <= e ? ' style="background:' + SV_CORES[e] + '"' : '') + '></i>';
+  }).join('') + '</span>';
+}
 
- let custoMat = item.totalMateriaisCalculado !== undefined ? item.totalMateriaisCalculado : (item.totalMateriais || 0);
- let custoMaoObra = item.totalMaoObraCalculado !== undefined ? item.totalMaoObraCalculado : 0;
- if (custoMaoObra === 0 && item.mao_obra) {
- custoMaoObra = item.mao_obra.reduce((s, mo) => s + (parseFloat(mo.valor) || 0), 0);
- }
+function svTopo(it) {
+  const c = it.cliente || {}, v = it.veiculo || {};
+  const d = svData(it);
+  const quando = d ? String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') : '';
+  const resumo = [quando, v.tipo_servico || it.servico_nome, v.modelo].filter(function (x) { return x && x !== '---'; }).join(' · ');
+  return '<span class="mf-topo"><span class="mf-quem"><strong>' + appEsc(c.nome || 'Sem nome') + '</strong><span>' + appEsc(resumo) + '</span></span>'
+    + '<span class="mf-val"><strong>' + appBRL(parseFloat(it.totalCobrado) || 0) + '</strong>' + svMarca(it) + '</span></span>';
+}
 
- let custoDesloc = parseFloat(item.deslocamento) || 0;
- let valorCobrado = parseFloat(item.totalCobrado) || 0;
+function svMudarMes(passo) {
+  const m = window.__svMes;
+  window.__svMes = new Date(m.getFullYear(), m.getMonth() + passo, 1);
+  window.__svSel = null;
+  renderHistorico();
+}
 
- let lucroReal = valorCobrado - custoMat - custoDesloc;
+function svAbrir(i) {
+  const raiz = document.getElementById('aba-historico');
+  window.__svRolagem = window.scrollY;
+  window.__svSel = historico[i] || null;
+  window.__svConfirmaPago = null;
+  renderHistorico();
+  if (raiz && window.innerWidth < 993) window.scrollTo(0, 0);
+}
 
- const statusAtual = item.status || 'Orçamento';
- let classeStatus = 'status-orcamento';
- if (statusAtual === 'Confirmado' || statusAtual === 'Agendado') classeStatus = 'status-confirmado';
- if (statusAtual === 'Em Execução') classeStatus = 'status-execucao';
- if (statusAtual === 'Pronto' || statusAtual === 'Concluído') classeStatus = 'status-pronto';
- if (statusAtual === 'Pago') classeStatus = 'status-pago';
- const ehAgendamento = item.tipo_registro === 'AGENDAMENTO' || !!(item.agendamento && item.agendamento.data);
+function svVoltar() {
+  window.__svSel = null;
+  renderHistorico();
+  window.scrollTo(0, window.__svRolagem || 0);
+}
 
- const profHist = dadosOficina.profissao || 'pintor';
- let detalheObraOuVeiculo = `🚗 Veículo: ${veiculo.modelo || 'Não informado'} (${veiculo.placa || '---'})`;
- let linhaDeslocamentoHTML = '';
+function svAvancar(i) {
+  const it = historico[i]; if (!it) return;
+  const prox = ['Em Execução', 'Concluído', 'Pago'][svEtapa(it)];
+  if (!prox) return;
+  // "Pago" não tem como desfazer: pede um segundo toque
+  if (prox === 'Pago' && window.__svConfirmaPago !== it) {
+    window.__svConfirmaPago = it;
+    renderHistorico();
+    return;
+  }
+  window.__svConfirmaPago = null;
+  alterarStatus(i, prox);
+}
 
- if (profHist === 'eletricista') {
- detalheObraOuVeiculo = `🏢 Edifício: ${veiculo.modelo || 'Não informado'} (${veiculo.placa || '---'})`;
- if (custoDesloc > 0) {
- linhaDeslocamentoHTML = `⛽ Deslocamento: R$ ${custoDesloc.toFixed(2).replace('.', ',')}<br>`;
- }
- }
+function svFicha(it, i) {
+  const c = it.cliente || {}, v = it.veiculo || {};
+  const materiaisV = parseFloat(it.totalMateriaisCalculado !== undefined ? it.totalMateriaisCalculado : (it.totalMateriais || 0)) || 0;
+  let maoObra = parseFloat(it.totalMaoObraCalculado) || 0;
+  if (!maoObra && it.mao_obra) maoObra = it.mao_obra.reduce(function (s, m) { return s + (parseFloat(m.valor) || 0); }, 0);
+  const desloc = parseFloat(it.deslocamento) || 0;
+  const cobrado = parseFloat(it.totalCobrado) || 0;
+  const lucro = cobrado - materiaisV - desloc;
+  const obra = dadosOficina.profissao === 'eletricista';
+  const ehAg = it.tipo_registro === 'AGENDAMENTO' || !!(it.agendamento && it.agendamento.data);
+  const e = svEtapa(it);
+  const botao = e === 2 && window.__svConfirmaPago === it ? 'Toque de novo para confirmar o pagamento' : ['Iniciar serviço', 'Marcar concluído', 'Marcar como pago', 'Pago ✓'][e];
+  const linha = function (a, b) { return '<div class="mf-linha"><span>' + a + '</span><strong>' + b + '</strong></div>'; };
+  return '<button type="button" class="mf-btn mf-voltar" onclick="svVoltar()">← Voltar</button>'
+    + '<div class="mf-caixa">' + svTopo(it) + svBarraEtapas(it)
+    + '<span class="mf-dica">Orçamento → Em andamento → Concluído → Pago</span>'
+    + '<button type="button" class="mf-btn mf-principal" onclick="svAvancar(' + i + ')"' + (e === 3 ? ' disabled' : '') + '>' + botao + '</button>'
+    + linha(obra ? 'Edifício' : 'Veículo', appEsc(v.modelo || 'Não informado') + (v.placa && v.placa !== '---' ? ' (' + appEsc(v.placa) + ')' : ''))
+    + (c.tel ? linha('Telefone', appEsc(c.tel)) : '')
+    + linha('Cobrado', appBRL(cobrado))
+    + linha('Custos', appBRL(materiaisV + maoObra + desloc))
+    + linha('Seu lucro', '<span class="' + (lucro >= 0 ? 'mf-pos' : 'mf-neg') + '">' + appBRL(lucro) + '</span>')
+    + (obra && desloc > 0 ? linha('Deslocamento', appBRL(desloc)) : '')
+    + ((it.fotos && it.fotos.length) ? '<div class="hist-fotos">' + it.fotos.map(function (f, n) { return '<img src="' + appEsc(f) + '" alt="Foto ' + (n + 1) + '" onclick="abrirLightboxFoto(this.src)">'; }).join('') + '</div>' : '')
+    + '<div class="mf-grade">'
+    + '<button type="button" class="mf-btn mf-zap" onclick="enviarWhatsAppHistorico(' + i + ')">WhatsApp</button>'
+    + '<button type="button" class="mf-btn" onclick="gerarPDFHistorico(' + i + ')">PDF</button>'
+    + ((!ehAg && (it.status || 'Orçamento') === 'Orçamento') ? '<button type="button" class="mf-btn" onclick="agendarOrcamento(' + i + ')">Agendar</button>' : '')
+    + '<button type="button" class="mf-btn" onclick="carregarParaEditar(' + i + ')">Editar</button>'
+    + '</div><button type="button" class="mf-btn mf-excluir" onclick="deletarHistorico(' + i + ')">Excluir</button></div>';
+}
 
- var dataAgTxt = '';
- if (ehAgendamento && item.agendamento && item.agendamento.data) {
-   var rawAg = String(item.agendamento.data);
-   var horaAg = item.agendamento.hora || '';
-   if (rawAg.indexOf('-') === 4) {
-     var pAg = rawAg.split('-');
-     dataAgTxt = (pAg[2] || '') + '/' + (pAg[1] || '') + '/' + (pAg[0] || '');
-   } else dataAgTxt = rawAg;
-   if (horaAg) dataAgTxt += ' às ' + horaAg;
- }
- var badgeExtra = ehAgendamento ? '<span class="badge-status status-agendamento-tag">📅 Agendamento</span>' : '';
+function renderHistorico() {
+  const lista = document.getElementById('historicoLista'); if (!lista) return;
+  if (!window.__svMes) { const h = new Date(); window.__svMes = new Date(h.getFullYear(), h.getMonth(), 1); }
+  const mes = window.__svMes;
+  const filtro = window.__svFiltro || 'todos';
+  const busca = String(window.__svBusca || '').toLowerCase().trim();
+  const todos = [];
+  (historico || []).forEach(function (it, i) { if (svVisivel(it)) todos.push({ it: it, i: i, d: svData(it) }); });
+  // registro sem data aparece no mês atual, para não sumir
+  const doMes = todos.filter(function (r) { const d = r.d || new Date(); return d.getFullYear() === mes.getFullYear() && d.getMonth() === mes.getMonth(); });
+  // a busca procura em todos os meses
+  const base = busca ? todos : doMes;
+  const soma = function (g) { return doMes.reduce(function (a, r) { return a + (svGrupo(r.it.status) === g ? (parseFloat(r.it.totalCobrado) || 0) : 0); }, 0); };
+  const nomeMes = mes.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).replace(' de ', ' ');
+  const set = function (id, t) { const el = document.getElementById(id); if (el) el.textContent = t; };
+  set('svMes', nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1));
+  set('svRecebido', appBRL(soma('pago')));
+  set('svAReceber', appBRL(soma('conc')));
+  set('svQtd', String(doMes.length));
+  set('historicoMeta', busca ? 'Resultados de todos os meses' : '');
 
- bodyEl.innerHTML += `<details class="sv-card ${classeStatus}"><summary class="sv-row"><div class="sv-info"><b class="sv-nome">${cliente.nome || 'Sem nome'}</b><span class="sv-sub">🔧 ${veiculo.tipo_servico || item.servico_nome || '---'}${veiculo.modelo ? ' · 🚗 ' + veiculo.modelo : ''}</span><span class="sv-sub">${ehAgendamento ? '📅 ' : '🕒 '}${dataAgTxt || item.data || '---'}</span></div><div class="sv-dir"><b class="sv-valor">R$ ${valorCobrado.toFixed(2).replace('.', ',')}</b><span class="badge-status ${classeStatus}">${statusAtual}</span></div></summary><div class="sv-body"><div class="sv-fin"><div><span>Cobrado</span><b>R$ ${valorCobrado.toFixed(2).replace('.', ',')}</b></div><div><span>Custos</span><b>R$ ${(parseFloat(custoMat)+parseFloat(custoMaoObra)+custoDesloc).toFixed(2).replace('.', ',')}</b></div><div class="${lucroReal >= 0 ? 'pos' : 'neg'}"><span>Lucro</span><b>R$ ${lucroReal.toFixed(2).replace('.', ',')}</b></div></div>${cliente.tel ? '<p class="sv-sub">📱 ' + cliente.tel + '</p>' : ''}${(item.fotos && item.fotos.length) ? '<div class="hist-fotos">' + item.fotos.map(function(f, fi){ return '<img src="'+f+'" alt="Foto '+(fi+1)+'" onclick="abrirLightboxFoto(this.src)">'; }).join('') + '</div>' : ''}<label class="sv-label">Status</label><select class="select-status-inline" onchange="alterarStatus(${index}, this.value)">
- ${(() => {
-   const st = statusAtual || 'Orçamento';
-   let opts = '';
-   const add = (val, text) => { opts += '<option value="' + val + '"' + (st === val || (val === 'Concluído' && st === 'Pronto') ? ' selected' : '') + '>' + text + '</option>'; };
-   if (ehAgendamento) {
-     if (st === 'Pago') {
-       add('Pago', '💰 Pago');
-     } else if (st === 'Concluído' || st === 'Pronto') {
-       add('Concluído', '✅ Concluído');
-       add('Pago', '💰 Pago');
-     } else if (st === 'Em Execução') {
-       add('Em Execução', '🔧 Em Execução');
-       add('Concluído', '✅ Concluído');
-     } else {
-       add(st === 'Confirmado' ? 'Confirmado' : st, st === 'Confirmado' ? '✓ Confirmado' : st);
-       add('Em Execução', '🔧 Em Execução');
-       add('Concluído', '✅ Concluído');
-     }
-   } else if (st === 'Pago') {
-     add('Pago', '💰 Pago');
-   } else if (st === 'Concluído' || st === 'Pronto') {
-     add('Concluído', '✅ Concluído');
-     add('Pago', '💰 Pago');
-   } else if (st === 'Em Execução') {
-     add('Em Execução', '🔧 Em Execução');
-     add('Concluído', '✅ Concluído');
-   } else {
-     add(st === 'Orçamento' ? 'Orçamento' : st, st === 'Orçamento' ? '📋 Orçamento' : st);
-     if (st !== 'Orçamento') add('Orçamento', '📋 Orçamento');
-     add('Em Execução', '🔧 Em Execução');
-   }
-   return opts;
- })()}
- </select><div class="sv-acoes">${(!ehAgendamento && statusAtual === 'Orçamento') ? '<button onclick="agendarOrcamento(' + index + ')" class="sv-btn sv-azul">📅 Agendar</button>' : ''}<button onclick="carregarParaEditar(${index})" class="sv-btn">✏️ Editar</button><button onclick="gerarPDFHistorico(${index})" class="sv-btn">📄 PDF</button><button onclick="enviarWhatsAppHistorico(${index})" class="sv-btn sv-verde">📱 WhatsApp</button><button onclick="deletarHistorico(${index})" class="sv-btn sv-vermelho">🗑️ Excluir</button></div></div></details>`;
-   });
- });
+  const cont = { todos: base.length, orc: 0, and: 0, conc: 0, pago: 0 };
+  base.forEach(function (r) { cont[svGrupo(r.it.status)]++; });
+  const chips = document.getElementById('svChips');
+  if (chips) chips.innerHTML = [['todos', 'Todos'], ['orc', 'Orçamento'], ['and', 'Em andamento'], ['conc', 'Concluído'], ['pago', 'Pago']].map(function (c) {
+    return '<button type="button" class="mf-chip' + (filtro === c[0] ? ' ativo' : '') + '" onclick="window.__svFiltro=\'' + c[0] + '\';window.__svSel=null;renderHistorico()">' + c[1] + ' <b>' + cont[c[0]] + '</b></button>';
+  }).join('');
+
+  const vistos = base.filter(function (r) {
+    if (filtro !== 'todos' && svGrupo(r.it.status) !== filtro) return false;
+    if (!busca) return true;
+    const c = r.it.cliente || {}, v = r.it.veiculo || {};
+    return [c.nome, c.tel, v.modelo, v.placa, v.tipo_servico, r.it.servico_nome].join(' ').toLowerCase().indexOf(busca) >= 0;
+  }).sort(function (a, b) { return (b.d || 0) - (a.d || 0) || b.i - a.i; });
+
+  // no computador a ficha fica sempre ao lado; no celular só depois do toque
+  let sel = vistos.find(function (r) { return r.it === window.__svSel; });
+  const tocou = !!sel;
+  if (!sel && window.innerWidth >= 993) sel = vistos[0];
+
+  lista.innerHTML = vistos.length ? vistos.map(function (r) {
+    return '<button type="button" class="mf-item' + (sel === r ? ' sel' : '') + '" onclick="svAbrir(' + r.i + ')">' + svTopo(r.it) + svBarraEtapas(r.it) + '</button>';
+  }).join('') : '<p class="mf-vazio">' + ((busca || filtro !== 'todos') ? 'Nenhum serviço encontrado com esse filtro.' : 'Nenhum serviço neste mês. Use as setas para ver outros meses.') + '</p>';
+  const det = document.getElementById('svDetalhe');
+  if (det) det.innerHTML = sel ? svFicha(sel.it, sel.i) : '';
+  const caixa = document.getElementById('svCaixa');
+  if (caixa) caixa.classList.toggle('com-sel', tocou);
 }
 
 function carregarMaisHistorico() {
- historicoLimiteExibicao += HISTORICO_PAGE_SIZE;
- renderHistorico();
- }
+  renderHistorico();
+}
 
 function gerarPDFHistorico(index) {
  const item = historico[index];

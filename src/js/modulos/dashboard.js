@@ -1248,6 +1248,7 @@ function dashIrParaServico(i) {
   if (!h) return;
   window.__svFiltro = 'todos';
   window.__svBusca = (h.cliente && h.cliente.nome) || '';
+  window.__svSel = h;
   mostrarAba('historico');
   try { renderHistorico(); } catch (e) {}
   setTimeout(function () { const inp = document.getElementById('svBuscaInput'); if (inp) inp.value = window.__svBusca; }, 30);

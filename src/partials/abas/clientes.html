@@ -1,4 +1,10 @@
 <div id="aba-clientes" style="display:none">
-                            <h2>Clientes Cadastrados</h2>
-                            <div class="clientes" id="listaClientes"></div>
+                            <div class="mf" id="cliCaixa">
+                                <div class="mf-lista">
+                                    <h2>Clientes</h2>
+                                    <input class="mf-busca" type="search" aria-label="Buscar cliente" placeholder="Buscar por nome ou telefone" oninput="window.__cliBusca=this.value;renderClientes()">
+                                    <div class="mf-itens" id="listaClientes"></div>
+                                </div>
+                                <div class="mf-detalhe" id="cliDetalhe"></div>
+                            </div>
                         </div>

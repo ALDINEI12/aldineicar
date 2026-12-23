@@ -1,5 +1,14 @@
 <div id="aba-historico" style="display:none">
-                            <h2>Serviços</h2>
-                            <p id="historicoMeta" style="font-size:13px;color:var(--muted);margin:6px 0 0;"></p>
-                            <div id="historicoLista" style="margin-top: 15px;"></div>
+                            <div class="mf" id="svCaixa">
+                                <div class="mf-lista">
+                                    <h2>Serviços</h2>
+                                    <div class="mf-mes"><button type="button" class="mf-btn" aria-label="Mês anterior" onclick="svMudarMes(-1)">‹</button><strong id="svMes"></strong><button type="button" class="mf-btn" aria-label="Próximo mês" onclick="svMudarMes(1)">›</button></div>
+                                    <div class="mf-numeros"><div><span>Recebido</span><strong class="mf-pos" id="svRecebido"></strong></div><div><span>A receber</span><strong class="mf-neg" id="svAReceber"></strong></div><div><span>Serviços</span><strong id="svQtd"></strong></div></div>
+                                    <input class="mf-busca" id="svBuscaInput" type="search" aria-label="Buscar serviço" placeholder="Buscar cliente, veículo ou serviço" oninput="window.__svBusca=this.value;window.__svSel=null;renderHistorico()">
+                                    <div class="mf-chips" id="svChips"></div>
+                                    <p class="mf-dica" id="historicoMeta"></p>
+                                    <div class="mf-itens" id="historicoLista"></div>
+                                </div>
+                                <div class="mf-detalhe" id="svDetalhe"></div>
+                            </div>
                         </div>
