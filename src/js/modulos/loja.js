@@ -662,32 +662,70 @@ async function carregarProdutosLoja() {
  }
 }
 
+const LOJA_ESTOQUE_MINIMO = 2;   // com esta quantidade ou menos, o produto entra em "Precisa repor"
+
+function lojaEsc(t) {
+ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c) {
+  return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+ });
+}
+
+function lojaDinheiro(v, casas) {
+ return 'R$ ' + (Number(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+}
+
+function lojaLinha(p, repor) {
+ const qtd = Number(p.estoque) || 0;
+ const id = lojaEsc(p.id);
+ const src = p.imagem_url ? resolverUrlFoto(p.imagem_url) : '';
+ const foto = urlFotoValida(src) ? '<img src="' + lojaEsc(src) + '" alt="" loading="lazy" onerror="window.__retryFoto&&window.__retryFoto(this)">' : 'Foto';
+ return '<div class="loja-item">'
+  + '<button type="button" class="loja-abrir" title="Editar produto" onclick="prepararEdicaoProduto(\'' + id + '\')">'
+  + '<span class="loja-foto">' + foto + '</span>'
+  + '<span class="loja-info"><b>' + lojaEsc(p.nome) + '</b>'
+  + '<small' + (repor ? ' class="alerta"' : '') + '>' + (qtd > 0 ? qtd + ' em estoque' : 'Esgotado') + '</small></span>'
+  + (repor ? '' : '<strong>' + lojaDinheiro(p.preco, 2) + '</strong>')
+  + '</button>'
+  + (repor ? '<button type="button" class="loja-repor" onclick="reporProdutoLoja(\'' + id + '\')">Repor</button>' : '')
+  + '<button type="button" class="loja-excluir" aria-label="Excluir produto" onclick="deletarProdutoLoja(\'' + id + '\')">🗑️</button>'
+  + '</div>';
+}
+
+async function reporProdutoLoja(id) {
+ await prepararEdicaoProduto(id);
+ const campo = document.getElementById('prodEstoque');
+ if (campo) { campo.focus(); campo.select(); }
+}
+
 function renderizarProdutosLoja() {
  const vitrine = document.getElementById('vitrine-produtos');
  if (!vitrine) return;
- const filtrados = (produtosLoja || []).filter(p => {
- if (categoriaLojaAtual === 'Todos') return true;
- return (p.categoria || 'Geral') === categoriaLojaAtual;
+ const todos = produtosLoja || [];
+ const baixo = function(p) { return (Number(p.estoque) || 0) <= LOJA_ESTOQUE_MINIMO; };
+
+ const resumo = document.getElementById('lojaResumo');
+ if (resumo) {
+  const valor = todos.reduce(function(t, p) { return t + (Number(p.preco) || 0) * Math.max(0, Number(p.estoque) || 0); }, 0);
+  resumo.innerHTML = '<div><span>Produtos</span><b>' + todos.length + '</b></div>'
+   + '<div><span>Em estoque</span><b>' + lojaDinheiro(valor, 0) + '</b></div>'
+   + '<div><span>Repor</span><b class="alerta">' + todos.filter(baixo).length + '</b></div>';
+ }
+
+ const filtrados = todos.filter(function(p) {
+  return categoriaLojaAtual === 'Todos' || (p.categoria || 'Geral') === categoriaLojaAtual;
  });
  if (!filtrados.length) {
- vitrine.innerHTML = '<p class="lista-vazia" style="grid-column:1/-1;">Nenhum produto nesta categoria.</p>';
- return;
+  vitrine.innerHTML = '<p class="lista-vazia">Nenhum produto nesta categoria.</p>';
+  return;
  }
- vitrine.innerHTML = filtrados.map(prod => {
- const img = htmlImgProduto(prod.imagem_url, false);
- const cat = prod.categoria || 'Geral';
- return '<div class="card mat-card" style="min-height:auto;padding:10px;">'
- + '<div class="mat-line1"><span class="mat-cat">' + cat + '</span>'
- + '<div class="mat-card-menu">'
- + '<button type="button" class="mat-icon-btn" onclick="prepararEdicaoProduto(\'' + prod.id + '\')">✏️</button>'
- + '<button type="button" class="mat-icon-btn mat-icon-del" onclick="deletarProdutoLoja(\'' + prod.id + '\')">🗑️</button>'
- + '</div></div>'
- + img
- + '<h3 class="mat-nome">' + (prod.nome || '') + '</h3>'
- + '<div class="mat-line2"><span class="mat-preco">R$ ' + parseFloat(prod.preco || 0).toFixed(2) + '</span>'
- + '<span style="font-size:11px;color:#64748b;">Est. ' + (prod.estoque || 0) + '</span></div>'
- + '</div>';
- }).join('');
+ const bloco = function(titulo, lista, repor) {
+  if (!lista.length) return '';
+  return '<section class="loja-bloco"><h3>' + titulo + '</h3>'
+   + lista.map(function(p) { return lojaLinha(p, repor); }).join('') + '</section>';
+ };
+ const faltando = filtrados.filter(baixo);
+ vitrine.innerHTML = bloco('Precisa repor', faltando, true)
+  + bloco(faltando.length ? 'Demais produtos' : 'Produtos', filtrados.filter(function(p) { return !baixo(p); }), false);
 }
 
 function renderBotoesCategoriasLoja() {
