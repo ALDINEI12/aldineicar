@@ -1,0 +1,33 @@
+/* ---------- Vendas e balcão ---------- */
+@media (max-width:899px){.aba-container{width:100%;min-width:0}}
+#aba-vendas{color:var(--ink)}
+#aba-vendas .vd-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#aba-vendas .vd-topo h2{margin:0}
+#aba-vendas .vd-topo div{display:flex;gap:8px}
+#aba-vendas .vd-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (min-width:900px){#aba-vendas .vd-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#aba-vendas .vd-col{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#aba-vendas .vd-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+#aba-vendas .vd-card h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+#aba-vendas small{display:block;color:var(--muted);font-size:13px}
+#aba-vendas .vd-total{display:block;font-family:var(--font-display);font-size:32px;font-weight:700}
+#aba-vendas .vd-item{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+#aba-vendas .vd-info{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left}
+#aba-vendas .vd-info b{display:block}
+#aba-vendas strong{white-space:nowrap}
+#aba-vendas .vd-dia{display:flex;justify-content:space-between;font-weight:700;padding:12px 0 6px}
+body #aba-vendas button{width:auto;min-height:0;margin:0;box-shadow:none;cursor:pointer;font-weight:700;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);padding:10px 14px}
+body #aba-vendas button.vd-nova{background:var(--brand);border-color:var(--brand);color:#fff}
+body #aba-vendas button.vd-recebi{background:var(--ok);border-color:var(--ok);color:#fff}
+body #aba-vendas .vd-abrir{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:var(--ink);font-weight:400}
+#aba-vendas div.vd-abrir{cursor:default}
+body #aba-vendas button.vd-excluir{border:0;background:none;padding:6px 2px;opacity:.6}
+body #aba-vendas button.vd-qtd{width:40px;height:40px;padding:0;font-size:20px}
+body #aba-vendas button:disabled{opacity:.35;cursor:default}
+#aba-vendas input[type=search]{width:100%;box-sizing:border-box;margin:0 0 6px}
+#aba-vendas .vd-soma{display:flex;justify-content:space-between;gap:8px;font-size:20px;font-weight:800;padding-top:12px;border-top:1px solid var(--line)}
+#aba-vendas .vd-pagar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+body #aba-vendas .vd-pagar button{background:var(--ink);border-color:var(--ink);color:var(--surface);padding:13px 4px}
+#aba-vendas .vd-recibo{max-width:480px;margin:0 auto;text-align:center}
+#aba-vendas .vd-recibo .vd-item{text-align:left}
+body #aba-vendas .vd-recibo>button.vd-nova{width:100%;margin-top:10px}

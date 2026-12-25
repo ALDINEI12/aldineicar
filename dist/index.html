@@ -19,13 +19,13 @@
 
     <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
     <link rel="stylesheet" href="estilo.7d101171.css">
-    <link rel="stylesheet" href="tema.4d254ab6.css">
+    <link rel="stylesheet" href="tema.4e55a022.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
     <link rel="stylesheet" href="visual.aa53cfce.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.fb2bb7f9.js"></script>
+    <script src="app.1f2782dc.js"></script>
 </head>
 <body>
 
@@ -591,32 +591,36 @@
 
 <!-- ===== VENDAS ===== -->
                         <div id="aba-vendas" style="display:none;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-                                <div>
-                                    <h2 style="font-size:22px; font-weight:800; margin:0; color:var(--ink);">💰 Vendas de Produtos</h2>
-                                    <p style="font-size:13px; color:var(--muted); margin:4px 0 0 0;">Vendas da vitrine virtual e balcão — separadas dos orçamentos.</p>
+                            <div id="vendasLista">
+                                <div class="vd-topo">
+                                    <h2>Vendas</h2>
+                                    <div>
+                                        <button type="button" class="vd-sec" data-acao="renderizarListaVendasExclusiva" aria-label="Atualizar">🔄</button>
+                                        <button type="button" class="vd-nova" data-acao="abrirNovaVenda">＋ Nova venda</button>
+                                    </div>
                                 </div>
-                                <button data-acao="renderizarListaVendasExclusiva" style="background:var(--bg-2); color:var(--ink); border:1px solid #cbd5e1; padding:10px 16px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">🔄 Atualizar</button>
+                                <div id="vendasConteudo" class="vd-grade"></div>
                             </div>
-                            <div class="dash-chart-card">
-                                <div style="overflow-x:auto;">
-                                    <table class="dash-table" id="tabela-vendas">
-                                        <thead>
-                                            <tr>
-                                                <th>ID</th>
-                                                <th>Data</th>
-                                                <th>Cliente</th>
-                                                <th>Produto</th>
-                                                <th>Qtd</th>
-                                                <th>Valor</th>
-                                                <th>Status</th>
-                                                <th style="width:70px;">Ação</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="tabela-vendas-corpo">
-                                            <tr><td colspan="8" style="text-align:center; color:#94a3b8; padding:24px;">Carregando vendas...</td></tr>
-                                        </tbody>
-                                    </table>
+                            <div id="vendasNova" style="display:none;">
+                                <div class="vd-topo"><h2>Nova venda</h2><button type="button" class="vd-sec" data-acao="voltarVendas">‹ Voltar</button></div>
+                                <div class="vd-grade">
+                                    <div class="vd-card">
+                                        <input type="search" id="balcaoBusca" placeholder="Buscar produto..." aria-label="Buscar produto" oninput="desenharBalcao()">
+                                        <div id="balcaoProdutos"></div>
+                                    </div>
+                                    <div class="vd-card"><h3>Venda atual</h3><div id="balcaoCarrinho"></div></div>
+                                </div>
+                            </div>
+                            <div id="vendasRecibo" style="display:none;">
+                                <div class="vd-topo"><h2>Venda feita</h2><button type="button" class="vd-sec" data-acao="voltarVendas">‹ Voltar</button></div>
+                                <div class="vd-card vd-recibo">
+                                    <div id="reciboCorpo"></div>
+                                    <div class="vd-pagar">
+                                        <button type="button" data-acao="imprimirRecibo">Imprimir</button>
+                                        <button type="button" data-acao="enviarReciboWhatsApp">WhatsApp</button>
+                                        <button type="button" data-acao="desfazerVendaAtual">Desfazer</button>
+                                    </div>
+                                    <button type="button" class="vd-nova" data-acao="abrirNovaVenda">＋ Nova venda</button>
                                 </div>
                             </div>
                         </div>

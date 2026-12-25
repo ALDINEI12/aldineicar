@@ -17,6 +17,7 @@
  "modulos/pix.js",
  "modulos/dashboard.js",
  "modulos/vendas.js",
+ "modulos/balcao.js",
  "modulos/agenda.js",
  "modulos/notificacoes.js",
  "modulos/fotos.js",
