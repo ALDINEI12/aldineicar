@@ -48,3 +48,4 @@ body #aba-eletrica .el-abas button.on{color:var(--ink);border-bottom-color:var(-
 #aba-eletrica .el-corpo:not([data-aba="planta"]) [data-g="planta"]{display:none}
 @media (min-width:900px){#aba-eletrica .el-corpo[data-aba="planta"]{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}#aba-eletrica .el-corpo[data-aba="quadro"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #eleSvg .el-duto{stroke:#9ca3af;stroke-linecap:round;opacity:.55}
+#aba-eletrica .el-painel{border:2px solid var(--brand);border-radius:12px;padding:10px;margin:10px 0}

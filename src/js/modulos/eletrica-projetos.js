@@ -111,6 +111,7 @@ function eleMateriais() {
   }
   c.pontos.forEach(function(p) {
    const t = eleTipoDe(c, p), luz = t === 'luz';
+   if (t === 'emenda') return soma('Caixa de passagem (un)', 1);
    soma(t === 'poste' ? 'Poste (un)' : luz ? 'Ponto de luz (un)' : 'Tomada / interruptor (un)', 1);
    soma('Caixa (un)', luz ? 1 : 2);
   });
@@ -122,6 +123,7 @@ function eleMateriais() {
   soma('Conector de emenda (un)', eleEmendas(c).filter(Boolean).length * 3);
  });
  Object.keys(dutos).forEach(function(mm) { soma('Eletroduto ' + mm + ' mm (m)', Math.ceil(dutos[mm] * 1.1)); });
+ (ele.disj || []).forEach(function(d) { if (!d.auto) soma((d.tipo === 'outro' ? d.nome : 'Disjuntor ' + ELE_DTIPOS[d.tipo][0]) + ' ' + d.amp + ' A (un)', 1); });
  soma('Mão de obra por ponto', ele.circ.reduce(function(n, c) { return n + c.pontos.length; }, 0));
  return t;
 }

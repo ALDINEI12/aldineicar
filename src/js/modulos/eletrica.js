@@ -9,7 +9,7 @@ let ele = null, eleAtivo = 0, eleMoverQd = false;
 let eleMoverComodo = -1;
 function eleChave() { return 'eletrica_' + usuarioAtualId; }
 function eleNovo() { return { larg: 10, comp: 8, pe: 2.8, qd: { x: 0.5, y: 0.5 }, circ: [] }; }
-const ELE_PONTOS = { baixa: ['Tomada baixa (0,30 m)', 0.3], media: ['Tomada média / interruptor (1,20 m)', 1.2], alta: ['Tomada alta (2,10 m)', 2.1], luz: ['Ponto de luz no teto', null], poste: ['Poste na área externa (3 m)', 3] };
+const ELE_PONTOS = { baixa: ['Tomada baixa (0,30 m)', 0.3], media: ['Tomada média / interruptor (1,20 m)', 1.2], alta: ['Tomada alta (2,10 m)', 2.1], luz: ['Ponto de luz no teto', null], poste: ['Poste na área externa (3 m)', 3], emenda: ['Emenda (caixa de passagem)', null] };
 let eleTipoPonto = 'baixa', eleGiro = 35, eleInclina = 0.5, eleZoom = 1, eleSel = null, eleVerFios = true, eleCheia = false;
 
 let eleSala2D = -1, eleInterior = false, eleOlhar = 0;
@@ -17,7 +17,7 @@ function eleTipoDe(c, p) { return p.t || (c.tipo === 'luz' ? 'luz' : 'baixa'); }
 function eleAltura(c, p) {
  if (p.t === 'poste') return ELE_PONTOS.poste[1];
  const t = p.t || (c.tipo === 'luz' ? 'luz' : 'baixa');
- return t === 'luz' ? ele.pe : Math.min(ele.pe, ELE_PONTOS[t][1]);
+ return t === 'luz' || t === 'emenda' ? ele.pe : Math.min(ele.pe, ELE_PONTOS[t][1]);
 }
 
 /* cada ponto puxa o fio do anterior, ou de outro escolhido (p.de; -1 = quadro) */
@@ -90,7 +90,7 @@ function eleMapa() {
   });
   c.pontos.forEach(function(p, n) {
    const sel = i === eleAtivo && eleOrigem === n;
-   s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + cor + '"' + (sel ? ' stroke="#facc15" stroke-width="' + r / 2 + '"' : '') + '/><text x="' + p.x + '" y="' + (p.y + r * 0.45) + '" font-size="' + r * 1.2 + '">' + (n + 1) + '</text>';
+   s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + cor + '"' + (sel ? ' stroke="#facc15" stroke-width="' + r / 2 + '"' : '') + '/><text x="' + p.x + '" y="' + (p.y + r * 0.45) + '" font-size="' + r * 1.2 + '">' + (p.t === 'emenda' ? 'E' : n + 1) + '</text>';
    if (em[n]) s += '<circle cx="' + (p.x + r) + '" cy="' + (p.y - r) + '" r="' + r * 0.55 + '" fill="#facc15" stroke="#111827" stroke-width="' + r / 7 + '"/>';
   });
  });
@@ -190,7 +190,7 @@ function ele3D() {
 
 /* T = tomada, L = luz. A numeração é única em todo o projeto. */
 function eleSigla(i, n) {
- const luz = function(c, p) { const t = eleTipoDe(c, p); return t === 'luz' ? 'L' : t === 'poste' ? 'P' : 'T'; };
+ const luz = function(c, p) { const t = eleTipoDe(c, p); return t === 'luz' ? 'L' : t === 'emenda' ? 'E' : t === 'poste' ? 'P' : 'T'; };
  const eu = luz(ele.circ[i], ele.circ[i].pontos[n]);
  let k = 0;
  for (let a = 0; a <= i; a++) {
@@ -206,7 +206,7 @@ function eleInfo() {
  if (!p) return '';
  const sala = ele.comodos.find(function(r) { return p.x >= r.x && p.x <= r.x + r.l && p.y >= r.y && p.y <= r.y + r.c; });
  const h = eleAltura(c, p), num = function(v) { return String(Math.round(v * 100) / 100).replace('.', ','); };
- return '<b>' + eleSigla(i, n) + ' · ' + ({ L: 'Ponto de luz', P: 'Poste', T: 'Tomada / interruptor' })[eleSigla(i, n)[0]] + '</b><br>' + lojaEsc((sala ? sala.nome : 'Fora dos cômodos') + ' · ' + c.nome)
+ return '<button type="button" class="el-btn" onclick="eleIrEditar(' + i + ',' + n + ')">Editar ou excluir este ponto</button><br><b>' + eleSigla(i, n) + ' · ' + ({ L: 'Ponto de luz', P: 'Poste', E: 'Emenda', T: 'Tomada / interruptor' })[eleSigla(i, n)[0]] + '</b><br>' + lojaEsc((sala ? sala.nome : 'Fora dos cômodos') + ' · ' + c.nome)
   + '<br>Altura ' + num(h) + ' m · ' + num(p.x) + ' m da esquerda · ' + num(p.y) + ' m do topo da planta<br><label>Andamento<select onchange="eleStatus(this.value)">' + ELE_STATUS.map(function(t, k) { return '<option value="' + k + '"' + (k === (p.st || 0) ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>';
 }
 
@@ -322,16 +322,16 @@ function eleDesenhar() {
  let h = '<div class="page-head"><div class="page-head-text"><h2>Projeto elétrico</h2></div><button type="button" class="el-btn el-pri" onclick="eleAddCircuito()">＋ Circuito</button></div>'
   + eleProjetosCard() + eleAvisosCard() + '<div class="el-grid"><div><div class="el-card"><div class="el-3">' + num('larg', 'Largura (m)') + num('comp', 'Comprimento (m)') + num('pe', 'Pé-direito (m)') + '</div>'
   + '<div class="el-chips">' + ele.circ.map(function(x, i) { return '<button type="button" class="el-btn' + (i === eleAtivo ? ' on' : '') + '" onclick="eleEscolher(' + i + ')"><i style="background:' + ELE_CORES[i % ELE_CORES.length] + '"></i>' + lojaEsc(x.nome) + '</button>'; }).join('') + '</div>'
-  + '<p class="el-dica">' + (eleMoverComodo >= 0 ? 'Toque onde fica o canto superior esquerdo do cômodo.' : eleMoverQd ? 'Toque na planta para colocar o quadro.' : c ? eleOrigem !== null ? 'O próximo ponto vai sair ' + (eleOrigem < 0 ? 'do quadro' : 'do ponto ' + (eleOrigem + 1)) + '. Toque onde ele fica.' : 'Toque para marcar pontos. Para emendar, toque antes no ponto (ou no QD) de onde o fio sai.' : 'Toque em ＋ Circuito para começar.') + '</p>'
+  + '<p class="el-dica">' + (eleMoverComodo >= 0 ? 'Toque onde fica o canto superior esquerdo do cômodo.' : eleMoverQd ? 'Toque na planta para colocar o quadro.' : c ? eleOrigem !== null ? 'O próximo ponto vai sair ' + (eleOrigem < 0 ? 'do quadro' : 'do ponto ' + (eleOrigem + 1)) + '. Toque onde ele fica.' : 'Toque para marcar pontos. Toque num ponto para editar ou puxar dele, ou no meio do fio para emendar.' : 'Toque em ＋ Circuito para começar.') + '</p>'
   + '<label>Próximo ponto<select onchange="eleTipoPonto=this.value">' + Object.keys(ELE_PONTOS).map(function(k) { return '<option value="' + k + '"' + (k === eleTipoPonto ? ' selected' : '') + '>' + ELE_PONTOS[k][0] + '</option>'; }).join('') + '</select></label>'
   + (ele.comodos.length ? '<div class="el-chips">' + [{ nome: 'Planta toda' }].concat(ele.comodos).map(function(k, i) { return '<button type="button" class="el-btn' + (i - 1 === eleSala2D ? ' on' : '') + '" onclick="eleAbrirSala(' + (i - 1) + ')">' + lojaEsc(k.nome) + '</button>'; }).join('') + '</div>' : '')
   + eleProntosHtml() + (eleArrumando ? '<p class="el-dica">Arraste o cômodo com o dedo. Ele encosta sozinho no vizinho. Toque em ✔ Pronto para voltar a marcar pontos.</p>' : '')
-  + eleMapa()
+  + eleMapa() + elePainel()
   + '<div class="el-chips"><button type="button" class="el-btn" onclick="eleMoverQuadro()">Mover quadro</button><button type="button" class="el-btn" onclick="eleDesfazer()">Desfazer ponto</button></div></div>'
   + eleComodosCard()
   + ele3DCard()
   + eleExtrasCard()
-  + '<div class="el-card"><h3>Chegada nos disjuntores</h3>' + eleQuadro() + '</div></div><div>';
+  + '<div class="el-card"><h3>Chegada nos disjuntores</h3>' + eleQuadro() + '</div>' + eleQd3Card() + '</div><div>';
  if (c) {
   const op = function(v, t, atual) { return '<option value="' + v + '"' + (v === atual ? ' selected' : '') + '>' + t + '</option>'; };
   h += '<div class="el-card"><label>Nome<input value="' + lojaEsc(c.nome) + '" onchange="eleCampo(\'nome\',this.value)"></label>'
@@ -375,22 +375,121 @@ function eleOrganizar() {
 }
 
 function eleMudou() { eleSel = null; eleSalvar(); eleDesenhar(); }
+let eleMovendo = false, eleQdGiro = 25;
+/* grava a origem de cada ponto antes de inserir ou excluir */
+function eleFixar(c) { c.pontos.forEach(function(p, n) { p.de = elePai(c, n); }); }
+function eleMeio(v) { return Math.round(v * 2) / 2; }
+
 function eleToque(ev) {
  if (eleArrumando) return;
  const svg = document.getElementById('eleSvg'), pt = svg.createSVGPoint();
  pt.x = ev.clientX; pt.y = ev.clientY;
  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
- const p = { x: Math.round(Math.min(ele.larg, Math.max(0, q.x)) * 2) / 2, y: Math.round(Math.min(ele.comp, Math.max(0, q.y)) * 2) / 2 };
- if (eleMoverComodo >= 0) { const r = ele.comodos[eleMoverComodo]; r.x = p.x; r.y = p.y; eleMoverComodo = -1; eleAjustarPlanta(); }
- else if (eleMoverQd) { ele.qd = p; eleMoverQd = false; }
- else if (ele.circ[eleAtivo]) {
-  const l = ele.circ[eleAtivo].pontos, k = l.findIndex(function(a) { return Math.hypot(a.x - q.x, a.y - q.y) < 0.4; });
-  if (k >= 0 || (l.length && Math.hypot(ele.qd.x - q.x, ele.qd.y - q.y) < 0.4)) { eleOrigem = eleOrigem === k ? null : k; eleDesenhar(); return; }
-  p.t = eleTipoPonto; if (eleOrigem !== null) p.de = eleOrigem; eleOrigem = null; l.push(p);
+ const p = { x: eleMeio(Math.min(ele.larg, Math.max(0, q.x))), y: eleMeio(Math.min(ele.comp, Math.max(0, q.y))) };
+ if (eleMoverComodo >= 0) { const r = ele.comodos[eleMoverComodo]; r.x = p.x; r.y = p.y; eleMoverComodo = -1; eleAjustarPlanta(); return eleMudou(); }
+ if (eleMoverQd) { ele.qd = p; eleMoverQd = false; return eleMudou(); }
+ let c = ele.circ[eleAtivo];
+ if (!c) return;
+ if (eleMovendo && c.pontos[eleOrigem]) { Object.assign(c.pontos[eleOrigem], p); eleMovendo = false; return eleMudou(); }
+ const perto = function(a) { return Math.hypot(a.x - q.x, a.y - q.y) < 0.35; };
+ const ordem = [eleAtivo].concat(ele.circ.map(function(x, i) { return i; }).filter(function(i) { return i !== eleAtivo; }));
+ for (const i of ordem) {
+  const k = ele.circ[i].pontos.findIndex(perto);
+  if (k >= 0) { eleAtivo = i; eleOrigem = k; return eleDesenhar(); }
  }
- else return;
- eleMudou();
+ if (c.pontos.length && perto(ele.qd)) { eleOrigem = -1; return eleDesenhar(); }
+ /* toque no meio do fio: cria uma emenda ali */
+ for (const i of ordem) {
+  const v = eleCaminho(ele.circ[i]);
+  for (let n = 0; n < v.length; n++) for (let t = 1; t < 3; t++) {
+   const a = v[n][t], b = v[n][t + 1], x = Math.min(Math.max(q.x, Math.min(a[0], b[0])), Math.max(a[0], b[0])), y = Math.min(Math.max(q.y, Math.min(a[1], b[1])), Math.max(a[1], b[1]));
+   if (Math.hypot(x - q.x, y - q.y) > 0.3) continue;
+   c = ele.circ[i]; eleFixar(c);
+   c.pontos.push({ x: eleMeio(x), y: eleMeio(y), t: 'emenda', de: c.pontos[n].de });
+   c.pontos[n].de = c.pontos.length - 1;
+   eleAtivo = i; eleOrigem = c.pontos.length - 1; return eleMudou();
+  }
+ }
+ eleFixar(c);
+ let ult = c.pontos.length - 1;
+ while (ult >= 0 && c.pontos[ult].t === 'emenda') ult--;
+ p.t = eleTipoPonto === 'emenda' ? 'emenda' : eleTipoPonto;
+ p.de = eleOrigem !== null && (eleOrigem < 0 || c.pontos[eleOrigem]) ? eleOrigem : ult;
+ eleOrigem = null; c.pontos.push(p); eleMudou();
 }
+
+function eleRemoverPonto() {
+ const c = ele.circ[eleAtivo], n = eleOrigem;
+ if (!c || !c.pontos[n]) return;
+ eleFixar(c);
+ const pai = c.pontos[n].de;
+ c.pontos.forEach(function(p) { if (p.de === n) p.de = pai; });
+ c.pontos.splice(n, 1);
+ c.pontos.forEach(function(p) { if (p.de > n) p.de--; });
+ eleOrigem = null; eleMovendo = false; eleMudou();
+}
+function eleTrocarTipo(v) { ele.circ[eleAtivo].pontos[eleOrigem].t = v; eleMudou(); }
+function eleSoltar() { eleOrigem = null; eleMovendo = false; eleDesenhar(); }
+function eleIrEditar(i, n) { eleAba = 'planta'; eleAtivo = i; eleOrigem = n; eleSala2D = -1; eleDesenhar(); document.getElementById('eleSvg').scrollIntoView({ block: 'center' }); }
+
+function eleOpcoes(lista, atual) { return lista.map(function(o) { return '<option value="' + o[0] + '"' + (o[0] === atual ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); }
+function eleBt(acao, texto) { return '<button type="button" class="el-btn" onclick="' + acao + '">' + texto + '</button>'; }
+
+/* edição do ponto tocado e do cômodo aberto, junto da planta */
+function elePainel() {
+ const c = ele.circ[eleAtivo], p = c && c.pontos[eleOrigem], r = ele.comodos[eleSala2D];
+ let h = '';
+ if (p) h += '<div class="el-painel"><b>' + eleSigla(eleAtivo, eleOrigem) + ' · ' + lojaEsc(c.nome) + '</b><label>Tipo<select onchange="eleTrocarTipo(this.value)">' + eleOpcoes(Object.keys(ELE_PONTOS).map(function(k) { return [k, ELE_PONTOS[k][0]]; }), eleTipoDe(c, p)) + '</select></label>'
+  + '<small>' + (eleMovendo ? 'Toque no novo lugar.' : 'O próximo toque na planta puxa o fio daqui.') + '</small><div class="el-chips">' + eleBt('eleMovendo=true;eleDesenhar()', 'Mover') + eleBt('eleRemoverPonto()', 'Excluir ponto') + eleBt('eleSoltar()', 'Fechar') + '</div></div>';
+ if (r) {
+  const campo = function(k, t, tipo) { return '<label>' + t + '<input type="' + tipo + '" step="0.5" value="' + lojaEsc(String(r[k])) + '" onchange="eleComodoCampo(' + eleSala2D + ',\'' + k + '\',this.value)"></label>'; };
+  h += '<div class="el-painel"><div class="el-3">' + campo('nome', 'Nome', 'text') + campo('l', 'Largura (m)', 'number') + campo('c', 'Compr. (m)', 'number') + '</div><div class="el-chips">' + eleBt('elePosicionar(' + eleSala2D + ')', 'Mover cômodo') + eleBt('eleTirarComodo(' + eleSala2D + ')', 'Excluir cômodo') + '</div></div>';
+ }
+ return h;
+}
+
+const ELE_DTIPOS = { mono: ['Monopolar', 1], bi: ['Bipolar', 2], tri: ['Tripolar', 3], geral: ['Geral', 3], dr: ['DR', 2], dps: ['DPS', 1], outro: ['Outro', 1] };
+function eleDisjCircuitos() {
+ return ele.circ.map(function(c) { const k = eleCalc(c); return { nome: c.nome, tipo: c.ligacao === '220ff' ? 'bi' : 'mono', amp: k.res ? k.res.dj : 0, auto: true }; });
+}
+function eleDisj() { return ele.disj || eleDisjCircuitos(); }
+function eleDisjEditar(i, k, v) { ele.disj = eleDisj(); ele.disj[i][k] = k === 'amp' ? Math.max(0, Number(v) || 0) : v; eleMudou(); }
+function eleDisjNovo() { ele.disj = eleDisj(); ele.disj.push({ nome: 'Disjuntor ' + (ele.disj.length + 1), tipo: 'mono', amp: 20 }); eleMudou(); }
+function eleDisjTirar(i) { ele.disj = eleDisj(); ele.disj.splice(i, 1); eleMudou(); }
+function eleDisjPuxar() { ele.disj = eleDisjCircuitos().concat(eleDisj().filter(function(d) { return !d.auto; })); eleMudou(); }
+function eleQdGirar(v) { eleQdGiro = Number(v); document.getElementById('eleQd3').innerHTML = eleQd3(); }
+
+function eleQd3() {
+ const l = eleDisj(), mod = 46;
+ const W = Math.max(6, l.reduce(function(t, d) { return t + ELE_DTIPOS[d.tipo][1]; }, 0)) * mod + 30;
+ const a = eleQdGiro * Math.PI / 180;
+ const P = function(x, y, z) { const dx = x - W / 2; return (dx * Math.cos(a) + z * Math.sin(a)).toFixed(1) + ',' + (y - z * 0.35 + dx * Math.sin(a) * 0.12).toFixed(1); };
+ const face = function(v, cor) { return '<polygon points="' + v.map(function(q) { return P(q[0], q[1], q[2]); }).join(' ') + '" fill="' + cor + '" stroke="#475569"/>'; };
+ const bloco = function(x, y, z, w, h, d, f, lado) {
+  const lx = a > 0 ? x : x + w;
+  return face([[lx, y, z], [lx, y, z + d], [lx, y + h, z + d], [lx, y + h, z]], lado) + face([[x, y, z], [x + w, y, z], [x + w, y, z + d], [x, y, z + d]], lado)
+   + face([[x, y, z + d], [x + w, y, z + d], [x + w, y + h, z + d], [x, y + h, z + d]], f);
+ };
+ let s = bloco(0, 0, -20, W, 220, 20, '#d1d5db', '#9ca3af') + bloco(8, 100, 0, W - 16, 22, 6, '#94a3b8', '#64748b');
+ let x = 15; const itens = l.map(function(d, i) { const w = ELE_DTIPOS[d.tipo][1] * mod; const it = { d: d, i: i, x: x, w: w - 3 }; x += w; return it; });
+ if (a > 0) itens.reverse();
+ itens.forEach(function(it) {
+  const d = it.d, m = it.x + it.w / 2, txt = function(y, z, t, tam) { const q = P(m, y, z).split(','); return '<text class="el-n" x="' + q[0] + '" y="' + q[1] + '" font-size="' + tam + '">' + lojaEsc(t) + '</text>'; };
+  s += bloco(it.x, 55, 6, it.w, 115, 34, '#fff', '#cbd5e1') + bloco(it.x + it.w * 0.2, 98, 40, it.w * 0.6, 24, 16, d.tipo === 'dr' ? '#2563eb' : d.tipo === 'dps' ? '#16a34a' : '#111827', '#334155')
+   + txt(80, 40, d.amp ? d.amp + ' A' : '-', 13) + txt(148, 40, ELE_DTIPOS[d.tipo][0].slice(0, it.w > mod ? 9 : 4), 10) + txt(190 + (it.i % 2) * 16, 0, d.nome.slice(0, 10), 10);
+ });
+ const meia = W * 0.62;
+ return '<svg viewBox="' + [-meia, -30, meia * 2, 280].join(' ') + '" style="width:100%;min-width:' + Math.min(W, 900) * 0.8 + 'px" role="img" aria-label="Quadro em 3D">' + s + '</svg>';
+}
+
+function eleQd3Card() {
+ return '<div class="el-card"><h3>Quadro em 3D e disjuntores</h3><div style="overflow-x:auto" id="eleQd3">' + eleQd3() + '</div><label>Girar<input type="range" min="-45" max="45" value="' + eleQdGiro + '" oninput="eleQdGirar(this.value)"></label>'
+  + eleDisj().map(function(d, i) {
+   const em = function(k) { return ' onchange="eleDisjEditar(' + i + ',\'' + k + '\',this.value)"'; };
+   return '<div class="el-item"><div class="el-3"><label>Nome<input value="' + lojaEsc(d.nome) + '"' + em('nome') + '></label><label>Tipo<select' + em('tipo') + '>' + eleOpcoes(Object.keys(ELE_DTIPOS).map(function(k) { return [k, ELE_DTIPOS[k][0]]; }), d.tipo) + '</select></label><label>Corrente (A)<input type="number" min="0" value="' + d.amp + '"' + em('amp') + '></label></div>' + eleBt('eleDisjTirar(' + i + ')', 'Excluir') + '</div>';
+  }).join('') + '<div class="el-chips">' + eleBt('eleDisjNovo()', '＋ Disjuntor') + eleBt('eleDisjPuxar()', 'Atualizar pelos circuitos') + '</div></div>';
+}
+
 function eleAddCircuito() {
  ele.circ.push({ nome: 'Circuito ' + (ele.circ.length + 1), tipo: 'tomada', ligacao: '127', watts: 1000, pontos: [] });
  eleAtivo = ele.circ.length - 1; eleTipoPonto = 'baixa'; eleMudou();
