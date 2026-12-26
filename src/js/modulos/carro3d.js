@@ -1,25 +1,5 @@
 /* ===== Carro 3D: desmontagem, suporte, amassados e parafusos (salvo neste aparelho) ===== */
 let carBanco = null, car = null, carSel = null, carGiro = 35, carInc = 0.45, carZoom = 1, carMarcar = false, carFaces = [];
-/* caixa: [x1,x2,y1,y2,z1,z2,recuo da frente no topo,recuo atrás no topo,vidro] */
-const CAR_PECAS = {
- pcd: ['Para-choque dianteiro', 8, [[-0.2, 0.15, -0.9, 0.9, 0.3, 0.68]]],
- pct: ['Para-choque traseiro', 8, [[4.25, 4.6, -0.9, 0.9, 0.3, 0.72]]],
- capo: ['Capô', 4, [[0.17, 1.33, -0.82, 0.82, 0.88, 0.96]], 'capo'],
- tampa: ['Tampa traseira', 4, [[3.57, 4.23, -0.82, 0.82, 0.93, 1.01]], 'tampa'],
- pde: ['Porta dianteira esquerda', 6, [[1.37, 2.38, -0.92, -0.84, 0.4, 0.95], [1.4, 2.35, -0.9, -0.86, 0.95, 1.42, 0.45, 0, 1]], 'porta'],
- pdd: ['Porta dianteira direita', 6, [[1.37, 2.38, 0.84, 0.92, 0.4, 0.95], [1.4, 2.35, 0.86, 0.9, 0.95, 1.42, 0.45, 0, 1]], 'porta'],
- pte: ['Porta traseira esquerda', 6, [[2.41, 3.4, -0.92, -0.84, 0.4, 0.95], [2.43, 3.38, -0.9, -0.86, 0.95, 1.42, 0, 0.35, 1]], 'porta'],
- ptd: ['Porta traseira direita', 6, [[2.41, 3.4, 0.84, 0.92, 0.4, 0.95], [2.43, 3.38, 0.86, 0.9, 0.95, 1.42, 0, 0.35, 1]], 'porta'],
- fde: ['Farol dianteiro esquerdo', 3, [[0.05, 0.17, -0.82, -0.45, 0.68, 0.87]], '', '#fde68a'],
- fdd: ['Farol dianteiro direito', 3, [[0.05, 0.17, 0.45, 0.82, 0.68, 0.87]], '', '#fde68a'],
- lte: ['Lanterna traseira esquerda', 3, [[4.23, 4.34, -0.84, -0.5, 0.73, 0.95]], '', '#b91c1c'],
- ltd: ['Lanterna traseira direita', 3, [[4.23, 4.34, 0.5, 0.84, 0.73, 0.95]], '', '#b91c1c'],
- ple: ['Para-lama esquerdo', 7, [[0.17, 1.34, -0.9, -0.83, 0.62, 0.88]]],
- pld: ['Para-lama direito', 7, [[0.17, 1.34, 0.83, 0.9, 0.62, 0.88]]],
- teto: ['Teto', 0, [[1.9, 3.05, -0.84, 0.84, 1.43, 1.5]]],
- lte2: ['Lateral traseira esquerda', 0, [[3.43, 4.22, -0.9, -0.83, 0.62, 0.93]]],
- ltd2: ['Lateral traseira direita', 0, [[3.43, 4.22, 0.83, 0.9, 0.62, 0.93]]]
-};
 function carNovoDado(nome) { return { nome: nome, cor: '#c8102e', est: {}, paraf: {}, am: [] }; }
 function carSalvar() { try { localStorage.setItem('carro3d_' + usuarioAtualId, JSON.stringify(carBanco)); } catch (e) { mostrarToast('Não foi possível salvar neste aparelho.'); } }
 function abrirCarro3D() {
@@ -29,73 +9,125 @@ function abrirCarro3D() {
 }
 function carEstado(k) { return car.est[k] || 0; } /* 0 no carro, 1 aberta, 2 no suporte */
 
-/* leva um ponto da posição original para aberto ou suporte */
-function carMove(k, v) {
- const e = carEstado(k), P = CAR_PECAS[k], b = P[2][0];
- let x = v[0], y = v[1], z = v[2];
- if (e === 1 && P[3] === 'porta') {
-  const lado = b[2] < 0 ? -1 : 1, a = -lado * 1.0, dx = x - b[0], dy = y - lado * 0.88;
-  return [b[0] + dx * Math.cos(a) - dy * Math.sin(a) * -1, lado * 0.88 - dx * Math.sin(a) + dy * Math.cos(a), z];
+const CAR_PECAS = { /* nome, parafusos, tipo de abertura */
+ pcd: ['Para-choque dianteiro', 8], grade: ['Grade dianteira', 4], pct: ['Para-choque traseiro', 8], capo: ['Capô', 4, 'capo'], tampa: ['Tampa traseira', 4, 'tampa'],
+ pbr: ['Para-brisa', 0], vtr: ['Vidro traseiro', 0], teto: ['Teto', 12], ple: ['Para-lama esquerdo', 7], pld: ['Para-lama direito', 7],
+ pde: ['Porta dianteira esquerda', 6, 'porta'], pdd: ['Porta dianteira direita', 6, 'porta'], pte: ['Porta traseira esquerda', 6, 'porta'], ptd: ['Porta traseira direita', 6, 'porta'],
+ lte2: ['Lateral traseira esquerda', 10], ltd2: ['Lateral traseira direita', 10], fde: ['Farol dianteiro esquerdo', 3], fdd: ['Farol dianteiro direito', 3],
+ lte: ['Lanterna traseira esquerda', 3], ltd: ['Lanterna traseira direita', 3], rete: ['Retrovisor esquerdo', 3], retd: ['Retrovisor direito', 3],
+ rde: ['Roda dianteira esquerda', 5], rdd: ['Roda dianteira direita', 5], rte: ['Roda traseira esquerda', 5], rtd: ['Roda traseira direita', 5]
+};
+let carGeo = null, carRaioX = false;
+function carGeometria() {
+ if (carGeo) return carGeo;
+ const G = [], face = function(k, q, tipo) { G.push({ k: k, q: q, tipo: tipo || '' }); };
+ /* seções da carroceria: x, meia largura, linha de cintura, topo, meia largura do topo */
+ const chave = [[0, .7, .78, .8, .55], [.2, .86, .9, .94, .66], [1.35, .93, 1.05, 1.1, .74], [2.05, .94, 1.08, 1.68, .66], [3.4, .94, 1.1, 1.7, .66], [4.1, .91, 1.12, 1.62, .64], [4.45, .82, 1.05, 1.1, .62]];
+ const xs = [0, .08, .2, .45, .55, .7, .85, 1, 1.15, 1.25, 1.35, 1.6, 1.85, 2.05, 2.42, 2.75, 3.05, 3.2, 3.35, 3.5, 3.65, 3.8, 3.95, 4.1, 4.25, 4.45];
+ const secao = function(x) {
+  let i = 0; while (i < chave.length - 2 && x > chave[i + 1][0]) i++;
+  const a = chave[i], b = chave[i + 1], t = (x - a[0]) / (b[0] - a[0]), v = [1, 2, 3, 4].map(function(j) { return a[j] + (b[j] - a[j]) * t; });
+  let zb = .32; [.85, 3.65].forEach(function(c) { const d = Math.abs(x - c); if (d < .45) zb = Math.max(zb, .36 + Math.sqrt(.45 * .45 - d * d)); });
+  const w = v[0], zc = v[1], zt = v[2], wt = v[3], meio = Math.max(zb + .03, .68);
+  return [[w * .96, zb], [w, meio], [w * .98, Math.max(meio + .03, (meio + zc) / 2 + .08)], [w * .95, zc], [(w * .95 + wt) / 2 + .02, (zc + zt) / 2], [wt, zt], [wt * .55, zt + .05], [0, zt + .07]];
+ };
+ for (let i = 0; i < xs.length - 1; i++) {
+  const x1 = xs[i], x2 = xs[i + 1], m = (x1 + x2) / 2, A = secao(x1), B = secao(x2);
+  [-1, 1].forEach(function(s) {
+   const E = s < 0, lado = function(e, d) { return E ? e : d; };
+   for (let j = 0; j < 7; j++) {
+    let k, tipo = '';
+    if (m < .2) k = j === 2 ? lado('fde', 'fdd') : 'pcd';
+    else if (j >= 5) { k = m < 1.35 ? 'capo' : m < 2.05 ? 'pbr' : m < 4.1 ? 'teto' : 'vtr'; if (k === 'pbr' || k === 'vtr') tipo = 'vidro'; }
+    else if (m < 1.35) k = lado('ple', 'pld');
+    else if (m < 3.2) { k = m < 2.42 ? lado('pde', 'pdd') : lado('pte', 'ptd'); if (j >= 3 && m > 1.6) tipo = 'vidro'; }
+    else if (m < 4.1) { k = lado('lte2', 'ltd2'); if (j >= 3 && m < 3.95) tipo = 'vidro'; }
+    else k = j < 2 ? 'pct' : j < 4 ? lado('lte', 'ltd') : 'tampa';
+    if (k[0] === 'f') tipo = 'farol'; if (k === 'lte' || k === 'ltd') tipo = 'lanterna';
+    face(k, [[x1, s * A[j][0], A[j][1]], [x2, s * B[j][0], B[j][1]], [x2, s * B[j + 1][0], B[j + 1][1]], [x1, s * A[j + 1][0], A[j + 1][1]]], tipo);
+   }
+  });
  }
- if (e === 1) {
-  const eixo = P[3] === 'capo' ? b[1] : b[0], a = P[3] === 'capo' ? 0.9 : -0.9, dx = x - eixo, dz = z - b[4];
-  return [eixo + dx * Math.cos(a) - dz * Math.sin(a), y, b[4] + dx * Math.sin(a) + dz * Math.cos(a)];
- }
- if (e === 2) {
-  const i = Object.keys(CAR_PECAS).filter(function(n) { return carEstado(n) === 2; }).indexOf(k);
-  const cx = (b[0] + b[1]) / 2, cy = (b[2] + b[3]) / 2, gira = b[3] - b[2] > b[1] - b[0] && !P[3];
-  const dx = x - cx, dy = y - cy;
-  return [(i % 4) * 1.45 + (gira ? dy * 0.7 : dx), 2.3 + Math.floor(i / 4) * 1.2 + (gira ? dx : dy), z - b[4] + 0.15];
- }
- return v;
+ /* frente e traseira fechadas em faixas */
+ [[0, 'pcd', 'grade'], [4.45, 'pct', 'tampa']].forEach(function(f) {
+  const A = secao(f[0]);
+  for (let j = 0; j < 7; j++) { const k = j >= 1 && j < 5 ? f[2] : j < 1 ? f[1] : f[0] ? 'tampa' : 'capo';
+   face(k, [[f[0], -A[j][0], A[j][1]], [f[0], A[j][0], A[j][1]], [f[0], A[j + 1][0], A[j + 1][1]], [f[0], -A[j + 1][0], A[j + 1][1]]], k === 'grade' ? 'grade' : ''); }
+ });
+ const caixa = function(k, b, tipo) {
+  const c = []; [b[4], b[5]].forEach(function(z) { c.push([b[0], b[2], z], [b[1], b[2], z], [b[1], b[3], z], [b[0], b[3], z]); });
+  [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [3, 0, 4, 7]].forEach(function(l) { face(k, l.map(function(i) { return c[i]; }), tipo); });
+ };
+ caixa('rete', [1.45, 1.62, -1.14, -.95, 1.05, 1.22]); caixa('retd', [1.45, 1.62, .95, 1.14, 1.05, 1.22]);
+ caixa('', [.3, 4.3, -.72, .72, .32, .4], 'int'); caixa('', [.45, 1.15, -.42, .42, .45, .82], 'motor');
+ [[1.9, -.4], [1.9, .4], [2.9, -.4], [2.9, .4]].forEach(function(p) { caixa('', [p[0], p[0] + .45, p[1] - .24, p[1] + .24, .42, .68], 'banco'); caixa('', [p[0] + .36, p[0] + .5, p[1] - .24, p[1] + .24, .68, 1.25], 'banco'); });
+ [['rde', .85, -1], ['rdd', .85, 1], ['rte', 3.65, -1], ['rtd', 3.65, 1]].forEach(function(r) {
+  for (let i = 0; i < 16; i++) {
+   const p = function(raio, y, n) { const t = n * Math.PI / 8; return [r[1] + raio * Math.cos(t), r[2] * y, .39 + raio * Math.sin(t)]; };
+   face(r[0], [p(.39, .76, i), p(.39, .98, i), p(.39, .98, i + 1), p(.39, .76, i + 1)], 'pneu');
+   face(r[0], [p(.39, .98, i), p(.25, .99, i), p(.25, .99, i + 1), p(.39, .98, i + 1)], 'pneu');
+   face(r[0], [p(.25, .99, i), p(.07, 1, i), p(.07, 1, i + 1), p(.25, .99, i + 1)], i % 3 ? 'aro' : 'pneu');
+  }
+ });
+ return (carGeo = G);
 }
-function carCantos(b) {
- const x1 = b[0], x2 = b[1], f = b[6] || 0, t = b[7] || 0;
- return [[x1, b[2], b[4]], [x2, b[2], b[4]], [x2, b[3], b[4]], [x1, b[3], b[4]], [x1 + f, b[2], b[5]], [x2 - t, b[2], b[5]], [x2 - t, b[3], b[5]], [x1 + f, b[3], b[5]]];
+
+/* aberturas e suporte */
+function carTransformacoes() {
+ const T = {}, G = carGeometria(); let cx = 0, linha = 0, fundo = 0;
+ Object.keys(CAR_PECAS).forEach(function(k) {
+  const e = carEstado(k), tipo = CAR_PECAS[k][2];
+  if (e === 1 && tipo) {
+   const esq = k === 'pde' || k === 'pte', ang = tipo === 'porta' ? (esq ? -1 : 1) * 1 : tipo === 'capo' ? .9 : 1.1;
+   const hx = k[1] === 'd' ? 1.35 : 2.42, hy = esq ? -.93 : .93;
+   T[k] = function(v) {
+    const c = Math.cos(ang), s = Math.sin(ang);
+    if (tipo === 'porta') { const x = v[0] - hx, y = v[1] - hy; return [hx + x * c - y * s, hy + x * s + y * c, v[2]]; }
+    const ex = tipo === 'capo' ? 1.35 : 4.1, ez = tipo === 'capo' ? 1.12 : 1.65, x = v[0] - ex, z = v[2] - ez, sn = tipo === 'capo' ? s : -s;
+    return [ex + x * c - z * sn, v[1], ez + x * sn + z * c];
+   };
+  }
+  if (e === 2) {
+   const min = [99, 99, 99], max = [-99, -99, -99];
+   G.forEach(function(f) { if (f.k === k) f.q.forEach(function(v) { v.forEach(function(n, j) { min[j] = Math.min(min[j], n); max[j] = Math.max(max[j], n); }); }); });
+   const gira = max[1] - min[1] > max[0] - min[0], lx = gira ? max[1] - min[1] : max[0] - min[0], ly = gira ? max[0] - min[0] : max[1] - min[1];
+   if (cx + lx > 5) { cx = 0; linha += fundo + .3; fundo = 0; }
+   const px = cx, py = 1.8 + linha; cx += lx + .3; fundo = Math.max(fundo, ly);
+   T[k] = function(v) { return [px + (gira ? v[1] - min[1] : v[0] - min[0]), py + (gira ? v[0] - min[0] : v[1] - min[1]), v[2] - min[2] + .05]; };
+  }
+ });
+ return { T: T, fim: 1.8 + linha + fundo };
 }
-const CAR_LADOS = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [3, 0, 4, 7]];
 
 function carSvg() {
- const a = carGiro * Math.PI / 180, s = Math.sqrt(1 - carInc * carInc);
- const R = function(v) { const x = v[0] - 2.2, y = v[1]; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), v[2]]; };
- const P = function(v) { const r = R(v); return [r[0], r[1] * carInc - r[2] * s]; };
- carFaces = [];
- const caixa = function(k, b, cor) {
-  const base = carCantos(b), m = k ? base.map(function(v) { return carMove(k, v); }) : base, r = m.map(R);
-  const meio = function(l) { return [0, 1, 2].map(function(j) { return l.reduce(function(t, v) { return t + v[j]; }, 0) / l.length; }); };
-  const c = meio(r);
-  CAR_LADOS.forEach(function(l) {
-   const q = l.map(function(i) { return r[i]; }), f = meio(q);
-   const u = [0, 1, 2].map(function(j) { return q[1][j] - q[0][j]; }), w = [0, 1, 2].map(function(j) { return q[3][j] - q[0][j]; });
-   let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-   if (n[0] * (f[0] - c[0]) + n[1] * (f[1] - c[1]) + n[2] * (f[2] - c[2]) < 0) n = n.map(function(x) { return -x; });
-   if (n[1] * s + n[2] * carInc <= 0) return;
-   const luz = 0.35 * (1 - Math.max(0, (n[2] + n[1] * 0.6) / (Math.hypot(n[0], n[1], n[2]) || 1)));
-   carFaces.push({ k: k, cor: cor, luz: Math.max(0, luz), d: f[1] * s + f[2] * carInc, p: l.map(function(i) { return P(m[i]); }), base: l.map(function(i) { return base[i]; }) });
-  });
- };
- [[0.15, 4.25, -0.82, 0.82, 0.3, 0.42], [1.32, 1.4, -0.82, 0.82, 0.42, 0.95], [3.45, 3.55, -0.82, 0.82, 0.42, 0.95]].forEach(function(b) { caixa('', b, '#374151'); });
- caixa('', [0.4, 1.15, -0.45, 0.45, 0.42, 0.75], '#6b7280');
- [[1.85, -0.45], [1.85, 0.45], [2.85, -0.45], [2.85, 0.45]].forEach(function(p) { caixa('', [p[0], p[0] + 0.45, p[1] - 0.25, p[1] + 0.25, 0.42, 0.7], '#1f2937'); caixa('', [p[0] + 0.35, p[0] + 0.45, p[1] - 0.25, p[1] + 0.25, 0.7, 1.1], '#1f2937'); });
- Object.keys(CAR_PECAS).forEach(function(k) { CAR_PECAS[k][2].forEach(function(b) { caixa(k, b, b[8] ? '#bae6fd' : CAR_PECAS[k][4] || car.cor); }); });
- [0.78, 3.6].forEach(function(x) { [-0.86, 0.86].forEach(function(y) {
-  const aro = function(r, off) { return Array.from({ length: 14 }, function(_, i) { return P([x + r * Math.cos(i * Math.PI / 7), y + off, 0.33 + r * Math.sin(i * Math.PI / 7)]); }); };
-  const lado = y < 0 ? -0.09 : 0.09, d = R([x, y + lado, 0.33]);
-  carFaces.push({ cor: '#111827', luz: 0, d: d[1] * s + d[2] * carInc, p: aro(0.33, lado) }, { cor: '#d1d5db', luz: 0, d: d[1] * s + d[2] * carInc + 0.01, p: aro(0.17, lado * 1.1) });
- }); });
- carFaces.sort(function(p, q) { return p.d - q.d; });
+ const a = carGiro * Math.PI / 180, s = Math.sqrt(1 - carInc * carInc), tr = carTransformacoes();
+ const R = function(v) { const x = v[0] - 2.25, y = v[1]; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), v[2]]; };
+ const cores = { vidro: '#9fd3ee', farol: '#fef3c7', lanterna: '#b91c1c', grade: '#111827', int: '#374151', motor: '#6b7280', banco: '#3f2a2a', pneu: '#111827', aro: '#d1d5db' };
+ carFaces = carGeometria().map(function(f) {
+  const m = tr.T[f.k] ? f.q.map(tr.T[f.k]) : f.q, r = m.map(R);
+  const u = [0, 1, 2].map(function(j) { return r[2][j] - r[0][j]; }), w = [0, 1, 2].map(function(j) { return r[3][j] - r[1][j]; });
+  const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], L = Math.hypot(n[0], n[1], n[2]) || 1;
+  return { k: f.k, tipo: f.tipo, base: f.q, cor: cores[f.tipo] || car.cor, luz: .45 * (1 - Math.abs(n[2] * .8 + n[1] * .5 - n[0] * .2) / L),
+   d: r.reduce(function(t, v) { return t + v[1] * s + v[2] * carInc; }, 0) / 4, p: r.map(function(v) { return [v[0], v[1] * carInc - v[2] * s]; }) };
+ }).sort(function(p, q) { return p.d - q.d; });
+ const todos = [].concat(...carFaces.map(function(f) { return f.p; }));
+ const lim = function(j, fn) { return fn.apply(null, todos.map(function(p) { return p[j]; })); };
+ const x1 = lim(0, Math.min), x2 = lim(0, Math.max), y1 = lim(1, Math.min), y2 = lim(1, Math.max);
+ const w = (x2 - x1 + .3) / carZoom, h = (y2 - y1 + .3) / carZoom;
  const pts = function(p) { return p.map(function(q) { return q[0].toFixed(3) + ',' + q[1].toFixed(3); }).join(' '); };
- let g = carFaces.map(function(f, i) {
-  return '<polygon data-f="' + i + '" points="' + pts(f.p) + '" fill="' + f.cor + '" stroke="' + (f.k && f.k === carSel ? '#facc15' : '#1f2937') + '" stroke-width="' + (f.k && f.k === carSel ? 0.035 : 0.008) + '"/>'
-   + (f.luz ? '<polygon points="' + pts(f.p) + '" fill="#000" opacity="' + f.luz.toFixed(2) + '" pointer-events="none"/>' : '')
+ const g = carFaces.map(function(f, i) {
+  const sel = f.k && f.k === carSel;
+  const estilo = carRaioX ? 'fill="' + (sel ? '#facc15' : '#f97316') + '" fill-opacity="' + (sel ? .35 : .05) + '" stroke="' + (f.tipo === 'int' || f.tipo === 'banco' || f.tipo === 'motor' ? '#ef4444' : '#fbbf24') + '" stroke-width=".006"'
+   : 'fill="' + f.cor + '" stroke="' + (sel ? '#facc15' : f.cor) + '" stroke-width="' + (sel ? .018 : .006) + '"';
+  return '<polygon data-f="' + i + '" points="' + pts(f.p) + '" ' + estilo + '/>'
+   + (carRaioX ? '' : '<polygon points="' + pts(f.p) + '" fill="#000" opacity="' + Math.max(0, f.luz).toFixed(2) + '" pointer-events="none"/>')
    + car.am.map(function(m, n) {
-    if (m.k !== f.k || !f.base || f.base.map(String).join() !== m.face) return '';
-    const q = [0, 1].map(function(j) { return m.w.reduce(function(t, w, c) { return t + w * f.p[c][j]; }, 0); });
-    return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r=".07" fill="#facc15" stroke="#111827" stroke-width=".015"/><text x="' + q[0] + '" y="' + (q[1] + 0.035) + '" font-size=".09" text-anchor="middle" fill="#111827">' + (n + 1) + '</text>';
+    if (m.k !== f.k || f.base.map(String).join() !== m.face) return '';
+    const q = [0, 1].map(function(j) { return m.w.reduce(function(t, v, c) { return t + v * f.p[c][j]; }, 0); });
+    return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r=".07" fill="#facc15" stroke="#111827" stroke-width=".015"/><text x="' + q[0] + '" y="' + (q[1] + .035) + '" font-size=".09" text-anchor="middle">' + (n + 1) + '</text>';
    }).join('');
  }).join('');
- const sup = Object.keys(CAR_PECAS).some(function(k) { return carEstado(k) === 2; }), w = 7 / carZoom, h = (sup ? 5.4 : 3.8) / carZoom;
- return '<svg id="carSvg" viewBox="' + [-w / 2, (sup ? 0.3 : -0.45) - h / 2, w, h].join(' ') + '" role="img" aria-label="Carro em 3D">' + g + '</svg>';
+ return '<svg id="carSvg" style="background:' + (carRaioX ? '#000' : 'var(--bg-2)') + '" viewBox="' + [(x1 + x2 - w) / 2, (y1 + y2 - h) / 2, w, h].join(' ') + '" role="img" aria-label="Carro em 3D">' + g + '</svg>';
 }
 function carAtualizar() { document.getElementById('carBox').innerHTML = carSvg(); }
 
@@ -153,10 +185,10 @@ function carDesenhar() {
  let h = '<div class="page-head"><div class="page-head-text"><h2>Carro 3D</h2></div>' + bt('carNovo()', '＋ Carro') + '</div>'
   + '<div class="el-grid"><div><div class="el-card"><div class="el-3"><label>Veículo<select onchange="carTrocar(this.value)">' + carBanco.lista.map(function(c, i) { return op(i, c.nome, carBanco.atual); }).join('') + '</select></label>'
   + '<label>Nome ou placa<input value="' + lojaEsc(car.nome) + '" onchange="carCampo(\'nome\',this.value)"></label><label>Cor<input type="color" value="' + car.cor + '" onchange="carCampo(\'cor\',this.value)"></label></div>'
-  + '<div class="el-chips">' + bt('carMarcar=!carMarcar;carDesenhar()', '📍 Marcar amassado', carMarcar) + bt('carZoom=Math.min(3,carZoom*1.25);carAtualizar()', '＋') + bt('carZoom=Math.max(0.6,carZoom/1.25);carAtualizar()', '−') + bt('carDesmontar()', 'Desmontar tudo') + bt('carMontar()', 'Montar tudo') + '</div>'
+  + '<div class="el-chips">' + bt('carMarcar=!carMarcar;carDesenhar()', '📍 Marcar amassado', carMarcar) + bt('carZoom=Math.min(3,carZoom*1.25);carAtualizar()', '＋') + bt('carZoom=Math.max(0.6,carZoom/1.25);carAtualizar()', '−') + bt('carRaioX=!carRaioX;carDesenhar()', 'Raio-X (malha)', carRaioX) + bt('carDesmontar()', 'Desmontar tudo') + bt('carMontar()', 'Montar tudo') + '</div>'
   + '<div id="carBox" onpointerdown="carArrasta(event)">' + carSvg() + '</div><p class="el-dica">' + (carMarcar ? 'Toque no local do amassado.' : 'Arraste para girar. Toque numa peça.') + '</p>'
   + '<label>Peça<select onchange="carSel=this.value;carDesenhar()">' + op('', 'Escolha', carSel || '') + Object.keys(CAR_PECAS).map(function(k) { return op(k, CAR_PECAS[k][0], carSel); }).join('') + '</select></label>'
-  + (p && p[1] ? '<div class="el-chips">' + (p[3] ? bt('carPor(\'' + carSel + '\',1)', 'Abrir', carEstado(carSel) === 1) : '') + bt('carPor(\'' + carSel + '\',2)', 'Tirar e pôr no suporte', carEstado(carSel) === 2) + bt('carPor(\'' + carSel + '\',0)', p[3] ? 'Fechar / recolocar' : 'Recolocar') + '</div>' : '') + '</div></div><div>';
+  + (p && p[1] ? '<div class="el-chips">' + (p[2] ? bt('carPor(\'' + carSel + '\',1)', 'Abrir', carEstado(carSel) === 1) : '') + bt('carPor(\'' + carSel + '\',2)', 'Tirar e pôr no suporte', carEstado(carSel) === 2) + bt('carPor(\'' + carSel + '\',0)', p[2] ? 'Fechar / recolocar' : 'Recolocar') + '</div>' : '') + '</div></div><div>';
  const caixa = Object.keys(car.paraf);
  h += '<div class="el-card"><h3>Caixa de parafusos (' + caixa.reduce(function(t, k) { return t + car.paraf[k]; }, 0) + ')</h3>' + (caixa.map(function(k) {
   return '<div class="el-item"><label>' + CAR_PECAS[k][0] + '<input type="number" min="0" value="' + car.paraf[k] + '" onchange="carParaf(\'' + k + '\',this.value)"></label></div>';
