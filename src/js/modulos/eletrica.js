@@ -15,6 +15,7 @@ let eleTipoPonto = 'baixa', eleGiro = 35, eleInclina = 0.5, eleZoom = 1, eleSel 
 let eleSala2D = -1, eleInterior = false, eleOlhar = 0;
 function eleTipoDe(c, p) { return p.t || (c.tipo === 'luz' ? 'luz' : 'baixa'); }
 function eleAltura(c, p) {
+ if (p.h !== undefined) return Math.min(ele.pe, p.h);
  if (p.t === 'poste') return ELE_PONTOS.poste[1];
  const t = p.t || (c.tipo === 'luz' ? 'luz' : 'baixa');
  return t === 'luz' || t === 'emenda' ? ele.pe : Math.min(ele.pe, ELE_PONTOS[t][1]);
@@ -201,12 +202,13 @@ function eleSigla(i, n) {
 }
 
 function eleInfo() {
+ if (!eleSel && eleInterior) return '<label>Ao tocar na parede, teto ou piso, colocar<select onchange="eleTipoPonto=this.value">' + eleOpcoes(Object.keys(ELE_PONTOS).filter(function(k) { return k !== 'poste'; }).map(function(k) { return [k, ELE_PONTOS[k][0]]; }), eleTipoPonto) + '</select></label><small>Circuito: ' + lojaEsc((ele.circ[eleAtivo] || { nome: 'crie um na aba Planta' }).nome) + '. Toque num ponto para editar.</small>';
  if (!eleSel) return 'Arraste para girar e inclinar. Toque em um ponto para ver onde ele fica.';
  const [i, n] = eleSel.split(',').map(Number), c = ele.circ[i], p = c && c.pontos[n];
  if (!p) return '';
  const sala = ele.comodos.find(function(r) { return p.x >= r.x && p.x <= r.x + r.l && p.y >= r.y && p.y <= r.y + r.c; });
  const h = eleAltura(c, p), num = function(v) { return String(Math.round(v * 100) / 100).replace('.', ','); };
- return '<button type="button" class="el-btn" onclick="eleIrEditar(' + i + ',' + n + ')">Editar ou excluir este ponto</button><br><b>' + eleSigla(i, n) + ' · ' + ({ L: 'Ponto de luz', P: 'Poste', E: 'Emenda', T: 'Tomada / interruptor' })[eleSigla(i, n)[0]] + '</b><br>' + lojaEsc((sala ? sala.nome : 'Fora dos cômodos') + ' · ' + c.nome)
+ return ele3DPainel(c, p) + '<b>' + eleSigla(i, n) + ' · ' + ({ L: 'Ponto de luz', P: 'Poste', E: 'Emenda', T: 'Tomada / interruptor' })[eleSigla(i, n)[0]] + '</b><br>' + lojaEsc((sala ? sala.nome : 'Fora dos cômodos') + ' · ' + c.nome)
   + '<br>Altura ' + num(h) + ' m · ' + num(p.x) + ' m da esquerda · ' + num(p.y) + ' m do topo da planta<br><label>Andamento<select onchange="eleStatus(this.value)">' + ELE_STATUS.map(function(t, k) { return '<option value="' + k + '"' + (k === (p.st || 0) ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>';
 }
 
@@ -252,7 +254,7 @@ function ele3DArrasta(ev) {
   window.removeEventListener('pointermove', mover);
   window.removeEventListener('pointerup', soltar);
   window.removeEventListener('pointercancel', soltar);
-  if (!andou && e.type === 'pointerup') { if (alvo && alvo.dataset.sala !== undefined && eleSoSala < 0) { eleSoSala = Number(alvo.dataset.sala); eleZoom = 1; elePan = [0, 0]; eleSel = null; }
+  if (!andou && e.type === 'pointerup') { if (eleInterior) return eleToque3D(alvo, e); if (alvo && alvo.dataset.sala !== undefined && eleSoSala < 0) { eleSoSala = Number(alvo.dataset.sala); eleZoom = 1; elePan = [0, 0]; eleSel = null; }
    else eleSel = alvo && alvo.dataset.p ? alvo.dataset.p : null;
    ele3DAtualizar(); }
  };
@@ -428,7 +430,7 @@ function eleRemoverPonto() {
  c.pontos.forEach(function(p) { if (p.de > n) p.de--; });
  eleOrigem = null; eleMovendo = false; eleMudou();
 }
-function eleTrocarTipo(v) { ele.circ[eleAtivo].pontos[eleOrigem].t = v; eleMudou(); }
+function eleTrocarTipo(v) { const p = ele.circ[eleAtivo].pontos[eleOrigem]; delete p.h; p.t = v; eleMudou(); }
 function eleSoltar() { eleOrigem = null; eleMovendo = false; eleDesenhar(); }
 function eleIrEditar(i, n) { eleAba = 'planta'; eleAtivo = i; eleOrigem = n; eleSala2D = -1; eleDesenhar(); document.getElementById('eleSvg').scrollIntoView({ block: 'center' }); }
 
@@ -604,9 +606,9 @@ function ele3DDentro(k) {
  ele.circ.forEach(function(c, i) {
   if (!c.pontos.length || (eleSoCirc >= 0 && i !== eleSoCirc)) return;
   const cor = ELE_CORES[i % ELE_CORES.length], v = eleCaminho(c);
-  if (eleVerFios) for (let j = 1; j < v.length; j++) {
+  if (eleVerFios) v.forEach(function(v) { for (let j = 1; j < v.length; j++) {
    if (eleDentro({ x: (v[j][0] + v[j - 1][0]) / 2, y: (v[j][1] + v[j - 1][1]) / 2 }, k)) g += reta(v[j - 1], v[j], cor, 0.012);
-  }
+  } });
   c.pontos.forEach(function(p, n) {
    if (!eleDentro(p, k)) return;
    const m = cam(p.x, p.y, eleAltura(c, p));
@@ -620,4 +622,76 @@ function ele3DDentro(k) {
   if (m[1] >= 0.15) { const q = tela(m); pontos += '<rect x="' + (q[0] - 0.07) + '" y="' + (q[1] - 0.09) + '" width="0.14" height="0.18" fill="#111827"/><text x="' + q[0] + '" y="' + (q[1] + 0.025) + '" font-size="0.07">QD</text>'; }
  }
  return '<svg id="ele3d" viewBox="-1 -0.85 2 1.7" role="img" aria-label="Vista de dentro do cômodo">' + g + pontos + '</svg>';
+}
+
+let eleMover3 = false;
+function ele3DSalvar() { eleSalvar(); ele3DAtualizar(); }
+function ele3DPainel(c, p) {
+ const tipos = Object.keys(ELE_PONTOS).map(function(k) { return [k, ELE_PONTOS[k][0]]; });
+ return '<div class="el-painel"><label>Tipo<select onchange="ele3DAcao(\'tipo\',this.value)">' + eleOpcoes(tipos, eleTipoDe(c, p)) + '</select></label><small>'
+  + (eleMover3 ? 'Toque no novo lugar.' : eleInterior ? 'Toque na parede, teto ou piso para puxar o fio daqui.' : 'Entre no cômodo para mover ou puxar com um toque.') + '</small><div class="el-chips">'
+  + eleBt('ele3DAcao(\'sobe\')', '▲ Subir 10 cm') + eleBt('ele3DAcao(\'desce\')', '▼ Descer 10 cm') + (eleInterior ? eleBt('ele3DAcao(\'mover\')', 'Mover') : '')
+  + eleBt('ele3DAcao(\'excluir\')', 'Excluir') + eleBt('ele3DAcao(\'fechar\')', 'Fechar') + '</div></div>';
+}
+function ele3DAcao(a, v) {
+ if (!eleSel) return;
+ const [i, n] = eleSel.split(',').map(Number), c = ele.circ[i], p = c.pontos[n];
+ if (a === 'fechar') { eleSel = null; eleMover3 = false; return ele3DAtualizar(); }
+ if (a === 'mover') { eleMover3 = true; return ele3DAtualizar(); }
+ if (a === 'tipo') { delete p.h; p.t = v; }
+ if (a === 'sobe' || a === 'desce') p.h = Math.round(Math.min(ele.pe, Math.max(0, eleAltura(c, p) + (a === 'sobe' ? 0.1 : -0.1))) * 100) / 100;
+ if (a === 'excluir') {
+  abrirConfirmacao('Excluir este ponto?', function() {
+   eleFixar(c);
+   const pai = c.pontos[n].de;
+   c.pontos.forEach(function(q) { if (q.de === n) q.de = pai; });
+   c.pontos.splice(n, 1);
+   c.pontos.forEach(function(q) { if (q.de > n) q.de--; });
+   eleSel = null; eleOrigem = null; ele3DSalvar();
+  });
+  return;
+ }
+ ele3DSalvar();
+}
+
+/* lança um raio do olho até a parede, o teto ou o piso tocado (mesma câmera da vista interna) */
+function eleAlvo3D(ev) {
+ const k = ele.comodos[eleSoSala], svg = document.getElementById('ele3d'), pt = svg.createSVGPoint();
+ pt.x = ev.clientX; pt.y = ev.clientY;
+ const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+ const a = eleGiro * Math.PI / 180, olho = Math.min(1.6, ele.pe - 0.3), f = 0.6 * Math.min(3, Math.max(0.8, eleZoom));
+ const o = [k.x + k.l / 2 - Math.sin(a) * k.l * 0.45, k.y + k.c / 2 + Math.cos(a) * k.c * 0.45, olho];
+ const lado = q.x / f, z = -q.y / f, frente = Math.cos(eleOlhar) - z * Math.sin(eleOlhar);
+ const d = [lado * Math.cos(a) + frente * Math.sin(a), lado * Math.sin(a) - frente * Math.cos(a), Math.sin(eleOlhar) + z * Math.cos(eleOlhar)];
+ const min = [k.x, k.y, 0], max = [k.x + k.l, k.y + k.c, ele.pe];
+ let t = Infinity;
+ d.forEach(function(v, j) { if (Math.abs(v) > 1e-6) t = Math.min(t, ((v > 0 ? max[j] : min[j]) - o[j]) / v); });
+ const r = o.map(function(v, j) { return Math.round(Math.min(max[j], Math.max(min[j], v + d[j] * t)) * 20) / 20; });
+ return { x: r[0], y: r[1], h: r[2] };
+}
+
+function eleToque3D(alvo, ev) {
+ if (alvo && alvo.dataset.p) {
+  eleSel = alvo.dataset.p; eleMover3 = false;
+  eleAtivo = Number(eleSel.split(',')[0]);
+  return ele3DAtualizar();
+ }
+ const c = ele.circ[eleAtivo];
+ if (!c) return;
+ const alvo3 = eleAlvo3D(ev), sel = eleSel ? Number(eleSel.split(',')[1]) : null;
+ const teto = alvo3.h >= ele.pe - 0.05;
+ if (eleMover3 && sel !== null) {
+  const p = c.pontos[sel], t = eleTipoDe(c, p);
+  Object.assign(p, alvo3);
+  if (t !== 'emenda') p.t = teto ? 'luz' : t === 'luz' || t === 'poste' ? 'baixa' : t;
+  eleMover3 = false; return ele3DSalvar();
+ }
+ eleFixar(c);
+ let ult = c.pontos.length - 1;
+ while (ult >= 0 && c.pontos[ult].t === 'emenda') ult--;
+ alvo3.t = eleTipoPonto === 'emenda' ? 'emenda' : teto ? 'luz' : eleTipoPonto === 'luz' || eleTipoPonto === 'poste' ? 'baixa' : eleTipoPonto;
+ alvo3.de = sel !== null ? sel : ult;
+ c.pontos.push(alvo3);
+ eleSel = eleAtivo + ',' + (c.pontos.length - 1);
+ ele3DSalvar();
 }
