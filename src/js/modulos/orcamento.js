@@ -329,6 +329,7 @@ function configurarResumoPorProfissao() {
  const prof = dadosOficina.profissao || 'pintor';
  document.body.classList.toggle('prof-mecanico', prof === 'mecanico');
  document.body.classList.toggle('prof-eletricista', prof === 'eletricista');
+ document.body.classList.toggle('prof-carro', prof === 'pintor' || prof === 'funileiro');
  if (prof !== 'eletricista' && document.getElementById('aba-eletrica').style.display === 'block') mostrarAba('dashboard');
  if (prof !== 'mecanico' && document.getElementById('aba-revisoes').style.display === 'block') mostrarAba('dashboard');
 

@@ -11,7 +11,7 @@ function mostrarAba(nome) {
    nome = 'dashboard';
  }
  window.__abaAtual = nome;
- const ids = ['dashboard', 'materiais', 'clientes', 'historico', 'pdfeditor', 'loja', 'vitrine', 'vendas', 'revisoes', 'eletrica', 'combustivel', 'agenda', 'gastos', 'leilao', 'admin'];
+ const ids = ['dashboard', 'materiais', 'clientes', 'historico', 'pdfeditor', 'loja', 'vitrine', 'vendas', 'revisoes', 'eletrica', 'carro', 'combustivel', 'agenda', 'gastos', 'leilao', 'admin'];
  ids.forEach(id => {
  const el = document.getElementById('aba-' + id);
  if (el) el.style.display = 'none';
@@ -94,6 +94,11 @@ function mostrarAba(nome) {
  if (nome === 'combustivel') {
  document.getElementById('aba-combustivel').style.display = 'block';
  desenharCombustivel();
+ return;
+ }
+ if (nome === 'carro') {
+ document.getElementById('aba-carro').style.display = 'block';
+ abrirCarro3D();
  return;
  }
  if (nome === 'eletrica') {
