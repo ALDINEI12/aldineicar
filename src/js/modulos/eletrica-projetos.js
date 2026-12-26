@@ -115,6 +115,13 @@ function eleMateriais() {
    soma('Caixa (un)', luz ? 1 : 2);
   });
  });
+ const dutos = {};
+ eleDutos().forEach(function(d) { dutos[d.mm] = (dutos[d.mm] || 0) + 0.5; });
+ ele.circ.forEach(function(c) {
+  c.pontos.forEach(function(p) { dutos[20] = (dutos[20] || 0) + Math.max(0, ele.pe - eleAltura(c, p)); });
+  soma('Conector de emenda (un)', eleEmendas(c).filter(Boolean).length * 3);
+ });
+ Object.keys(dutos).forEach(function(mm) { soma('Eletroduto ' + mm + ' mm (m)', Math.ceil(dutos[mm] * 1.1)); });
  soma('Mão de obra por ponto', ele.circ.reduce(function(n, c) { return n + c.pontos.length; }, 0));
  return t;
 }

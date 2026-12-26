@@ -38,3 +38,13 @@ body :is(#aba-eletrica,#aba-combustivel) .el-fotos button{width:72px;height:72px
 :is(#aba-eletrica,#aba-combustivel) .el-fotos img{width:100%;height:100%;object-fit:cover}
 #ele3d polyline,#ele3d .el-piso,#ele3d > text{pointer-events:none}
 #eleSvg.arrumando-true{touch-action:none;cursor:grab}
+
+#aba-eletrica .el-abas{display:flex;gap:4px;overflow-x:auto;margin-bottom:12px;border-bottom:2px solid var(--line)}
+body #aba-eletrica .el-abas button{flex:1 0 auto;width:auto;margin:0 0 -2px;padding:11px 12px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);font-weight:700;box-shadow:none}
+body #aba-eletrica .el-abas button.on{color:var(--ink);border-bottom-color:var(--brand)}
+#aba-eletrica .el-corpo{display:grid;grid-template-columns:minmax(0,1fr);column-gap:12px;align-items:start}
+#aba-eletrica .el-corpo .el-card:not([data-g="planta"]){display:none}
+#aba-eletrica .el-corpo[data-aba="comodos"] [data-g="comodos"],#aba-eletrica .el-corpo[data-aba="3d"] [data-g="3d"],#aba-eletrica .el-corpo[data-aba="quadro"] [data-g="quadro"],#aba-eletrica .el-corpo[data-aba="obra"] [data-g="obra"]{display:block}
+#aba-eletrica .el-corpo:not([data-aba="planta"]) [data-g="planta"]{display:none}
+@media (min-width:900px){#aba-eletrica .el-corpo[data-aba="planta"]{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}#aba-eletrica .el-corpo[data-aba="quadro"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#eleSvg .el-duto{stroke:#9ca3af;stroke-linecap:round;opacity:.55}

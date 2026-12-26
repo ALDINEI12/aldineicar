@@ -1,15 +1,15 @@
 /* ALDINEICAR Service Worker — cache estático + rede para API */
 /* Estes dois valores são preenchidos pelo build (build.mjs): o nome do cache muda
    sozinho a cada versão nova dos arquivos, então ninguém fica preso em versão antiga. */
-const CACHE_NAME = 'aldineicar-fd48b949';
+const CACHE_NAME = 'aldineicar-53fb0004';
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./estilo.7d101171.css",
-  "./tema.cdafff00.css",
+  "./tema.d9222459.css",
   "./visual.aa53cfce.css",
-  "./app.cc099899.js",
+  "./app.3462cf60.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];

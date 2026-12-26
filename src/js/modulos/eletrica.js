@@ -20,21 +20,42 @@ function eleAltura(c, p) {
  return t === 'luz' ? ele.pe : Math.min(ele.pe, ELE_PONTOS[t][1]);
 }
 
-/* caminho real do fio: sai do quadro, sobe ao teto, anda por ele e desce em cada ponto */
+/* cada ponto puxa o fio do anterior, ou de outro escolhido (p.de; -1 = quadro) */
+let eleOrigem = null, eleAba = 'planta';
+function elePai(c, n) { const d = c.pontos[n].de; return d === undefined ? n - 1 : d; }
+
+/* um trecho por ponto: sobe na origem, anda pelo teto e desce no destino */
 function eleCaminho(c) {
- const v = [[ele.qd.x, ele.qd.y, Math.min(1.5, ele.pe)]];
- let ant = ele.qd;
- c.pontos.forEach(function(p, n) {
-  v.push([ant.x, ant.y, ele.pe], [p.x, ant.y, ele.pe], [p.x, p.y, ele.pe], [p.x, p.y, eleAltura(c, p)]);
-  if (n < c.pontos.length - 1) v.push([p.x, p.y, ele.pe]);
-  ant = p;
+ return c.pontos.map(function(p, n) {
+  const k = elePai(c, n), a = k < 0 ? ele.qd : c.pontos[k], h = k < 0 ? Math.min(1.5, ele.pe) : eleAltura(c, a);
+  return [[a.x, a.y, h], [a.x, a.y, ele.pe], [p.x, a.y, ele.pe], [p.x, p.y, ele.pe], [p.x, p.y, eleAltura(c, p)]];
  });
- return v;
 }
+
+/* eletrodutos: trechos de 0,5 m no teto; circuitos no mesmo trajeto dividem o conduíte */
+function eleDutos() {
+ const t = {};
+ ele.circ.forEach(function(c, i) {
+  eleCaminho(c).forEach(function(v) {
+   for (let s = 1; s < 3; s++) {
+    const a = v[s], b = v[s + 1], q = Math.round((Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1])) * 2);
+    for (let k = 0; k < q; k++) {
+     const P = function(j) { return [a[0] + (b[0] - a[0]) * j / q, a[1] + (b[1] - a[1]) * j / q]; };
+     const u = P(k), w = P(k + 1), id = [u.join(), w.join()].sort().join('|');
+     (t[id] = t[id] || { a: u, b: w, circ: new Set() }).circ.add(i);
+    }
+   }
+  });
+ });
+ return Object.values(t).map(function(d) { const f = d.circ.size * 3; return { a: d.a, b: d.b, fios: f, mm: f <= 5 ? 20 : f <= 9 ? 25 : 32 }; });
+}
+
+/* emenda: ponto de onde o fio segue adiante */
+function eleEmendas(c) { return c.pontos.map(function(p, n) { return c.pontos.filter(function(q, m) { return elePai(c, m) === n; }).length; }); }
 
 function eleCalc(c) {
  let m = 0;
- if (c.pontos.length) eleCaminho(c).reduce(function(a, b) { m += Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]) + Math.abs(b[2] - a[2]); return b; });
+ eleCaminho(c).forEach(function(v) { v.reduce(function(a, b) { m += Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]) + Math.abs(b[2] - a[2]); return b; }); });
  m = m * 1.1;
  const volts = c.ligacao === '127' ? 127 : 220;
  const amp = (Number(c.watts) || 0) / volts;
@@ -59,13 +80,18 @@ function eleMapa() {
  (ele.comodos || []).forEach(function(k) {
   s += '<rect class="el-sala" x="' + k.x + '" y="' + k.y + '" width="' + k.l + '" height="' + k.c + '"/><text class="el-n" x="' + (k.x + k.l / 2) + '" y="' + (k.y + k.c / 2) + '" font-size="' + r * 1.2 + '">' + lojaEsc(k.nome) + '</text>';
  });
+ eleDutos().forEach(function(d) {
+  s += '<line class="el-duto" x1="' + d.a[0] + '" y1="' + d.a[1] + '" x2="' + d.b[0] + '" y2="' + d.b[1] + '" stroke-width="' + r * d.mm / 17 + '"/>';
+ });
  ele.circ.forEach(function(c, i) {
-  const cor = ELE_CORES[i % ELE_CORES.length];
-  let ant = ele.qd, d = 'M' + ant.x + ' ' + ant.y;
-  c.pontos.forEach(function(p) { d += ' H' + p.x + ' V' + p.y; });
-  s += '<path d="' + d + '" fill="none" stroke="' + cor + '" stroke-width="' + r / (i === eleAtivo ? 2.5 : 5) + '"/>';
+  const cor = ELE_CORES[i % ELE_CORES.length], o = (i - (ele.circ.length - 1) / 2) * r * 0.3, em = eleEmendas(c);
+  eleCaminho(c).forEach(function(v) {
+   s += '<polyline transform="translate(' + o + ' ' + o + ')" points="' + v.map(function(q) { return q[0] + ',' + q[1]; }).join(' ') + '" fill="none" stroke="' + cor + '" stroke-linejoin="round" stroke-width="' + r / (i === eleAtivo ? 3 : 5) + '"/>';
+  });
   c.pontos.forEach(function(p, n) {
-   s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + cor + '"/><text x="' + p.x + '" y="' + (p.y + r * 0.45) + '" font-size="' + r * 1.2 + '">' + (n + 1) + '</text>';
+   const sel = i === eleAtivo && eleOrigem === n;
+   s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + cor + '"' + (sel ? ' stroke="#facc15" stroke-width="' + r / 2 + '"' : '') + '/><text x="' + p.x + '" y="' + (p.y + r * 0.45) + '" font-size="' + r * 1.2 + '">' + (n + 1) + '</text>';
+   if (em[n]) s += '<circle cx="' + (p.x + r) + '" cy="' + (p.y - r) + '" r="' + r * 0.55 + '" fill="#facc15" stroke="#111827" stroke-width="' + r / 7 + '"/>';
   });
  });
  s += '<rect x="' + (ele.qd.x - r * 1.4) + '" y="' + (ele.qd.y - r * 1.4) + '" width="' + r * 2.8 + '" height="' + r * 2.8 + '" fill="#111827"/><text x="' + ele.qd.x + '" y="' + (ele.qd.y + r * 0.45) + '" font-size="' + r * 1.3 + '">QD</text>';
@@ -96,7 +122,7 @@ function eleComodoCampo(i, k, v) {
  ele.comodos[i][k] = k === 'nome' ? v : Math.min(50, Math.max(1, Number(v) || 1));
  eleAjustarPlanta(); eleMudou();
 }
-function elePosicionar(i) { eleMoverComodo = i; eleMoverQd = false; eleDesenhar(); document.getElementById('eleSvg').scrollIntoView({ block: 'center' }); }
+function elePosicionar(i) { eleAba = 'planta'; eleMoverComodo = i; eleMoverQd = false; eleDesenhar(); document.getElementById('eleSvg').scrollIntoView({ block: 'center' }); }
 function eleTirarComodo(i) { abrirConfirmacao('Remover este cômodo? Os pontos continuam na planta.', function() { ele.comodos.splice(i, 1); eleMoverComodo = -1; eleMudou(); }); }
 
 let eleSoCirc = -1, eleSoSala = -1, elePan = [0, 0];
@@ -124,6 +150,10 @@ function ele3D() {
   const m = P(k.x + k.l / 2, k.y + k.c / 2, 0);
   g += '<text class="el-n" x="' + m[0] + '" y="' + m[1] + '" font-size="' + u * 2 + '">' + lojaEsc(k.nome) + '</text>';
  });
+ eleDutos().forEach(function(t) {
+  if (sala && !eleDentro({ x: (t.a[0] + t.b[0]) / 2, y: (t.a[1] + t.b[1]) / 2 }, sala)) return;
+  g += linha([[t.a[0], t.a[1], H], [t.b[0], t.b[1], H]], '#cbd5e1', u * t.mm / 10, ' stroke-linecap="round"');
+ });
  ele.circ.forEach(function(c, i) {
   if (!c.pontos.length || (eleSoCirc >= 0 && i !== eleSoCirc) || (sala && !c.pontos.some(function(p) { return eleDentro(p, sala); }))) return;
   const desvio = (i - (ele.circ.length - 1) / 2) * u * 1.6;
@@ -132,9 +162,9 @@ function ele3D() {
   if (!eleVerFios) {} else if (i === eleAtivo) {
    /* circuito escolhido: os três fios lado a lado, com as cores reais */
    eleCalc(c).fios.forEach(function(f, k) {
-    g += '<g transform="translate(' + (k - 1) * u * 0.8 + ',0)">' + linha(v, f[1], u * 0.55) + '</g>';
+    g += '<g transform="translate(' + (k - 1) * u * 0.8 + ',0)">' + v.map(function(t) { return linha(t, f[1], u * 0.55); }).join('') + '</g>';
    });
-  } else g += linha(v, cor, u / 2, ' opacity=".55"');
+  } else g += v.map(function(t) { return linha(t, cor, u / 2, ' opacity=".55"'); }).join('');
   g += '</g>';
   c.pontos.forEach(function(p, n) {
    if (sala && !eleDentro(p, sala)) return;
@@ -292,7 +322,7 @@ function eleDesenhar() {
  let h = '<div class="page-head"><div class="page-head-text"><h2>Projeto elétrico</h2></div><button type="button" class="el-btn el-pri" onclick="eleAddCircuito()">＋ Circuito</button></div>'
   + eleProjetosCard() + eleAvisosCard() + '<div class="el-grid"><div><div class="el-card"><div class="el-3">' + num('larg', 'Largura (m)') + num('comp', 'Comprimento (m)') + num('pe', 'Pé-direito (m)') + '</div>'
   + '<div class="el-chips">' + ele.circ.map(function(x, i) { return '<button type="button" class="el-btn' + (i === eleAtivo ? ' on' : '') + '" onclick="eleEscolher(' + i + ')"><i style="background:' + ELE_CORES[i % ELE_CORES.length] + '"></i>' + lojaEsc(x.nome) + '</button>'; }).join('') + '</div>'
-  + '<p class="el-dica">' + (eleMoverComodo >= 0 ? 'Toque onde fica o canto superior esquerdo do cômodo.' : eleMoverQd ? 'Toque na planta para colocar o quadro.' : c ? 'Toque na planta para marcar os pontos, na ordem em que o fio passa.' : 'Toque em ＋ Circuito para começar.') + '</p>'
+  + '<p class="el-dica">' + (eleMoverComodo >= 0 ? 'Toque onde fica o canto superior esquerdo do cômodo.' : eleMoverQd ? 'Toque na planta para colocar o quadro.' : c ? eleOrigem !== null ? 'O próximo ponto vai sair ' + (eleOrigem < 0 ? 'do quadro' : 'do ponto ' + (eleOrigem + 1)) + '. Toque onde ele fica.' : 'Toque para marcar pontos. Para emendar, toque antes no ponto (ou no QD) de onde o fio sai.' : 'Toque em ＋ Circuito para começar.') + '</p>'
   + '<label>Próximo ponto<select onchange="eleTipoPonto=this.value">' + Object.keys(ELE_PONTOS).map(function(k) { return '<option value="' + k + '"' + (k === eleTipoPonto ? ' selected' : '') + '>' + ELE_PONTOS[k][0] + '</option>'; }).join('') + '</select></label>'
   + (ele.comodos.length ? '<div class="el-chips">' + [{ nome: 'Planta toda' }].concat(ele.comodos).map(function(k, i) { return '<button type="button" class="el-btn' + (i - 1 === eleSala2D ? ' on' : '') + '" onclick="eleAbrirSala(' + (i - 1) + ')">' + lojaEsc(k.nome) + '</button>'; }).join('') + '</div>' : '')
   + eleProntosHtml() + (eleArrumando ? '<p class="el-dica">Arraste o cômodo com o dedo. Ele encosta sozinho no vizinho. Toque em ✔ Pronto para voltar a marcar pontos.</p>' : '')
@@ -320,6 +350,28 @@ function eleDesenhar() {
   + '<button type="button" class="el-btn el-pri" onclick="eleEnviar()">Enviar lista no WhatsApp</button></div>'
   + '<p class="el-dica">Estimativa para orçamento. Não inclui retornos de interruptor, agrupamento de cabos, temperatura, disjuntor geral, DR nem DPS. O eletricista responsável deve conferir pela NBR 5410; banheiro, cozinha, área de serviço e área externa exigem DR. O projeto fica salvo só neste aparelho.</p></div></div>';
  document.getElementById('eleConteudo').innerHTML = h;
+ eleOrganizar();
+}
+
+/* separa os cartões em abas */
+const ELE_ABAS = [['planta', 'Planta'], ['comodos', 'Cômodos'], ['3d', '3D'], ['quadro', 'Quadro'], ['obra', 'Obra e preços']];
+function eleOrganizar() {
+ const raiz = document.getElementById('eleConteudo'), grade = raiz.querySelector('.el-grid');
+ const cards = Array.from(raiz.querySelectorAll('.el-card'));
+ const nav = document.createElement('nav'); nav.className = 'el-abas';
+ const corpo = document.createElement('div'); corpo.className = 'el-corpo'; corpo.dataset.aba = eleAba;
+ ELE_ABAS.forEach(function(a) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = a[1]; b.className = a[0] === eleAba ? 'on' : '';
+  b.onclick = function() { eleAba = a[0]; eleDesenhar(); };
+  nav.appendChild(b);
+ });
+ cards.forEach(function(k) {
+  const t = (k.querySelector('h3') || {}).textContent || '';
+  k.dataset.g = k.querySelector('#eleSvg') ? 'planta' : k.id === 'ele3dCard' ? '3d' : t === 'Cômodos' ? 'comodos'
+   : /disjuntores|Quadro e/.test(t) ? 'quadro' : k.querySelector('[onchange^="eleCampo"]') ? 'planta' : 'obra';
+  corpo.appendChild(k);
+ });
+ grade.replaceWith(nav, corpo);
 }
 
 function eleMudou() { eleSel = null; eleSalvar(); eleDesenhar(); }
@@ -331,7 +383,11 @@ function eleToque(ev) {
  const p = { x: Math.round(Math.min(ele.larg, Math.max(0, q.x)) * 2) / 2, y: Math.round(Math.min(ele.comp, Math.max(0, q.y)) * 2) / 2 };
  if (eleMoverComodo >= 0) { const r = ele.comodos[eleMoverComodo]; r.x = p.x; r.y = p.y; eleMoverComodo = -1; eleAjustarPlanta(); }
  else if (eleMoverQd) { ele.qd = p; eleMoverQd = false; }
- else if (ele.circ[eleAtivo]) { p.t = eleTipoPonto; ele.circ[eleAtivo].pontos.push(p); }
+ else if (ele.circ[eleAtivo]) {
+  const l = ele.circ[eleAtivo].pontos, k = l.findIndex(function(a) { return Math.hypot(a.x - q.x, a.y - q.y) < 0.4; });
+  if (k >= 0 || (l.length && Math.hypot(ele.qd.x - q.x, ele.qd.y - q.y) < 0.4)) { eleOrigem = eleOrigem === k ? null : k; eleDesenhar(); return; }
+  p.t = eleTipoPonto; if (eleOrigem !== null) p.de = eleOrigem; eleOrigem = null; l.push(p);
+ }
  else return;
  eleMudou();
 }
@@ -339,7 +395,7 @@ function eleAddCircuito() {
  ele.circ.push({ nome: 'Circuito ' + (ele.circ.length + 1), tipo: 'tomada', ligacao: '127', watts: 1000, pontos: [] });
  eleAtivo = ele.circ.length - 1; eleTipoPonto = 'baixa'; eleMudou();
 }
-function eleEscolher(i) { eleAtivo = i; eleDesenhar(); }
+function eleEscolher(i) { eleOrigem = null; eleAtivo = i; eleDesenhar(); }
 function eleCampo(k, v) { ele.circ[eleAtivo][k] = k === 'watts' ? Math.max(0, Number(v) || 0) : v; eleMudou(); }
 function eleMedida(k, v) {
  ele[k] = Math.min(100, Math.max(2, Number(v) || 2));
@@ -347,7 +403,7 @@ function eleMedida(k, v) {
  eleAjustarPlanta(); eleMudou();
 }
 function eleMoverQuadro() { eleMoverComodo = -1; eleMoverQd = true; eleDesenhar(); }
-function eleDesfazer() { if (ele.circ[eleAtivo]) { ele.circ[eleAtivo].pontos.pop(); eleMudou(); } }
+function eleDesfazer() { eleOrigem = null; if (ele.circ[eleAtivo]) { ele.circ[eleAtivo].pontos.pop(); eleMudou(); } }
 function eleExcluir() { abrirConfirmacao('Excluir este circuito?', function() { ele.circ.splice(eleAtivo, 1); eleAtivo = 0; eleMudou(); }); }
 function eleEnviar() {
  const linhas = ele.circ.map(function(c) {
