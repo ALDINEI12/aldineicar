@@ -112,6 +112,7 @@ function eleMateriais() {
   c.pontos.forEach(function(p) {
    const t = eleTipoDe(c, p), luz = t === 'luz';
    if (t === 'emenda') return soma('Caixa de passagem (un)', 1);
+   if (t === 'interruptor') { soma('Caixa (un)', 2); return soma('Interruptor (un)', 1); }
    soma(t === 'poste' ? 'Poste (un)' : luz ? 'Ponto de luz (un)' : 'Tomada / interruptor (un)', 1);
    soma('Caixa (un)', luz ? 1 : 2);
   });
