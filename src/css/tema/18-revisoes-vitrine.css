@@ -17,20 +17,29 @@ body #aba-revisoes button.rv-sec,body #aba-revisoes button.rv-avisar{width:auto;
 body #aba-revisoes button.rv-avisar{background:var(--ok);border-color:var(--ok);color:#fff}
 @media (min-width:900px){#aba-revisoes .rv-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-#aba-vitrine .vt-hero-adm{background:#13161b;color:#fff;border-radius:14px;padding:18px 14px;margin-bottom:12px;text-align:center}
-#aba-vitrine .vt-hero-adm b{display:block;font-size:19px}
-#aba-vitrine .vt-hero-adm small{display:block;color:#c4c9d1;margin:4px 0 10px}
-body #aba-vitrine .vt-hero-adm button{width:auto;margin:0;padding:8px 12px;background:none;border:1px dashed #c4c9d1;border-radius:8px;color:#fff;box-shadow:none}
-#aba-vitrine .vt-adm-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
-@media (min-width:900px){#aba-vitrine .vt-adm-grade{grid-template-columns:320px minmax(0,1fr)}}
-#aba-vitrine .vt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#aba-vitrine .vt-adm-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:900px){#aba-vitrine .vt-adm-grade{grid-template-columns:330px minmax(0,1fr)}}
+#aba-vitrine .vt-painel{background:linear-gradient(150deg,#14171c,#3a1518);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px}
+#aba-vitrine .vt-painel-topo{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#aba-vitrine .vt-painel-topo b{font-size:20px}
+#aba-vitrine #texto-link-vitrine{color:#c9ced6;font-size:12px;margin:6px 0 14px;overflow-wrap:anywhere}
+#aba-vitrine .vt-painel-acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body #aba-vitrine .vt-painel button{width:auto;margin:0;padding:12px 8px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;box-shadow:none}
+body #aba-vitrine .vt-painel button.vt-zap{background:#15803d;grid-column:1/-1}
+#aba-vitrine .vt-painel-textos{border-top:1px solid rgba(255,255,255,.18);margin-top:14px;padding-top:12px}
+#aba-vitrine .vt-painel-textos b,#aba-vitrine .vt-painel-textos small{display:block}
+#aba-vitrine .vt-painel-textos small{color:#c9ced6;margin:3px 0 10px}
+body #aba-vitrine button.vt-novo{width:100%;margin:0 0 4px;padding:13px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700}
+#aba-vitrine .vt-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:1150px){#aba-vitrine .vt-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #aba-vitrine .vt-cards>p{grid-column:1/-1}
-#aba-vitrine .vt-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-body #aba-vitrine button.vt-card-abrir{display:block;flex:1;width:100%;margin:0;padding:0 0 4px;border:0;background:none;color:var(--ink);text-align:left;box-shadow:none}
-#aba-vitrine .vt-card-foto{display:flex;align-items:center;justify-content:center;height:100px;background:var(--bg-2);font-size:28px;overflow:hidden}
-#aba-vitrine .vt-card-foto img{width:100%;height:100%;object-fit:cover}
-#aba-vitrine .vt-card b,#aba-vitrine .vt-card small{display:block;padding:6px 10px 0;overflow-wrap:anywhere}
-#aba-vitrine .vt-card small{color:var(--muted)}
-body #aba-vitrine button.vt-card-del{width:100%;margin:0;padding:8px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--muted);box-shadow:none}
-#aba-revisoes input,#aba-revisoes select{height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;min-width:0}
-body #aba-revisoes .btn-page-action,body #aba-vitrine .page-head .btn-page-action{background:var(--brand);border-color:var(--brand);color:#fff}
+#aba-vitrine .vt-card{position:relative;height:170px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#1f3a5f,#3b82a8)}
+#aba-vitrine .vt-cor1{background:linear-gradient(135deg,#7f1d1d,#c2453d)}
+#aba-vitrine .vt-cor2{background:linear-gradient(135deg,#374151,#6b7587)}
+#aba-vitrine .vt-cor3{background:linear-gradient(135deg,#78500f,#b7822a)}
+body #aba-vitrine button.vt-card-abrir{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;color:#fff;box-shadow:none;text-align:left}
+#aba-vitrine .vt-card img{width:100%;height:100%;object-fit:cover}
+#aba-vitrine .vt-card-info{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+#aba-vitrine .vt-card-info b{display:block;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+#aba-vitrine .vt-card-info span{display:inline-block;margin-top:6px;background:#fff;color:#13161b;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:800}
+body #aba-vitrine button.vt-card-del{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:18px}

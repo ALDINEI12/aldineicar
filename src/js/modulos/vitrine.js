@@ -315,6 +315,7 @@ function obterLinkVitrine() {
 function atualizarCardLinkVitrine() {
  const el = document.getElementById('texto-link-vitrine');
  if (el) el.innerText = obterLinkVitrine() || 'Faça login para gerar o link.';
+ document.getElementById('vtNomeAdm').textContent = dadosOficina.nome || 'Minha oficina';
  atualizarUIVitrineAberta();
  if (typeof preencherCamposTextosVitrineAdmin === 'function') preencherCamposTextosVitrineAdmin();
  if (typeof renderBotoesCategoriasLoja === 'function') renderBotoesCategoriasLoja();
@@ -625,12 +626,22 @@ function renderServicosVitrineAdmin() {
  box.innerHTML = lista.map(function(s,i){
   var foto = s.foto || s.imagem || '';
   var src = foto ? (resolverUrlFoto(foto) || foto) : '';
-  return '<div class="vt-card">'
+  return '<div class="vt-card vt-cor' + (i % 4) + '">'
    + '<button type="button" class="vt-card-abrir" title="Editar" onclick="prepararEdicaoServicoVitrine('+i+')">'
-   + '<span class="vt-card-foto">' + (src ? '<img src="'+lojaEsc(src)+'" alt="" loading="lazy" onerror="window.__retryFoto&&window.__retryFoto(this)">' : '🔧') + '</span>'
-   + '<b>' + lojaEsc(s.nome || 'Serviço') + '</b><small>' + vendaDinheiro(s.preco) + '</small></button>'
-   + '<button type="button" class="vt-card-del" onclick="removerServicoVitrine('+i+')">Remover</button></div>';
+   + (src ? '<img src="'+lojaEsc(src)+'" alt="" loading="lazy" onerror="window.__retryFoto&&window.__retryFoto(this)">' : '')
+   + '<span class="vt-card-info"><b>' + lojaEsc(s.nome || 'Serviço') + '</b><span>' + vendaDinheiro(s.preco) + '</span></span></button>'
+   + '<button type="button" class="vt-card-del" aria-label="Remover serviço" onclick="confirmarRemoverServico('+i+')">×</button></div>';
  }).join('');
+}
+
+function confirmarRemoverServico(i) {
+ abrirConfirmacao('Remover este serviço da vitrine?', function() { removerServicoVitrine(i); });
+}
+
+function compartilharVitrineWhats() {
+ const link = obterLinkVitrine();
+ if (!link) return;
+ window.open('https://wa.me/?text=' + encodeURIComponent('Conheça nossos serviços: ' + link), '_blank');
 }
 
 function abrirFormServico() {
