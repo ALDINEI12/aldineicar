@@ -1,0 +1,38 @@
+body:not(.prof-eletricista) .only-eletrica{display:none!important}
+:is(#aba-eletrica,#aba-combustivel){width:100%;color:var(--ink)}
+:is(#aba-eletrica,#aba-combustivel) .el-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (min-width:900px){:is(#aba-eletrica,#aba-combustivel) .el-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+:is(#aba-eletrica,#aba-combustivel) .el-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;min-width:0}
+:is(#aba-eletrica,#aba-combustivel) h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+:is(#aba-eletrica,#aba-combustivel) label{display:block;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+:is(#aba-eletrica,#aba-combustivel) input,:is(#aba-eletrica,#aba-combustivel) select{width:100%;height:42px;box-sizing:border-box;margin:3px 0 8px;padding:0 10px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink)}
+:is(#aba-eletrica,#aba-combustivel) .el-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+:is(#aba-eletrica,#aba-combustivel) .el-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+body :is(#aba-eletrica,#aba-combustivel) button.el-btn{width:auto;margin:0;padding:9px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;box-shadow:none}
+body :is(#aba-eletrica,#aba-combustivel) button.el-btn.on{border:2px solid var(--ink)}
+body :is(#aba-eletrica,#aba-combustivel) button.el-pri{background:var(--brand);border-color:var(--brand);color:#fff}
+:is(#aba-eletrica,#aba-combustivel) i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#eleSvg{display:block;width:100%;height:auto;max-height:65vh;background:var(--bg-2);border:2px solid var(--ink);box-sizing:border-box;cursor:crosshair;touch-action:manipulation}
+#eleSvg .el-grade{stroke:var(--line-2);stroke-width:.02}
+#eleSvg text{fill:#fff;text-anchor:middle;font-weight:700;pointer-events:none}
+:is(#aba-eletrica,#aba-combustivel) .el-item{padding:10px 0;border-top:1px solid var(--line)}
+:is(#aba-eletrica,#aba-combustivel) .el-item span,:is(#aba-eletrica,#aba-combustivel) .el-item small{display:block;font-size:13px}
+:is(#aba-eletrica,#aba-combustivel) .el-dica{font-size:12px;color:var(--muted)}
+#ele3d{display:block;width:100%;height:auto;max-height:60vh}
+#ele3d .el-piso{fill:var(--bg-2)}
+:is(#aba-eletrica,#aba-combustivel) svg text{fill:#fff;text-anchor:middle;font-weight:700;font-family:var(--font)}
+:is(#aba-eletrica,#aba-combustivel) svg text.el-n{fill:#111827}
+#eleSvg text{fill:#fff}
+:is(#aba-eletrica,#aba-combustivel) input[type=range]{padding:0;border:0}
+#eleSvg .el-sala{fill:none;stroke:var(--ink);stroke-width:.08}
+#eleSvg text.el-n{fill:var(--muted)}
+#ele3d text.el-n{fill:#111827}
+#ele3dBox{touch-action:none;cursor:grab;user-select:none;overflow:hidden}
+#ele3dInfo{font-size:14px;margin:8px 0}
+:is(#aba-eletrica,#aba-combustivel) .el-cheia{position:fixed;inset:0;z-index:100000;margin:0;border:0;border-radius:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;overflow:auto;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+:is(#aba-eletrica,#aba-combustivel) .el-cheia #ele3d{max-height:70vh}
+:is(#aba-eletrica,#aba-combustivel) .el-aviso{border-color:var(--warn)}
+:is(#aba-eletrica,#aba-combustivel) input[type=file]{height:auto;padding:8px}
+:is(#aba-eletrica,#aba-combustivel) .el-fotos{display:flex;flex-wrap:wrap;gap:8px}
+body :is(#aba-eletrica,#aba-combustivel) .el-fotos button{width:72px;height:72px;padding:0;margin:0;border:0;overflow:hidden;border-radius:8px}
+:is(#aba-eletrica,#aba-combustivel) .el-fotos img{width:100%;height:100%;object-fit:cover}

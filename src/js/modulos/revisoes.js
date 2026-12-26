@@ -30,7 +30,7 @@ async function abrirRevisoes() {
  if (error) {
   console.error(error);
   revCaixa().innerHTML = revTopo('Revisões', '<button type="button" class="rv-sec" onclick="abrirRevisoes()">Tentar de novo</button>')
-   + '<div class="rv-card">Não foi possível carregar. Confira a internet e se o arquivo <b>revisoes.sql</b> já foi executado no Supabase.</div>';
+   + '<div class="rv-card">Não foi possível carregar as revisões.<small>Erro: ' + lojaEsc([error.code, error.message].filter(Boolean).join(' - ')) + '</small></div>';
   return;
  }
  revLista = data || [];

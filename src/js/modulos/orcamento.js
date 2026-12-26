@@ -328,6 +328,8 @@ function filtrarCategoria(cat){
 function configurarResumoPorProfissao() {
  const prof = dadosOficina.profissao || 'pintor';
  document.body.classList.toggle('prof-mecanico', prof === 'mecanico');
+ document.body.classList.toggle('prof-eletricista', prof === 'eletricista');
+ if (prof !== 'eletricista' && document.getElementById('aba-eletrica').style.display === 'block') mostrarAba('dashboard');
  if (prof !== 'mecanico' && document.getElementById('aba-revisoes').style.display === 'block') mostrarAba('dashboard');
 
  const inModelo = document.getElementById('veiculoModelo');

@@ -11,7 +11,7 @@ function mostrarAba(nome) {
    nome = 'dashboard';
  }
  window.__abaAtual = nome;
- const ids = ['dashboard', 'materiais', 'clientes', 'historico', 'pdfeditor', 'loja', 'vitrine', 'vendas', 'revisoes', 'agenda', 'gastos', 'leilao', 'admin'];
+ const ids = ['dashboard', 'materiais', 'clientes', 'historico', 'pdfeditor', 'loja', 'vitrine', 'vendas', 'revisoes', 'eletrica', 'combustivel', 'agenda', 'gastos', 'leilao', 'admin'];
  ids.forEach(id => {
  const el = document.getElementById('aba-' + id);
  if (el) el.style.display = 'none';
@@ -89,6 +89,16 @@ function mostrarAba(nome) {
  const el = document.getElementById('aba-vendas');
  if (el) el.style.display = 'block';
  renderizarListaVendasExclusiva();
+ return;
+ }
+ if (nome === 'combustivel') {
+ document.getElementById('aba-combustivel').style.display = 'block';
+ desenharCombustivel();
+ return;
+ }
+ if (nome === 'eletrica') {
+ document.getElementById('aba-eletrica').style.display = 'block';
+ abrirEletrica();
  return;
  }
  if (nome === 'revisoes') {

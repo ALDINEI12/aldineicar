@@ -1,0 +1,344 @@
+/* ===== Projeto elétrico (só ramo Elétrica). Salvo neste aparelho (localStorage). ===== */
+const ELE_CORES = ['#dc2626', '#2563eb', '#d97706', '#7c3aed', '#0891b2', '#db2777'];
+const ELE_TIPOS = { luz: ['Iluminação', 1.5], tomada: ['Tomadas', 2.5], especifico: ['Chuveiro / específico', 2.5] };
+/* cobre PVC 70 °C, 2 condutores carregados, eletroduto embutido (NBR 5410, método B1) */
+const ELE_CABOS = [[1.5, 17.5], [2.5, 24], [4, 32], [6, 41], [10, 57], [16, 76], [25, 101]];
+const ELE_DISJ = [10, 16, 20, 25, 32, 40, 50, 63, 70, 80, 100];
+let ele = null, eleAtivo = 0, eleMoverQd = false;
+
+let eleMoverComodo = -1;
+function eleChave() { return 'eletrica_' + usuarioAtualId; }
+function eleNovo() { return { larg: 10, comp: 8, pe: 2.8, qd: { x: 0.5, y: 0.5 }, circ: [] }; }
+const ELE_PONTOS = { baixa: ['Tomada baixa (0,30 m)', 0.3], media: ['Tomada média / interruptor (1,20 m)', 1.2], alta: ['Tomada alta (2,10 m)', 2.1], luz: ['Ponto de luz no teto', null] };
+let eleTipoPonto = 'baixa', eleGiro = 35, eleInclina = 0.5, eleZoom = 1, eleSel = null, eleVerFios = true, eleCheia = false;
+
+function eleAltura(c, p) {
+ const t = p.t || (c.tipo === 'luz' ? 'luz' : 'baixa');
+ return t === 'luz' ? ele.pe : Math.min(ele.pe, ELE_PONTOS[t][1]);
+}
+
+/* caminho real do fio: sai do quadro, sobe ao teto, anda por ele e desce em cada ponto */
+function eleCaminho(c) {
+ const v = [[ele.qd.x, ele.qd.y, Math.min(1.5, ele.pe)]];
+ let ant = ele.qd;
+ c.pontos.forEach(function(p, n) {
+  v.push([ant.x, ant.y, ele.pe], [p.x, ant.y, ele.pe], [p.x, p.y, ele.pe], [p.x, p.y, eleAltura(c, p)]);
+  if (n < c.pontos.length - 1) v.push([p.x, p.y, ele.pe]);
+  ant = p;
+ });
+ return v;
+}
+
+function eleCalc(c) {
+ let m = 0;
+ if (c.pontos.length) eleCaminho(c).reduce(function(a, b) { m += Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]) + Math.abs(b[2] - a[2]); return b; });
+ m = m * 1.1;
+ const volts = c.ligacao === '127' ? 127 : 220;
+ const amp = (Number(c.watts) || 0) / volts;
+ let res = null;
+ for (const [mm, cap] of ELE_CABOS) {
+  if (mm < ELE_TIPOS[c.tipo][1]) continue;
+  const dj = ELE_DISJ.find(function(d) { return d >= amp && d <= cap; });
+  const queda = 2 * (m / 1.1) * amp * 0.0206 / mm / volts * 100;
+  if (dj && queda <= 4) { res = { mm: mm, dj: dj, queda: queda }; break; }
+ }
+ const fios = c.ligacao === '220ff' ? [['Fase 1 (vermelho)', '#dc2626'], ['Fase 2 (preto)', '#111827'], ['Terra (verde)', '#16a34a']]
+  : [['Fase (vermelho)', '#dc2626'], ['Neutro (azul-claro)', '#38bdf8'], ['Terra (verde)', '#16a34a']];
+ return { m: Math.ceil(m), amp: amp, res: res, fios: fios, polos: c.ligacao === '220ff' ? 'bipolar' : 'monopolar' };
+}
+
+function eleMapa() {
+ const L = ele.larg, C = ele.comp, r = Math.max(L, C) / 45;
+ let s = '<svg id="eleSvg" viewBox="' + [-r * 1.8, -r * 1.8, L + r * 3.6, C + r * 3.6].join(' ') + '" onclick="eleToque(event)" role="img" aria-label="Planta com os circuitos">';
+ if (ele.fundo) s += '<image href="' + lojaEsc(ele.fundo) + '" x="0" y="0" width="' + L + '" height="' + C + '" preserveAspectRatio="none" opacity=".55"/>';
+ for (let x = 1; x < L; x++) s += '<line class="el-grade" x1="' + x + '" y1="0" x2="' + x + '" y2="' + C + '"/>';
+ for (let y = 1; y < C; y++) s += '<line class="el-grade" x1="0" y1="' + y + '" x2="' + L + '" y2="' + y + '"/>';
+ (ele.comodos || []).forEach(function(k) {
+  s += '<rect class="el-sala" x="' + k.x + '" y="' + k.y + '" width="' + k.l + '" height="' + k.c + '"/><text class="el-n" x="' + (k.x + k.l / 2) + '" y="' + (k.y + k.c / 2) + '" font-size="' + r * 1.2 + '">' + lojaEsc(k.nome) + '</text>';
+ });
+ ele.circ.forEach(function(c, i) {
+  const cor = ELE_CORES[i % ELE_CORES.length];
+  let ant = ele.qd, d = 'M' + ant.x + ' ' + ant.y;
+  c.pontos.forEach(function(p) { d += ' H' + p.x + ' V' + p.y; });
+  s += '<path d="' + d + '" fill="none" stroke="' + cor + '" stroke-width="' + r / (i === eleAtivo ? 2.5 : 5) + '"/>';
+  c.pontos.forEach(function(p, n) {
+   s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + cor + '"/><text x="' + p.x + '" y="' + (p.y + r * 0.45) + '" font-size="' + r * 1.2 + '">' + (n + 1) + '</text>';
+  });
+ });
+ s += '<rect x="' + (ele.qd.x - r * 1.4) + '" y="' + (ele.qd.y - r * 1.4) + '" width="' + r * 2.8 + '" height="' + r * 2.8 + '" fill="#111827"/><text x="' + ele.qd.x + '" y="' + (ele.qd.y + r * 0.45) + '" font-size="' + r * 1.3 + '">QD</text>';
+ return s + '</svg>';
+}
+
+function eleComodosCard() {
+ return '<div class="el-card"><h3>Cômodos</h3>' + ele.comodos.map(function(r, i) {
+  const pts = ele.circ.reduce(function(t, c) { return t + c.pontos.filter(function(p) { return p.x >= r.x && p.x <= r.x + r.l && p.y >= r.y && p.y <= r.y + r.c; }).length; }, 0);
+  const n = function(k, t) { return '<label>' + t + '<input type="number" min="1" step="0.5" value="' + r[k] + '" onchange="eleComodoCampo(' + i + ',\'' + k + '\',this.value)"></label>'; };
+  return '<div class="el-item"><div class="el-3"><label>Nome<input value="' + lojaEsc(r.nome) + '" onchange="eleComodoCampo(' + i + ',\'nome\',this.value)"></label>' + n('l', 'Largura (m)') + n('c', 'Compr. (m)') + '</div>'
+   + '<small>' + pts + ' ponto(s) neste cômodo</small><div class="el-chips"><button type="button" class="el-btn" onclick="elePosicionar(' + i + ')">Posicionar</button><button type="button" class="el-btn" onclick="eleTirarComodo(' + i + ')">Remover</button></div></div>';
+ }).join('') + '<button type="button" class="el-btn" onclick="eleAddComodo()">＋ Cômodo</button></div>';
+}
+
+/* a planta cresce sozinha para caber todos os cômodos */
+function eleAjustarPlanta() {
+ ele.comodos.forEach(function(r) { ele.larg = Math.max(ele.larg, r.x + r.l); ele.comp = Math.max(ele.comp, r.y + r.c); });
+}
+function eleAddComodo() {
+ const ult = ele.comodos[ele.comodos.length - 1];
+ let x = ult ? ult.x + ult.l : 0, y = ult ? ult.y : 0;
+ if (x + 3 > ele.larg && ult) { x = 0; y = Math.max.apply(null, ele.comodos.map(function(r) { return r.y + r.c; })); }
+ ele.comodos.push({ nome: 'Cômodo ' + (ele.comodos.length + 1), x: x, y: y, l: 3, c: 3 });
+ eleAjustarPlanta(); eleMudou();
+}
+function eleComodoCampo(i, k, v) {
+ ele.comodos[i][k] = k === 'nome' ? v : Math.min(50, Math.max(1, Number(v) || 1));
+ eleAjustarPlanta(); eleMudou();
+}
+function elePosicionar(i) { eleMoverComodo = i; eleMoverQd = false; eleDesenhar(); document.getElementById('eleSvg').scrollIntoView({ block: 'center' }); }
+function eleTirarComodo(i) { abrirConfirmacao('Remover este cômodo? Os pontos continuam na planta.', function() { ele.comodos.splice(i, 1); eleMoverComodo = -1; eleMudou(); }); }
+
+let eleSoCirc = -1, eleSoSala = -1, elePan = [0, 0];
+const eleDentro = function(p, r) { return p.x >= r.x && p.x <= r.x + r.l && p.y >= r.y && p.y <= r.y + r.c; };
+function ele3D() {
+ const sala = ele.comodos[eleSoSala], L = sala ? sala.l : ele.larg, C = sala ? sala.c : ele.comp, H = ele.pe, ox = sala ? sala.x : 0, oy = sala ? sala.y : 0, a = eleGiro * Math.PI / 180;
+ const P = function(x, y, z) {
+  const dx = x - ox - L / 2, dy = y - oy - C / 2;
+  return [dx * Math.cos(a) - dy * Math.sin(a), (dx * Math.sin(a) + dy * Math.cos(a)) * eleInclina - z * Math.sqrt(1 - eleInclina * eleInclina)];
+ };
+ const d = function(v) { return v.map(function(q) { return P(q[0], q[1], q[2]).map(function(n) { return n.toFixed(2); }).join(','); }).join(' '); };
+ const raio = Math.hypot(L, C) / 2, u = raio / 32;
+ const linha = function(v, cor, esp, extra) { return '<polyline points="' + d(v) + '" fill="none" stroke="' + cor + '" stroke-width="' + esp + '"' + (extra || '') + '/>'; };
+ const cantos = [[ox, oy], [ox + L, oy], [ox + L, oy + C], [ox, oy + C]];
+ const em = function(z) { return cantos.concat([cantos[0]]).map(function(q) { return [q[0], q[1], z]; }); };
+ let g = '<polygon class="el-piso" points="' + d(em(0)) + '"/>' + linha(em(H), '#94a3b8', u / 4)
+  + cantos.map(function(q) { return linha([[q[0], q[1], 0], [q[0], q[1], H]], '#94a3b8', u / 4); }).join('');
+ ele.comodos.forEach(function(k) {
+  if (sala && k !== sala) return;
+  const q = [[k.x, k.y], [k.x + k.l, k.y], [k.x + k.l, k.y + k.c], [k.x, k.y + k.c]];
+  const volta = function(z) { return q.concat([q[0]]).map(function(t) { return [t[0], t[1], z]; }); };
+  g += linha(volta(0), '#475569', u / 3) + linha(volta(H), '#94a3b8', u / 4) + q.map(function(t) { return linha([[t[0], t[1], 0], [t[0], t[1], H]], '#94a3b8', u / 4); }).join('');
+  const m = P(k.x + k.l / 2, k.y + k.c / 2, 0);
+  g += '<text class="el-n" x="' + m[0] + '" y="' + m[1] + '" font-size="' + u * 2 + '">' + lojaEsc(k.nome) + '</text>';
+ });
+ ele.circ.forEach(function(c, i) {
+  if (!c.pontos.length || (eleSoCirc >= 0 && i !== eleSoCirc) || (sala && !c.pontos.some(function(p) { return eleDentro(p, sala); }))) return;
+  const desvio = (i - (ele.circ.length - 1) / 2) * u * 1.6;
+  g += '<g transform="translate(' + desvio + ',' + desvio / 2 + ')">';
+  const v = eleCaminho(c), cor = ELE_CORES[i % ELE_CORES.length];
+  if (!eleVerFios) {} else if (i === eleAtivo) {
+   /* circuito escolhido: os três fios lado a lado, com as cores reais */
+   eleCalc(c).fios.forEach(function(f, k) {
+    g += '<g transform="translate(' + (k - 1) * u * 0.8 + ',0)">' + linha(v, f[1], u * 0.55) + '</g>';
+   });
+  } else g += linha(v, cor, u / 2, ' opacity=".55"');
+  g += '</g>';
+  c.pontos.forEach(function(p, n) {
+   if (sala && !eleDentro(p, sala)) return;
+   const h = eleAltura(c, p), q = P(p.x, p.y, h), luz = h === H, sel = eleSel === i + ',' + n;
+   if (!luz) {
+    const t = P(p.x, p.y, H);
+    g += '<rect x="' + (t[0] - u) + '" y="' + (t[1] - u * 0.6) + '" width="' + u * 2 + '" height="' + u * 1.2 + '" fill="#92400e"/>';
+   }
+   g += '<g data-p="' + i + ',' + n + '" style="cursor:pointer">'
+    + (sel ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + u * 3.6 + '" fill="#facc15" opacity=".45"/>' : '')
+    + (luz ? '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + u * 2 + '" fill="#facc15" stroke="' + cor + '" stroke-width="' + u / 2 + '"/>'
+     : '<rect x="' + (q[0] - u * 2) + '" y="' + (q[1] - u * 1.6) + '" width="' + u * 4 + '" height="' + u * 3.2 + '" rx="' + u / 2 + '" fill="#fff" stroke="' + cor + '" stroke-width="' + u / 2 + '"/>')
+    + '<text class="el-n" x="' + q[0] + '" y="' + (q[1] + u * 0.6) + '" font-size="' + u * 1.7 + '">' + eleSigla(i, n) + '</text>' + (p.st ? '<circle cx="' + (q[0] + u * 2) + '" cy="' + (q[1] - u * 1.6) + '" r="' + u + '" fill="' + ELE_STATUS_COR[p.st] + '"/>' : '') + '</g>';
+  });
+ });
+ const q = P(ele.qd.x, ele.qd.y, Math.min(1.5, H));
+ g += '<rect x="' + (q[0] - u * 2.2) + '" y="' + (q[1] - u * 2.8) + '" width="' + u * 4.4 + '" height="' + u * 5.6 + '" fill="#111827"/><text x="' + q[0] + '" y="' + (q[1] + u * 0.8) + '" font-size="' + u * 2.2 + '">QD</text>';
+ const m = (raio + u * 3) / eleZoom;
+ const alt = 2 * m * eleInclina + H / eleZoom, centro = -H * Math.sqrt(1 - eleInclina * eleInclina) / 2;
+ return '<svg id="ele3d" viewBox="' + [-m + elePan[0] * 2 * m, centro - alt / 2 + elePan[1] * alt, 2 * m, alt].join(' ') + '" role="img" aria-label="Vista 3D">' + g + '</svg>';
+}
+
+/* T = tomada, L = luz. A numeração é única em todo o projeto. */
+function eleSigla(i, n) {
+ const luz = function(c, p) { return eleAltura(c, p) === ele.pe; };
+ const eu = luz(ele.circ[i], ele.circ[i].pontos[n]);
+ let k = 0;
+ for (let a = 0; a <= i; a++) {
+  const c = ele.circ[a], fim = a === i ? n + 1 : c.pontos.length;
+  for (let b = 0; b < fim; b++) if (luz(c, c.pontos[b]) === eu) k++;
+ }
+ return (eu ? 'L' : 'T') + k;
+}
+
+function eleInfo() {
+ if (!eleSel) return 'Arraste para girar e inclinar. Toque em um ponto para ver onde ele fica.';
+ const [i, n] = eleSel.split(',').map(Number), c = ele.circ[i], p = c && c.pontos[n];
+ if (!p) return '';
+ const sala = ele.comodos.find(function(r) { return p.x >= r.x && p.x <= r.x + r.l && p.y >= r.y && p.y <= r.y + r.c; });
+ const h = eleAltura(c, p), num = function(v) { return String(Math.round(v * 100) / 100).replace('.', ','); };
+ return '<b>' + eleSigla(i, n) + ' · ' + (h === ele.pe ? 'Ponto de luz' : 'Tomada / interruptor') + '</b><br>' + lojaEsc((sala ? sala.nome : 'Fora dos cômodos') + ' · ' + c.nome)
+  + '<br>Altura ' + num(h) + ' m · ' + num(p.x) + ' m da esquerda · ' + num(p.y) + ' m do topo da planta<br><label>Andamento<select onchange="eleStatus(this.value)">' + ELE_STATUS.map(function(t, k) { return '<option value="' + k + '"' + (k === (p.st || 0) ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>';
+}
+
+function ele3DAtualizar() {
+ document.getElementById('ele3dBox').innerHTML = ele3D();
+ document.getElementById('ele3dInfo').innerHTML = eleInfo();
+}
+
+const eleDedos = new Map();
+/* um dedo gira; dois dedos ampliam e arrastam */
+function ele3DArrasta(ev) {
+ ev.preventDefault();
+ eleDedos.set(ev.pointerId, [ev.clientX, ev.clientY]);
+ if (eleDedos.size > 1) return;
+ const alvo = ev.target.closest('[data-p]'), x0 = ev.clientX, y0 = ev.clientY, g0 = eleGiro, t0 = eleInclina;
+ let andou = false, antes = null;
+ const mover = function(e) {
+  if (!eleDedos.has(e.pointerId)) return;
+  eleDedos.set(e.pointerId, [e.clientX, e.clientY]);
+  if (eleDedos.size > 1) {
+   const [a, b] = Array.from(eleDedos.values());
+   const agora = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
+   if (antes) {
+    const larg = document.getElementById('ele3dBox').clientWidth;
+    eleZoom = Math.min(6, Math.max(0.6, eleZoom * agora.d / (antes.d || agora.d)));
+    elePan = [elePan[0] - (agora.x - antes.x) / larg, elePan[1] - (agora.y - antes.y) / larg];
+    ele3DAtualizar();
+   }
+   antes = agora; andou = true; return;
+  }
+  if (antes) return;
+  if (Math.hypot(e.clientX - x0, e.clientY - y0) > 6) andou = true;
+  if (!andou) return;
+  eleGiro = g0 + (e.clientX - x0) * 0.5;
+  eleInclina = Math.min(1, Math.max(0.15, t0 + (e.clientY - y0) * 0.004));
+  ele3DAtualizar();
+ };
+ const soltar = function(e) {
+  eleDedos.delete(e.pointerId);
+  if (eleDedos.size) return;
+  window.removeEventListener('pointermove', mover);
+  window.removeEventListener('pointerup', soltar);
+  window.removeEventListener('pointercancel', soltar);
+  if (!andou && e.type === 'pointerup') { eleSel = alvo ? alvo.dataset.p : null; ele3DAtualizar(); }
+ };
+ window.addEventListener('pointermove', mover);
+ window.addEventListener('pointerup', soltar);
+ window.addEventListener('pointercancel', soltar);
+}
+function eleFiltro(tipo, v) {
+ if (tipo === 'c') eleSoCirc = Number(v); else eleSoSala = Number(v);
+ elePan = [0, 0]; eleSel = null; ele3DAtualizar();
+}
+function eleSelect(tipo, rotulo, lista, atual) {
+ return '<label>' + rotulo + '<select onchange="eleFiltro(\'' + tipo + '\',this.value)"><option value="-1">Todos</option>' + lista.map(function(x, i) { return '<option value="' + i + '"' + (i === atual ? ' selected' : '') + '>' + lojaEsc(x.nome) + '</option>'; }).join('') + '</select></label>';
+}
+
+function eleVista(q) {
+ if (q === 'cima') { eleGiro = 0; eleInclina = 1; }
+ else if (q === 'frente') { eleGiro = 0; eleInclina = 0.15; }
+ else if (q === '3d') { eleGiro = 35; eleInclina = 0.5; eleZoom = 1; elePan = [0, 0]; }
+ else if (q === 'mais') eleZoom = Math.min(6, eleZoom * 1.25);
+ else if (q === 'menos') eleZoom = Math.max(0.6, eleZoom / 1.25);
+ else if (q === 'fios') eleVerFios = !eleVerFios;
+ else if (q === 'cheia') { eleCheia = !eleCheia; const cd = document.getElementById('ele3dCard');
+  cd.classList.toggle('el-cheia', eleCheia);
+  /* popover coloca a tela cheia por cima dos menus */
+  if (cd.showPopover) {
+   if (eleCheia) { cd.setAttribute('popover', 'manual'); cd.showPopover(); }
+   else { cd.hidePopover(); cd.removeAttribute('popover'); }
+  }
+ }
+ ele3DAtualizar();
+}
+
+function ele3DCard() {
+ const bt = function(q, t) { return '<button type="button" class="el-btn" onclick="eleVista(\'' + q + '\')">' + t + '</button>'; };
+ return '<div class="el-card' + (eleCheia ? ' el-cheia' : '') + '" id="ele3dCard"><h3>Mapa em 3D</h3>'
+  + '<div class="el-chips">' + bt('3d', '3D') + bt('cima', 'De cima') + bt('frente', 'De frente') + bt('mais', '＋') + bt('menos', '−') + bt('fios', 'Fios') + bt('cheia', 'Tela cheia') + '</div>'
+  + '<div class="el-3">' + eleSelect('c', 'Ver circuito', ele.circ, eleSoCirc) + eleSelect('s', 'Ver cômodo', ele.comodos, eleSoSala) + '</div>'
+  + '<div id="ele3dBox" onpointerdown="ele3DArrasta(event)">' + ele3D() + '</div><p id="ele3dInfo" aria-live="polite">' + eleInfo() + '</p>'
+  + '<small>L = luz · T = tomada ou interruptor · marrom = caixa no teto · QD = quadro</small></div>';
+}
+
+/* frente do quadro: cada fase no seu disjuntor, neutros e terras nas barras */
+function eleQuadro() {
+ const n = ele.circ.length;
+ if (!n) return '<small>Adicione um circuito.</small>';
+ const W = Math.max(4, n) * 70 + 20;
+ let s = '<svg viewBox="0 0 ' + W + ' 250" style="width:100%;max-width:' + W * 1.4 + 'px" role="img" aria-label="Quadro de disjuntores"><rect width="' + W + '" height="250" rx="10" fill="#e5e7eb"/>'
+  + '<rect x="10" y="14" width="' + (W - 20) + '" height="14" fill="#38bdf8"/><text x="' + W / 2 + '" y="25" class="el-n">BARRA DE NEUTRO</text>'
+  + '<rect x="10" y="36" width="' + (W - 20) + '" height="14" fill="#16a34a"/><text x="' + W / 2 + '" y="47">BARRA DE TERRA</text>';
+ ele.circ.forEach(function(c, i) {
+  const k = eleCalc(c), x = 45 + i * 70, cor = ELE_CORES[i % ELE_CORES.length], ff = c.ligacao === '220ff';
+  const fio = function(dx, y1, y2, f) { return '<path d="M' + (x + dx) + ' ' + y1 + 'V' + y2 + '" stroke="' + f + '" stroke-width="5"/>'; };
+  if (!ff) s += fio(20, 28, 250, '#38bdf8');
+  s += fio(28, 50, 250, '#16a34a') + fio(-8, 185, 250, '#dc2626') + (ff ? fio(8, 185, 250, '#111827') : '')
+   + '<rect x="' + (x - 18) + '" y="90" width="36" height="96" rx="4" fill="#fff" stroke="' + cor + '" stroke-width="3"/><rect x="' + (x - 8) + '" y="112" width="16" height="30" rx="3" fill="#111827"/>'
+   + '<text class="el-n" x="' + x + '" y="107">' + (k.res ? k.res.dj + ' A' : '!') + '</text><text class="el-n" x="' + x + '" y="163">D' + (i + 1) + '</text><text class="el-n" x="' + x + '" y="178">' + (ff ? '2P' : '1P') + '</text>';
+ });
+ return s + '</svg>';
+}
+
+function eleDesenhar() {
+ eleCheia = false;
+ const num = function(k, t) { return '<label>' + t + '<input type="number" min="2" step="0.1" value="' + ele[k] + '" onchange="eleMedida(\'' + k + '\',this.value)"></label>'; };
+ const c = ele.circ[eleAtivo];
+ let h = '<div class="page-head"><div class="page-head-text"><h2>Projeto elétrico</h2></div><button type="button" class="el-btn el-pri" onclick="eleAddCircuito()">＋ Circuito</button></div>'
+  + eleProjetosCard() + eleAvisosCard() + '<div class="el-grid"><div><div class="el-card"><div class="el-3">' + num('larg', 'Largura (m)') + num('comp', 'Comprimento (m)') + num('pe', 'Pé-direito (m)') + '</div>'
+  + '<div class="el-chips">' + ele.circ.map(function(x, i) { return '<button type="button" class="el-btn' + (i === eleAtivo ? ' on' : '') + '" onclick="eleEscolher(' + i + ')"><i style="background:' + ELE_CORES[i % ELE_CORES.length] + '"></i>' + lojaEsc(x.nome) + '</button>'; }).join('') + '</div>'
+  + '<p class="el-dica">' + (eleMoverComodo >= 0 ? 'Toque onde fica o canto superior esquerdo do cômodo.' : eleMoverQd ? 'Toque na planta para colocar o quadro.' : c ? 'Toque na planta para marcar os pontos, na ordem em que o fio passa.' : 'Toque em ＋ Circuito para começar.') + '</p>'
+  + '<label>Próximo ponto<select onchange="eleTipoPonto=this.value">' + Object.keys(ELE_PONTOS).map(function(k) { return '<option value="' + k + '"' + (k === eleTipoPonto ? ' selected' : '') + '>' + ELE_PONTOS[k][0] + '</option>'; }).join('') + '</select></label>'
+  + eleMapa()
+  + '<div class="el-chips"><button type="button" class="el-btn" onclick="eleMoverQuadro()">Mover quadro</button><button type="button" class="el-btn" onclick="eleDesfazer()">Desfazer ponto</button></div></div>'
+  + eleComodosCard()
+  + ele3DCard()
+  + eleExtrasCard()
+  + '<div class="el-card"><h3>Chegada nos disjuntores</h3>' + eleQuadro() + '</div></div><div>';
+ if (c) {
+  const op = function(v, t, atual) { return '<option value="' + v + '"' + (v === atual ? ' selected' : '') + '>' + t + '</option>'; };
+  h += '<div class="el-card"><label>Nome<input value="' + lojaEsc(c.nome) + '" onchange="eleCampo(\'nome\',this.value)"></label>'
+   + '<label>Tipo<select onchange="eleCampo(\'tipo\',this.value)">' + Object.keys(ELE_TIPOS).map(function(k) { return op(k, ELE_TIPOS[k][0], c.tipo); }).join('') + '</select></label>'
+   + '<label>Ligação<select onchange="eleCampo(\'ligacao\',this.value)">' + op('127', '127 V (fase e neutro)', c.ligacao) + op('220', '220 V (fase e neutro)', c.ligacao) + op('220ff', '220 V (duas fases)', c.ligacao) + '</select></label>'
+   + '<label>Potência total (W)<input type="number" min="0" value="' + c.watts + '" onchange="eleCampo(\'watts\',this.value)"></label>'
+   + '<button type="button" class="el-btn" onclick="eleExcluir()">Excluir circuito</button></div>';
+ }
+ h += '<div class="el-card"><h3>Quadro e materiais</h3>' + (ele.circ.map(function(x, i) {
+  const k = eleCalc(x);
+  return '<div class="el-item"><b style="color:' + ELE_CORES[i % ELE_CORES.length] + '">' + lojaEsc(x.nome) + '</b>'
+   + (k.res ? '<span>Disjuntor ' + k.res.dj + ' A ' + k.polos + ' · cabo ' + String(k.res.mm).replace('.', ',') + ' mm² · queda ' + k.res.queda.toFixed(1).replace('.', ',') + '%</span>'
+     + k.fios.map(function(f) { return '<small><i style="background:' + f[1] + '"></i>' + f[0] + ': ' + k.m + ' m</small>'; }).join('')
+    : '<span>Carga alta demais para esta tabela. Divida o circuito.</span>') + '</div>';
+ }).join('') || '<small>Nenhum circuito.</small>')
+  + '<button type="button" class="el-btn el-pri" onclick="eleEnviar()">Enviar lista no WhatsApp</button></div>'
+  + '<p class="el-dica">Estimativa para orçamento. Não inclui retornos de interruptor, agrupamento de cabos, temperatura, disjuntor geral, DR nem DPS. O eletricista responsável deve conferir pela NBR 5410; banheiro, cozinha, área de serviço e área externa exigem DR. O projeto fica salvo só neste aparelho.</p></div></div>';
+ document.getElementById('eleConteudo').innerHTML = h;
+}
+
+function eleMudou() { eleSel = null; eleSalvar(); eleDesenhar(); }
+function eleToque(ev) {
+ const svg = document.getElementById('eleSvg'), pt = svg.createSVGPoint();
+ pt.x = ev.clientX; pt.y = ev.clientY;
+ const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+ const p = { x: Math.round(Math.min(ele.larg, Math.max(0, q.x)) * 2) / 2, y: Math.round(Math.min(ele.comp, Math.max(0, q.y)) * 2) / 2 };
+ if (eleMoverComodo >= 0) { const r = ele.comodos[eleMoverComodo]; r.x = p.x; r.y = p.y; eleMoverComodo = -1; eleAjustarPlanta(); }
+ else if (eleMoverQd) { ele.qd = p; eleMoverQd = false; }
+ else if (ele.circ[eleAtivo]) { p.t = eleTipoPonto; ele.circ[eleAtivo].pontos.push(p); }
+ else return;
+ eleMudou();
+}
+function eleAddCircuito() {
+ ele.circ.push({ nome: 'Circuito ' + (ele.circ.length + 1), tipo: 'tomada', ligacao: '127', watts: 1000, pontos: [] });
+ eleAtivo = ele.circ.length - 1; eleTipoPonto = 'baixa'; eleMudou();
+}
+function eleEscolher(i) { eleAtivo = i; eleDesenhar(); }
+function eleCampo(k, v) { ele.circ[eleAtivo][k] = k === 'watts' ? Math.max(0, Number(v) || 0) : v; eleMudou(); }
+function eleMedida(k, v) {
+ ele[k] = Math.min(100, Math.max(2, Number(v) || 2));
+ [ele.qd].concat(...ele.circ.map(function(c) { return c.pontos; })).forEach(function(p) { p.x = Math.min(p.x, ele.larg); p.y = Math.min(p.y, ele.comp); });
+ eleAjustarPlanta(); eleMudou();
+}
+function eleMoverQuadro() { eleMoverComodo = -1; eleMoverQd = true; eleDesenhar(); }
+function eleDesfazer() { if (ele.circ[eleAtivo]) { ele.circ[eleAtivo].pontos.pop(); eleMudou(); } }
+function eleExcluir() { abrirConfirmacao('Excluir este circuito?', function() { ele.circ.splice(eleAtivo, 1); eleAtivo = 0; eleMudou(); }); }
+function eleEnviar() {
+ const linhas = ele.circ.map(function(c) {
+  const k = eleCalc(c);
+  return c.nome + (k.res ? ': disjuntor ' + k.res.dj + ' A ' + k.polos + ', cabo ' + k.res.mm + ' mm²\n' + k.fios.map(function(f) { return '  ' + f[0] + ': ' + k.m + ' m'; }).join('\n') : ': dividir circuito');
+ });
+ window.open('https://wa.me/?text=' + encodeURIComponent('Lista elétrica (estimativa, conferir antes de comprar)\n\n' + linhas.join('\n')), '_blank');
+}

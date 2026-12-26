@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', v94Estilos);
   var COR = { 'A observar': '#2563eb', 'Arrematado': '#d97706', 'Pago': '#059669', 'Em reparo': '#9333ea', 'Pronto': '#0f766e', 'Vendido': '#15803d', 'Descartado': '#64748b' };
   var CUSTOS = [['mecanica', '🔧 Mecânica'], ['pintura', '🎨 Pintura'], ['transporte', '🚚 Transporte']];
   var TODOS = null;
-  var tab = 'leiloes', fLei = '', fSt = 'Todos', busca = '', atual = null;
+  var tab = 'lotes', fLei = '', fSt = 'Todos', busca = '', atual = null;
 
   function D() {
     if (typeof dadosOficina === 'undefined' || !dadosOficina) return { leiloes: [], cfg: {}, gastos: [] };
@@ -162,6 +162,10 @@ document.addEventListener('DOMContentLoaded', v94Estilos);
       'body.prof-leiloeiro .sidebar [data-aba="leilao"],body.prof-leiloeiro .sidebar button[onclick*="abrirModalOficina"],body.prof-leiloeiro .sidebar .side-logout,body.prof-leiloeiro #bottom-nav [data-aba="leilao"],body.prof-leiloeiro #bottom-nav [data-aba="config"],body.prof-leiloeiro #bottom-nav [data-aba="sair"]{display:flex!important}',
       'body.prof-leiloeiro .sidebar .side-brand-txt span{display:none}',
       '.lq{max-width:980px;margin:0 auto;padding:4px 2px 90px}',
+      '.lq-painel{background:linear-gradient(150deg,#14171c,#3a1518);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px}.lq-painel small{display:block;color:#c9ced6;font-size:12px}.lq-painel strong{font-size:30px;color:#4ade80}.lq-painel>div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid rgba(255,255,255,.18);margin-top:12px;padding-top:10px}.lq-painel b{display:block;font-size:17px}',
+      '.lq-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.lq-lista .lq-item{margin:0}',
+      '.lq-carro small{display:block;color:var(--muted);font-size:12px}.lq-cab{display:flex;gap:12px}.lq-capa{width:84px;height:84px;flex:none;border-radius:14px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}.lq-capa img,.lq-foto img{width:100%;height:100%;object-fit:cover}.lq-carro em{display:inline-block;margin-top:6px;background:var(--lc);color:#fff;border-radius:20px;padding:2px 10px;font-size:12px;font-style:normal;font-weight:700}.lq-pe{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.lq-pe span:last-child{text-align:right}',
+      '.lq-foto{height:180px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#1f3a5f,#3b82a8);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:10px}.lq-passos{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}.lq-passos i{height:8px;border-radius:4px;background:var(--line-2)}.lq-passos i.on{background:var(--ok)}',
       '.lq-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}',
       '.lq-top h2{font-size:22px}',
       '.lq-back{border:0;background:none;color:var(--brand);font-weight:800;font-size:14px;padding:6px 0;cursor:pointer}',
@@ -254,13 +258,22 @@ document.addEventListener('DOMContentLoaded', v94Estilos);
       var T = [['leiloes', '🔨 Leilões'], ['lotes', '🚗 Todos os lotes'], ['resumo', '📊 Resumo'], ['ia', '🤖 Assistente']];
       var h = '<div class="lq"><div class="lq-top"><h2>🔨 Meus leilões</h2><button type="button" class="lq-btn" onclick="leilNovo()">＋ Novo leilão</button></div>';
       h += '<div class="lq-tabs">' + T.map(function (t) { return '<button type="button" class="lq-tab' + (tab === t[0] ? ' on' : '') + '" onclick="leilTab(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('') + '</div>';
-      h += tab === 'resumo' ? vResumo() : tab === 'lotes' ? vLotes() : tab === 'ia' ? (typeof leilIAHtml === 'function' ? leilIAHtml() : '') : vLeiloes();
+      h += painelLeil() + (tab === 'resumo' ? vResumo() : tab === 'lotes' ? vLotes() : tab === 'ia' ? (typeof leilIAHtml === 'function' ? leilIAHtml() : '') : vLeiloes());
       el.innerHTML = h + '</div>';
     }
     el.style.display = 'block';
   }
   function card(k, val, cor) { return '<div class="lq-card"><div class="lq-k">' + k + '</div><div class="lq-v"' + (cor ? ' style="color:' + cor + '"' : '') + '>' + val + '</div></div>'; }
 
+  function painelLeil() {
+    var inv = 0, luc = 0, est = 0, vend = 0;
+    (TODOS || []).forEach(function (l) { var c = calc(l); if (l.status === 'Descartado') return; if (c.vendido) { vend++; return; } inv += c.invest; luc += c.lucro; if (l.status !== 'A observar') est++; });
+    return '<div class="lq-painel"><small>Lucro previsto em estoque</small><strong>' + fmt(luc) + '</strong><div><span><small>Investido</small><b>' + fmt(inv) + '</b></span><span><small>Em estoque</small><b>' + est + '</b></span><span><small>Vendidos</small><b>' + vend + '</b></span></div></div>';
+  }
+  function capa(l) {
+    var f = fotos(l)[0], u = f ? urlFoto(typeof f === 'string' ? f : (f.url || f.src || f.path)) : '';
+    return u ? '<img src="' + esc(u) + '" alt="" loading="lazy">' : '🚗';
+  }
   function vResumo() {
     var L = TODOS || [], inv = 0, rev = 0, real = 0, vend = 0;
     L.forEach(function (l) {
@@ -300,17 +313,13 @@ document.addEventListener('DOMContentLoaded', v94Estilos);
       var n = s === 'Todos' ? (TODOS || []).length : (TODOS || []).filter(function (l) { return l.status === s; }).length;
       return '<button type="button" class="lq-chip' + (fSt === s ? ' on' : '') + '" onclick="leilFiltroSt(\'' + s + '\')">' + s + ' (' + n + ')</button>';
     }).join('') + '</div>';
-    h += ls.length ? ls.map(itemLote).join('') : '<div class="lq-empty">Nenhum lote encontrado.</div>';
+    h += ls.length ? '<div class="lq-lista">' + ls.map(itemLote).join('') + '</div>' : '<div class="lq-empty">Nenhum lote encontrado.</div>';
     return h;
   }
   function itemLote(l) {
-    var c = calc(l), cor = COR[l.status] || '#64748b', nf = fotos(l).length;
-    var h = '<div class="lq-item" style="--lc:' + cor + '" onclick="leilAbrirLote(\'' + l.id + '\')"><div class="lq-row"><div style="min-width:0"><div class="lq-t">' + (l.num ? 'Lote ' + esc(l.num) + ' · ' : '') + esc(l.desc || 'Sem descrição') + '</div><div class="lq-s">' + (l.placa ? esc(l.placa) + ' · ' : '') + (lei(l.leilaoId) ? esc(lei(l.leilaoId).nome) : '') + ' · ' + dt(exp(l)) + (nf ? ' · 📷 ' + nf : '') + '</div></div><span class="lq-badge" style="--lc:' + cor + '">' + esc(l.status) + '</span></div>';
-    h += '<div class="lq-vals"><span>Investido: <b>' + fmt(c.invest) + '</b></span>';
-    if (c.rev > 0) h += '<span>Lucro possível: <b style="color:' + (c.lucro >= 0 ? 'var(--ok)' : 'var(--brand)') + '">' + fmt(c.lucro) + '</b> <b>(' + c.margem.toFixed(0) + '%)</b></span>';
-    if (c.vendido) h += '<span>Lucro real: <b style="color:var(--ok)">' + fmt(c.lucroReal) + '</b></span>';
-    h += '</div></div>';
-    return h;
+    var c = calc(l), cor = COR[l.status] || '#64748b';
+    return '<div class="lq-item lq-carro" style="--lc:' + cor + '" onclick="leilAbrirLote(\'' + l.id + '\')"><div class="lq-cab"><span class="lq-capa">' + capa(l) + '</span><span><b>' + esc(l.desc || 'Sem descrição') + '</b><small>' + esc([l.num ? 'Lote ' + l.num : '', l.placa].filter(Boolean).join(' · ')) + '</small><em>' + esc(l.status) + '</em></span></div>'
+      + '<div class="lq-pe"><span><small>Investido</small><b>' + fmt(c.invest) + '</b></span><span><small>' + (c.vendido ? 'Lucro real' : 'Lucro previsto') + '</small><b>' + (c.vendido ? fmt(c.lucroReal) : c.rev > 0 ? fmt(c.lucro) : '—') + '</b></span></div></div>';
   }
 
   function vLote() {
@@ -318,6 +327,10 @@ document.addEventListener('DOMContentLoaded', v94Estilos);
     var h = '<div class="lq"><button type="button" class="lq-back" onclick="leilFecharLote()">‹ Voltar</button>';
     h += '<div class="lq-top"><h2>' + (l.num ? 'Lote ' + esc(l.num) + ' · ' : '') + esc(l.desc || 'Lote') + '</h2><span class="lq-badge" style="--lc:' + cor + '">' + esc(l.status) + '</span></div>';
     h += '<div class="lq-s" style="margin-bottom:10px">' + (l.placa ? 'Placa ' + esc(l.placa) + ' · ' : '') + (l.ano ? esc(l.ano) + ' · ' : '') + (leiNome ? esc(leiNome) + ' · ' : '') + dt(exp(l)) + '</div>';
+    var passos = ST.slice(0, 6), k = passos.indexOf(l.status);
+    h += '<div class="lq-foto">' + capa(l) + '</div>';
+    if (k >= 0) h += '<div class="lq-card"><small style="display:block">Etapa ' + (k + 1) + ' de 6</small><b>' + esc(l.status) + '</b><div class="lq-passos">' + passos.map(function (t, i) { return '<i' + (i <= k ? ' class="on"' : '') + '></i>'; }).join('') + '</div>'
+      + (k < 5 ? '<button type="button" class="lq-btn" onclick="leilAvancar(\'' + l.id + '\',\'' + passos[k + 1] + '\')">Marcar como ' + passos[k + 1] + ' ›</button>' : '') + '</div>';
     h += '<div class="lq-h">📸 Fotos</div><div id="lq_fotos"></div>';
     h += '<div style="margin-top:8px"><label class="lq-up">📷 Adicionar fotos<input type="file" accept="image/*" multiple style="display:none" onchange="leilFotosChange(this)"></label></div>';
     h += '<div class="lq-h">💰 Custos do lote</div>';
@@ -404,6 +417,7 @@ document.addEventListener('DOMContentLoaded', v94Estilos);
       salvar(); render(); toast('Lote excluído.');
     });
   };
+  window.leilAvancar = function (id, prox) { window.leilStatusLote(id); var sel = document.getElementById('lq_st'); if (sel) sel.value = prox; };
   window.leilStatusLote = function (id) {
     var l = lt(id); if (!l) return;
     modal('🔄 Situação do lote',
