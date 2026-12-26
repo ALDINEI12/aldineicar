@@ -1,0 +1,36 @@
+/* ---------- Revisões (só mecânica) e nova Vitrine ---------- */
+body:not(.prof-mecanico) .only-mecanica{display:none!important}
+#aba-revisoes,#aba-vitrine{width:100%;color:var(--ink)}
+#aba-revisoes .rv-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;min-width:0}
+#aba-revisoes h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+#aba-revisoes h3.rv-vermelho{color:var(--brand)}
+#aba-revisoes h3.rv-amarelo{color:var(--warn)}
+#aba-revisoes small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+#aba-revisoes .rv-grade{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;column-gap:12px}
+#aba-revisoes input,#aba-revisoes select{width:100%;box-sizing:border-box;margin:3px 0 10px}
+#aba-revisoes .rv-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-items:end}
+#aba-revisoes .rv-form label{font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+#aba-revisoes .rv-largo{grid-column:1/-1;width:100%}
+#aba-revisoes .rv-item{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+body #aba-revisoes .rv-abrir{flex:1;min-width:0;width:auto;margin:0;padding:0;border:0;background:none;color:var(--ink);text-align:left;box-shadow:none;overflow-wrap:anywhere}
+body #aba-revisoes button.rv-sec,body #aba-revisoes button.rv-avisar{width:auto;flex:none;margin:0;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;box-shadow:none}
+body #aba-revisoes button.rv-avisar{background:var(--ok);border-color:var(--ok);color:#fff}
+@media (min-width:900px){#aba-revisoes .rv-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#aba-vitrine .vt-hero-adm{background:#13161b;color:#fff;border-radius:14px;padding:18px 14px;margin-bottom:12px;text-align:center}
+#aba-vitrine .vt-hero-adm b{display:block;font-size:19px}
+#aba-vitrine .vt-hero-adm small{display:block;color:#c4c9d1;margin:4px 0 10px}
+body #aba-vitrine .vt-hero-adm button{width:auto;margin:0;padding:8px 12px;background:none;border:1px dashed #c4c9d1;border-radius:8px;color:#fff;box-shadow:none}
+#aba-vitrine .vt-adm-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (min-width:900px){#aba-vitrine .vt-adm-grade{grid-template-columns:320px minmax(0,1fr)}}
+#aba-vitrine .vt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+#aba-vitrine .vt-cards>p{grid-column:1/-1}
+#aba-vitrine .vt-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+body #aba-vitrine button.vt-card-abrir{display:block;flex:1;width:100%;margin:0;padding:0 0 4px;border:0;background:none;color:var(--ink);text-align:left;box-shadow:none}
+#aba-vitrine .vt-card-foto{display:flex;align-items:center;justify-content:center;height:100px;background:var(--bg-2);font-size:28px;overflow:hidden}
+#aba-vitrine .vt-card-foto img{width:100%;height:100%;object-fit:cover}
+#aba-vitrine .vt-card b,#aba-vitrine .vt-card small{display:block;padding:6px 10px 0;overflow-wrap:anywhere}
+#aba-vitrine .vt-card small{color:var(--muted)}
+body #aba-vitrine button.vt-card-del{width:100%;margin:0;padding:8px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--muted);box-shadow:none}
+#aba-revisoes input,#aba-revisoes select{height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;min-width:0}
+body #aba-revisoes .btn-page-action,body #aba-vitrine .page-head .btn-page-action{background:var(--brand);border-color:var(--brand);color:#fff}

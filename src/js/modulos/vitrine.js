@@ -508,6 +508,7 @@ function preencherCamposTextosVitrineAdmin() {
  const elS = document.getElementById('vitrineHeroSub');
  if (elT) elT.value = (dadosOficina && dadosOficina.vitrine_hero_titulo) || t.titulo;
  if (elS) elS.value = (dadosOficina && dadosOficina.vitrine_hero_sub) || t.sub;
+ atualizarHeroAdmin();
 }
 
 async function salvarTextosVitrine() {
@@ -516,6 +517,8 @@ async function salvarTextosVitrine() {
  const elS = document.getElementById('vitrineHeroSub');
  dadosOficina.vitrine_hero_titulo = (elT && elT.value || '').trim();
  dadosOficina.vitrine_hero_sub = (elS && elS.value || '').trim();
+ atualizarHeroAdmin();
+ document.getElementById('vtTextos').style.display = 'none';
  if (typeof salvarNoBanco === 'function') await salvarNoBanco();
  if (typeof mostrarToast === 'function') mostrarToast('Textos da vitrine salvos!', 'sucesso');
  else alert('Textos salvos!');
@@ -599,6 +602,7 @@ function prepararEdicaoServicoVitrine(i) {
  var lista = obterServicosVitrine();
  if (i < 0 || i >= lista.length) return;
  var s = lista[i] || {};
+ abrirFormServico();
  var idxEl = document.getElementById('servVitrineEditIdx');
  if (idxEl) idxEl.value = String(i);
  var n = document.getElementById('servVitrineNome'); if (n) n.value = s.nome || '';
@@ -617,25 +621,42 @@ function renderServicosVitrineAdmin() {
  var box = document.getElementById('lista-servicos-vitrine-admin');
  if (!box) return;
  var lista = obterServicosVitrine();
- if (!lista.length) { box.innerHTML = '<p class="grupo-hint">Nenhum serviço cadastrado ainda.</p>'; return; }
+ if (!lista.length) { box.innerHTML = '<p class="grupo-hint">Nenhum serviço cadastrado ainda. Toque em ＋ Serviço.</p>'; return; }
  box.innerHTML = lista.map(function(s,i){
- var preco = parseFloat(s.preco)||0;
- var foto = s.foto || s.imagem || '';
- var fotoSrc = (typeof resolverUrlFoto === 'function' ? resolverUrlFoto(foto) : foto) || foto;
- var img = fotoSrc
- ? '<div class="servico-admin-thumb-wrap"><img class="servico-admin-thumb" src="'+String(fotoSrc).replace(/"/g,'&quot;')+'" alt="" loading="lazy" onerror="window.__retryFoto&&window.__retryFoto(this)"></div>'
- : '<div class="servico-admin-thumb-wrap empty"><span>🔧</span></div>';
- return '<div class="servico-admin-item">'
- + img
- + '<div class="servico-admin-info"><strong>'+(s.nome||'Serviço')+'</strong>'
- + '<span>R$ '+preco.toFixed(2).replace('.',',')+'</span>'
- + (s.descricao?'<small>'+s.descricao+'</small>':'')
- + '</div>'
- + '<div class="servico-admin-acoes">'
- + '<button type="button" class="btn-loja-sec" onclick="prepararEdicaoServicoVitrine('+i+')">Editar</button>'
- + '<button type="button" class="btn-loja-toggle" onclick="removerServicoVitrine('+i+')">Remover</button>'
- + '</div></div>';
+  var foto = s.foto || s.imagem || '';
+  var src = foto ? (resolverUrlFoto(foto) || foto) : '';
+  return '<div class="vt-card">'
+   + '<button type="button" class="vt-card-abrir" title="Editar" onclick="prepararEdicaoServicoVitrine('+i+')">'
+   + '<span class="vt-card-foto">' + (src ? '<img src="'+lojaEsc(src)+'" alt="" loading="lazy" onerror="window.__retryFoto&&window.__retryFoto(this)">' : '🔧') + '</span>'
+   + '<b>' + lojaEsc(s.nome || 'Serviço') + '</b><small>' + vendaDinheiro(s.preco) + '</small></button>'
+   + '<button type="button" class="vt-card-del" onclick="removerServicoVitrine('+i+')">Remover</button></div>';
  }).join('');
+}
+
+function abrirFormServico() {
+ var f = document.getElementById('vtFormServico');
+ f.style.display = '';
+ f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function fecharFormServico() {
+ cancelarEdicaoServicoVitrine();
+ document.getElementById('vtFormServico').style.display = 'none';
+}
+
+function novoServicoVitrine() {
+ cancelarEdicaoServicoVitrine();
+ abrirFormServico();
+}
+
+function atualizarHeroAdmin() {
+ document.getElementById('vtHeroPrevTitulo').textContent = document.getElementById('vitrineHeroTitulo').value;
+ document.getElementById('vtHeroPrevSub').textContent = document.getElementById('vitrineHeroSub').value;
+}
+
+function alternarTextosVitrine() {
+ var c = document.getElementById('vtTextos');
+ c.style.display = c.style.display === 'none' ? '' : 'none';
 }
 
 async function adicionarServicoVitrine() {
@@ -669,7 +690,7 @@ async function adicionarServicoVitrine() {
  if (typeof mostrarToast==='function') mostrarToast('Serviço adicionado!','sucesso');
  }
 
- cancelarEdicaoServicoVitrine();
+ fecharFormServico();
  renderServicosVitrineAdmin();
  if (typeof salvarNoBanco==='function') await salvarNoBanco();
 }
