@@ -233,8 +233,6 @@ function salvarEstadoProfissaoAtual() {
  if (!usuarioAtualId) return;
 
  const prof = dadosOficina.profissao || 'pintor';
- document.body.classList.toggle('prof-mecanico', prof === 'mecanico');
- if (prof !== 'mecanico' && document.getElementById('aba-revisoes').style.display === 'block') mostrarAba('dashboard');
  localStorage.setItem(`materiais_${prof}_${usuarioAtualId}`, JSON.stringify(materiais));
 }
 
@@ -329,6 +327,8 @@ function filtrarCategoria(cat){
 
 function configurarResumoPorProfissao() {
  const prof = dadosOficina.profissao || 'pintor';
+ document.body.classList.toggle('prof-mecanico', prof === 'mecanico');
+ if (prof !== 'mecanico' && document.getElementById('aba-revisoes').style.display === 'block') mostrarAba('dashboard');
 
  const inModelo = document.getElementById('veiculoModelo');
  const inPlaca = document.getElementById('veiculoPlaca');
