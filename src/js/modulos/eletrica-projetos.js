@@ -29,7 +29,7 @@ function eleTextoNuvem() { return eleNuvemOk ? 'Salvo na nuvem e neste aparelho.
 function eleUsar(proj) {
  ele = proj; ele.comodos = ele.comodos || []; ele.precos = ele.precos || {}; ele.fotos = ele.fotos || [];
  eleSoCirc = -1; eleSoSala = -1; elePan = [0, 0];
- eleBanco.atual = proj.id; eleAtivo = 0; eleSel = null; eleMoverQd = false; eleMoverComodo = -1;
+ eleBanco.atual = proj.id; eleAtivo = 0; eleSel = null; eleSala2D = -1; eleInterior = false; eleSoSala = -1; eleMoverQd = false; eleMoverComodo = -1;
 }
 async function abrirEletrica() {
  const dono = usuarioAtualId;
@@ -84,7 +84,7 @@ function eleAvisos() {
   if (molhado.length && c.tipo !== 'luz') av.push(c.nome + ': passa por ' + molhado.map(function(r) { return r.nome; }).join(', ') + '. Confira a proteção com DR.');
   if (!eleCalc(c).res) av.push(c.nome + ': sobrecarregado para a tabela. Divida o circuito.');
   if (c.tipo === 'especifico' && c.pontos.length > 1) av.push(c.nome + ': chuveiro ou aparelho específico deve ter circuito só dele.');
-  const luzes = c.pontos.filter(function(p) { return eleAltura(c, p) === ele.pe; }).length;
+  const luzes = c.pontos.filter(function(p) { return eleTipoDe(c, p) === 'luz'; }).length;
   if (luzes && luzes < c.pontos.length) av.push(c.nome + ': mistura luz e tomada no mesmo circuito.');
  });
  return av;
@@ -110,8 +110,8 @@ function eleMateriais() {
    soma('Disjuntor ' + k.res.dj + ' A ' + k.polos + ' (un)', 1);
   }
   c.pontos.forEach(function(p) {
-   const luz = eleAltura(c, p) === ele.pe;
-   soma(luz ? 'Ponto de luz (un)' : 'Tomada / interruptor (un)', 1);
+   const t = eleTipoDe(c, p), luz = t === 'luz';
+   soma(t === 'poste' ? 'Poste (un)' : luz ? 'Ponto de luz (un)' : 'Tomada / interruptor (un)', 1);
    soma('Caixa (un)', luz ? 1 : 2);
   });
  });

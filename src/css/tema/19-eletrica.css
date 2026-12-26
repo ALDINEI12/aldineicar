@@ -36,3 +36,4 @@ body :is(#aba-eletrica,#aba-combustivel) button.el-pri{background:var(--brand);b
 :is(#aba-eletrica,#aba-combustivel) .el-fotos{display:flex;flex-wrap:wrap;gap:8px}
 body :is(#aba-eletrica,#aba-combustivel) .el-fotos button{width:72px;height:72px;padding:0;margin:0;border:0;overflow:hidden;border-radius:8px}
 :is(#aba-eletrica,#aba-combustivel) .el-fotos img{width:100%;height:100%;object-fit:cover}
+#ele3d polyline,#ele3d .el-piso,#ele3d > text{pointer-events:none}
