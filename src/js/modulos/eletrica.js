@@ -52,7 +52,7 @@ function eleCalc(c) {
 
 function eleMapa() {
  const L = ele.larg, C = ele.comp, z = ele.comodos[eleSala2D], r = (z ? Math.max(z.l, z.c) : Math.max(L, C)) / 45;
- let s = '<svg id="eleSvg" viewBox="' + (z ? [z.x - r * 2, z.y - r * 2, z.l + r * 4, z.c + r * 4] : [-r * 1.8, -r * 1.8, L + r * 3.6, C + r * 3.6]).join(' ') + '" onclick="eleToque(event)" role="img" aria-label="Planta com os circuitos">';
+ let s = '<svg id="eleSvg" viewBox="' + (z ? [z.x - r * 2, z.y - r * 2, z.l + r * 4, z.c + r * 4] : [-r * 1.8, -r * 1.8, L + r * 3.6, C + r * 3.6]).join(' ') + '" onclick="eleToque(event)" onpointerdown="eleArrasta(event)" class="arrumando-' + eleArrumando + '" role="img" aria-label="Planta com os circuitos">';
  if (ele.fundo) s += '<image href="' + lojaEsc(ele.fundo) + '" x="0" y="0" width="' + L + '" height="' + C + '" preserveAspectRatio="none" opacity=".55"/>';
  for (let x = 1; x < L; x++) s += '<line class="el-grade" x1="' + x + '" y1="0" x2="' + x + '" y2="' + C + '"/>';
  for (let y = 1; y < C; y++) s += '<line class="el-grade" x1="0" y1="' + y + '" x2="' + L + '" y2="' + y + '"/>';
@@ -77,7 +77,7 @@ function eleComodosCard() {
   const pts = ele.circ.reduce(function(t, c) { return t + c.pontos.filter(function(p) { return p.x >= r.x && p.x <= r.x + r.l && p.y >= r.y && p.y <= r.y + r.c; }).length; }, 0);
   const n = function(k, t) { return '<label>' + t + '<input type="number" min="1" step="0.5" value="' + r[k] + '" onchange="eleComodoCampo(' + i + ',\'' + k + '\',this.value)"></label>'; };
   return '<div class="el-item"><div class="el-3"><label>Nome<input value="' + lojaEsc(r.nome) + '" onchange="eleComodoCampo(' + i + ',\'nome\',this.value)"></label>' + n('l', 'Largura (m)') + n('c', 'Compr. (m)') + '</div>'
-   + '<small>' + pts + ' ponto(s) neste cômodo</small><div class="el-chips"><button type="button" class="el-btn" onclick="elePosicionar(' + i + ')">Posicionar</button><button type="button" class="el-btn" onclick="eleTirarComodo(' + i + ')">Remover</button></div></div>';
+   + '<small>' + pts + ' ponto(s) neste cômodo</small><div class="el-chips"><button type="button" class="el-btn" onclick="eleTirarComodo(' + i + ')">Remover</button></div></div>';
  }).join('') + '<button type="button" class="el-btn" onclick="eleAddComodo()">＋ Cômodo</button></div>';
 }
 
@@ -295,6 +295,7 @@ function eleDesenhar() {
   + '<p class="el-dica">' + (eleMoverComodo >= 0 ? 'Toque onde fica o canto superior esquerdo do cômodo.' : eleMoverQd ? 'Toque na planta para colocar o quadro.' : c ? 'Toque na planta para marcar os pontos, na ordem em que o fio passa.' : 'Toque em ＋ Circuito para começar.') + '</p>'
   + '<label>Próximo ponto<select onchange="eleTipoPonto=this.value">' + Object.keys(ELE_PONTOS).map(function(k) { return '<option value="' + k + '"' + (k === eleTipoPonto ? ' selected' : '') + '>' + ELE_PONTOS[k][0] + '</option>'; }).join('') + '</select></label>'
   + (ele.comodos.length ? '<div class="el-chips">' + [{ nome: 'Planta toda' }].concat(ele.comodos).map(function(k, i) { return '<button type="button" class="el-btn' + (i - 1 === eleSala2D ? ' on' : '') + '" onclick="eleAbrirSala(' + (i - 1) + ')">' + lojaEsc(k.nome) + '</button>'; }).join('') + '</div>' : '')
+  + eleProntosHtml() + (eleArrumando ? '<p class="el-dica">Arraste o cômodo com o dedo. Ele encosta sozinho no vizinho. Toque em ✔ Pronto para voltar a marcar pontos.</p>' : '')
   + eleMapa()
   + '<div class="el-chips"><button type="button" class="el-btn" onclick="eleMoverQuadro()">Mover quadro</button><button type="button" class="el-btn" onclick="eleDesfazer()">Desfazer ponto</button></div></div>'
   + eleComodosCard()
@@ -323,6 +324,7 @@ function eleDesenhar() {
 
 function eleMudou() { eleSel = null; eleSalvar(); eleDesenhar(); }
 function eleToque(ev) {
+ if (eleArrumando) return;
  const svg = document.getElementById('eleSvg'), pt = svg.createSVGPoint();
  pt.x = ev.clientX; pt.y = ev.clientY;
  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
@@ -355,7 +357,57 @@ function eleEnviar() {
  window.open('https://wa.me/?text=' + encodeURIComponent('Lista elétrica (estimativa, conferir antes de comprar)\n\n' + linhas.join('\n')), '_blank');
 }
 
-function eleAbrirSala(i) { eleSala2D = i; eleMoverQd = false; eleMoverComodo = -1; eleDesenhar(); }
+const ELE_PRONTOS = [['Sala', 4, 4], ['Quarto', 3, 3], ['Cozinha', 3, 3], ['Banheiro', 2, 1.5], ['Área de serviço', 2, 2], ['Garagem', 3, 5]];
+let eleArrumando = false;
+function eleArrumar() { eleArrumando = !eleArrumando; eleSala2D = -1; eleMoverQd = false; eleDesenhar(); }
+function eleAddPronto(k) {
+ const [nome, l, c] = ELE_PRONTOS[k], iguais = ele.comodos.filter(function(r) { return r.nome.indexOf(nome) === 0; }).length;
+ /* primeiro lugar livre, de cima para baixo e da esquerda para a direita */
+ const largura = Math.max(ele.larg, l);
+ let x = 0, y = 0;
+ const ocupado = function() { return ele.comodos.some(function(r) { return x < r.x + r.l && x + l > r.x && y < r.y + r.c && y + c > r.y; }); };
+ while (ocupado()) { x += 0.5; if (x + l > largura) { x = 0; y += 0.5; } }
+ ele.comodos.push({ nome: iguais ? nome + ' ' + (iguais + 1) : nome, x: x, y: y, l: l, c: c });
+ eleSala2D = -1; eleArrumando = true; eleAjustarPlanta(); eleMudou();
+}
+function eleProntosHtml() {
+ return '<div class="el-chips">' + ELE_PRONTOS.map(function(k, i) { return '<button type="button" class="el-btn" onclick="eleAddPronto(' + i + ')">＋ ' + k[0] + '</button>'; }).join('')
+  + (ele.comodos.length ? '<button type="button" class="el-btn' + (eleArrumando ? ' el-pri' : '') + '" onclick="eleArrumar()">' + (eleArrumando ? '✔ Pronto' : '✥ Arrastar cômodos') + '</button>' : '') + '</div>';
+}
+/* encosta na borda vizinha quando chega perto */
+function eleIma(v, tam, bordas) {
+ let melhor = Math.round(v * 2) / 2, dist = 0.45;
+ bordas.forEach(function(b) { [b, b - tam].forEach(function(alvo) { if (Math.abs(alvo - v) < dist) { dist = Math.abs(alvo - v); melhor = alvo; } }); });
+ return Math.max(0, melhor);
+}
+function eleArrasta(ev) {
+ if (!eleArrumando) return;
+ const svg = document.getElementById('eleSvg'), matriz = svg.getScreenCTM().inverse();
+ const ponto = function(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(matriz); };
+ const ini = ponto(ev);
+ let r = null;
+ ele.comodos.forEach(function(k) { if (eleDentro(ini, k)) r = k; });
+ if (!r) return;
+ ev.preventDefault();
+ const x0 = r.x, y0 = r.y, outros = ele.comodos.filter(function(k) { return k !== r; });
+ /* os pontos (e o quadro) que estão dentro vão junto */
+ const junto = [ele.qd].concat(...ele.circ.map(function(c) { return c.pontos; })).filter(function(p) { return eleDentro(p, r); }).map(function(p) { return { p: p, x: p.x, y: p.y }; });
+ const mover = function(e) {
+  const q = ponto(e);
+  r.x = eleIma(Math.min(ele.larg, x0 + q.x - ini.x), r.l, [0].concat(...outros.map(function(k) { return [k.x, k.x + k.l]; })));
+  r.y = eleIma(Math.min(ele.comp, y0 + q.y - ini.y), r.c, [0].concat(...outros.map(function(k) { return [k.y, k.y + k.c]; })));
+  junto.forEach(function(j) { j.p.x = j.x + r.x - x0; j.p.y = j.y + r.y - y0; });
+  const novo = document.createElement('div'); novo.innerHTML = eleMapa();
+  const atual = document.getElementById('eleSvg'); atual.innerHTML = novo.firstChild.innerHTML;
+ };
+ const soltar = function() {
+  window.removeEventListener('pointermove', mover); window.removeEventListener('pointerup', soltar); window.removeEventListener('pointercancel', soltar);
+  eleAjustarPlanta(); eleMudou();
+ };
+ window.addEventListener('pointermove', mover); window.addEventListener('pointerup', soltar); window.addEventListener('pointercancel', soltar);
+}
+
+function eleAbrirSala(i) { eleArrumando = false;  eleSala2D = i; eleMoverQd = false; eleMoverComodo = -1; eleDesenhar(); }
 function eleNav() {
  const k = ele.comodos[eleSoSala];
  if (!k) return '<small>Toque no piso de um cômodo para aproximar.</small>';

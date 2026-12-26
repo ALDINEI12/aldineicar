@@ -29,7 +29,7 @@ function eleTextoNuvem() { return eleNuvemOk ? 'Salvo na nuvem e neste aparelho.
 function eleUsar(proj) {
  ele = proj; ele.comodos = ele.comodos || []; ele.precos = ele.precos || {}; ele.fotos = ele.fotos || [];
  eleSoCirc = -1; eleSoSala = -1; elePan = [0, 0];
- eleBanco.atual = proj.id; eleAtivo = 0; eleSel = null; eleSala2D = -1; eleInterior = false; eleSoSala = -1; eleMoverQd = false; eleMoverComodo = -1;
+ eleBanco.atual = proj.id; eleAtivo = 0; eleSel = null; eleSala2D = -1; eleArrumando = false; eleInterior = false; eleSoSala = -1; eleMoverQd = false; eleMoverComodo = -1;
 }
 async function abrirEletrica() {
  const dono = usuarioAtualId;
