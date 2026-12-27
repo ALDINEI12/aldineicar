@@ -90,7 +90,7 @@ function motorCriar() {
   G[k].userData.ex = motorLista()[k][4];
   if (num && !(motorInterno && /[234]$/.test(k))) { const b = new THREE.Box3().setFromObject(G[k]), m = motorNumero(num); b.getCenter(m.position); m.position.y = b.max.y + .12; G[k].add(m); }
   cena.add(G[k]); });
- motor3 = { r: r, cena: cena, G: G, cam: new THREE.PerspectiveCamera(38, 1, .1, 60), giro: motorInterno ? 1.15 : 1.5708, alto: motorInterno ? 1.25 : .62, dist: motorInterno ? (motorExplodir ? 15 : 8) : 5.6 };
+ motor3 = { r: r, cena: cena, G: G, cam: new THREE.PerspectiveCamera(38, 1, .1, 60), giro: motorInterno ? 1.15 : 1.5708, alto: motorInterno ? 1.25 : .62, dist: motorInterno ? (motorExplodir ? 18 : 9) : 5.6 };
  const c = r.domElement; let ini = null, andou = false;
  c.onpointerdown = function(e) { c.setPointerCapture(e.pointerId); ini = [e.clientX, e.clientY, e.clientX, e.clientY]; andou = false; };
  c.onpointermove = function(e) {
@@ -130,12 +130,13 @@ function motorArrumar() {
 function motorParado() {
  if (!motorInterno) return;
  Object.keys(motor3.G).forEach(function(k) {
-  const g = motor3.G[k], vidro = motorRodando && /^i_(bloco|cabecote)/.test(k);
+  const g = motor3.G[k], vidro = !!motorFluxo || motorRodando && /^i_(bloco|cabecote)/.test(k);
   g.quaternion.identity(); if (motorRodando) { g.position.set(0, 0, 0); g.visible = MOTOR_NUCLEO.test(k); }
-  g.traverse(function(m) { if (m.isSprite) m.visible = !motorRodando && motorExplodir; else if (m.material) { m.material.transparent = vidro; m.material.opacity = vidro ? .16 : 1; m.material.depthWrite = !vidro; } });
+  g.traverse(function(m) { if (m.isSprite) m.visible = !motorRodando && !motorFluxo && motorExplodir; else if (m.material) { m.material.transparent = vidro; m.material.opacity = vidro ? .16 : 1; m.material.depthWrite = !vidro; } });
  });
 }
 function motorQuadro(agora) {
+ if (motorInterno) motorFluir(agora || 0);
  const c = motor3.r.domElement;
  if (!c.isConnected || !c.clientWidth) { motor3.rodando = false; return; }
  const w = c.parentNode.clientWidth, h = Math.round(Math.min(window.innerHeight * .65, w * .85));
@@ -146,12 +147,12 @@ function motorQuadro(agora) {
  motor3.r.render(motor3.cena, motor3.cam); requestAnimationFrame(motorQuadro);
 }
 function motorTirar(k, fora) { motorRodando = false; car.motor = car.motor || {}; if (fora) car.motor[k] = 1; else delete car.motor[k]; carSalvar(); motorDesenhar(); }
-function motorZoom(f) { motor3.dist = Math.min(22, Math.max(2.5, motor3.dist * f)); }
+function motorZoom(f) { motor3.dist = Math.min(30, Math.max(2.5, motor3.dist * f)); }
 function motorDesenhar() {
  const bt = function(a, t) { return '<button type="button" class="el-btn" onclick="' + a + '">' + t + '</button>'; };
  const fora = Object.keys(motorLista()).filter(motorFora), p = motorLista()[motorSel];
  document.getElementById('carConteudo').innerHTML = '<div class="page-head"><div class="page-head-text"><h2>' + (motorInterno ? 'Motor por dentro' : 'Cofre do motor') + '</h2></div>' + bt(motorInterno ? 'motorVista(false)' : 'motorVista(true)', motorInterno ? 'Ver o cofre' : 'Motor por dentro') + bt('carModo=\'carro\';carDesenhar()', 'Ver o carro') + '</div>'
-  + '<div class="el-grid"><div><div class="el-card"><div class="el-chips">' + (motorInterno ? bt('motorRodando=false;motorExplodir=!motorExplodir;motor3.dist=motorExplodir?15:8;motorDesenhar()', motorExplodir ? 'Montado' : 'Explodido') : '') + (motorInterno ? bt('motorLigar()', motorRodando ? '■ Parar motor' : '▶ Ligar motor') : '') + (motorRodando && motorInterno ? '<label>Velocidade<input type="range" min="0.1" max="3" step="0.1" value="' + motorVel + '" oninput="motorVel=Number(this.value)"></label>' : '') + (motorInterno ? bt('motorRodando=false;motorSoCorreia=!motorSoCorreia;motorDesenhar()', motorSoCorreia ? 'Ver motor todo' : 'Só a correia dentada') : '') + bt('motorZoom(.8)', '＋') + bt('motorZoom(1.25)', '−') + bt('car.motor={};carSalvar();motorDesenhar()', 'Recolocar tudo') + '</div><div id="motorBox">Carregando 3D…</div>'
+  + '<div class="el-grid"><div><div class="el-card"><div class="el-chips">' + (motorInterno ? bt('motorRodando=false;motorFluxo=\'\';motorExplodir=!motorExplodir;motor3.dist=motorExplodir?18:9;motorDesenhar()', motorExplodir ? 'Montado' : 'Explodido') : '') + (motorInterno ? '<label>Mostrar o caminho<select onchange="motorVerFluxo(this.value)"><option value="">Nenhum</option>' + Object.keys(MOTOR_FLUXOS).map(function(k) { return '<option value="' + k + '"' + (k === motorFluxo ? ' selected' : '') + '>' + MOTOR_FLUXOS[k][0] + '</option>'; }).join('') + '</select></label>' : '') + (motorInterno ? bt('motorLigar()', motorRodando ? '■ Parar motor' : '▶ Ligar motor') : '') + (motorRodando && motorInterno ? '<label>Velocidade<input type="range" min="0.1" max="3" step="0.1" value="' + motorVel + '" oninput="motorVel=Number(this.value)"></label>' : '') + (motorInterno ? bt('motorRodando=false;motorSoCorreia=!motorSoCorreia;motorDesenhar()', motorSoCorreia ? 'Ver motor todo' : 'Só a correia dentada') : '') + bt('motorZoom(.8)', '＋') + bt('motorZoom(1.25)', '−') + bt('car.motor={};carSalvar();motorDesenhar()', 'Recolocar tudo') + '</div><div id="motorBox">Carregando 3D…</div>'
   + '<p class="el-dica">Arraste para girar. Toque numa peça.</p>' + (motorInterno ? '<p><b id="motorTempos"></b></p><small>Celta 2010 · 1.0 VHCE Flexpower · 999 cm³ · 4 cilindros · 8 válvulas · ordem de ignição 1-3-4-2</small>' : '') + (p ? '<div class="el-painel"><b>' + p[0] + '</b><p>' + (motorInterno ? MOTOR_FUNCAO[motorSel] || MOTOR_FUNCAO[motorSel.replace(/\d$/, '')] || '' : '') + '</p><div class="el-chips">' + (motorFora(motorSel) ? bt('motorTirar(motorSel,0)', 'Recolocar') : bt('motorTirar(motorSel,1)', 'Retirar')) + '</div></div>' : '')
   + '<small>Esquema ilustrativo: confira a posição e os parafusos no veículo.</small></div></div><div><div class="el-card"><h3>Peças (' + fora.length + ' fora)</h3>'
   + Object.keys(motorLista()).map(function(k) { return '<div class="el-item"><label><input type="checkbox"' + (motorFora(k) ? ' checked' : '') + ' onchange="motorSel=\'' + k + '\';motorTirar(\'' + k + '\',this.checked)"> ' + (motorInterno ? (motorLista()[k][3] ? motorLista()[k][3] + ' · ' : '') : MOTOR_NUM.indexOf(k) >= 0 ? (MOTOR_NUM.indexOf(k) + 1) + '. ' : '') + motorLista()[k][0] + '</label></div>'; }).join('')
@@ -220,13 +221,13 @@ const MOTOR_FUNCAO = { i_tampa: 'Fecha o comando e segura o óleo no cabeçote.'
 
 /* ===== funcionamento: virabrequim, pistões, bielas, comando e válvulas em sincronia ===== */
 let motorRodando = false, motorAng = 0, motorVel = 1, motorUltimo = 0;
-const MOTOR_NUCLEO = /^i_(bloco|cabecote|pistao|aneis|biela|bbiela|capa|vira|comando|vadm|vesc|vela|volante|polia|d_eng|d_correia|d_tensor)/;
+const MOTOR_NUCLEO = /^i_(disco|plato|tuchos|bloco|cabecote|pistao|aneis|biela|bbiela|capa|vira|comando|vadm|vesc|vela|volante|polia|d_eng|d_correia|d_tensor)/;
 function motorAnimar(agora) {
  const G = motor3.G;
  motorAng = (motorAng + Math.min(.05, (agora - motorUltimo) / 1000 || 0) * 3 * motorVel) % (4 * Math.PI); motorUltimo = agora;
  const t = motorAng, eixoX = new THREE.Vector3(1, 0, 0);
  const girar = function(g, ang, cy) { const c = new THREE.Vector3(0, cy, 0); g.quaternion.setFromAxisAngle(eixoX, ang); g.position.copy(c).sub(c.applyQuaternion(g.quaternion)); };
- ['i_vira', 'i_volante', 'i_polia', 'i_d_eng_vira'].forEach(function(k) { girar(G[k], t, 0); });
+ ['i_vira', 'i_volante', 'i_polia', 'i_d_eng_vira', 'i_disco', 'i_plato'].forEach(function(k) { girar(G[k], t, 0); });
  ['i_comando', 'i_d_eng_comando'].forEach(function(k) { girar(G[k], t / 2, 1.68 - (k === 'i_comando' ? 0 : .16)); });
  const texto = [];
  MOTOR_CIL.forEach(function(x, i) {
@@ -247,6 +248,56 @@ function motorLigar() {
  if (motorRodando) { motorExplodir = false; motorSoCorreia = false; motorSel = null; car.motor = {}; motor3.dist = 7; motor3.giro = 1.3; motor3.alto = 1.4; }
  motorDesenhar();
 }
+
+/* ===== Embreagem, câmbio, acessórios, sensores e vedações ===== */
+function pecasExtras(P) {
+ const C = '#d9dce0', D = '#9aa1a9', K = '#3f454d', X = [0, 0, Math.PI / 2], Z = [Math.PI / 2, 0, 0], L = [0, Math.PI / 2, 0];
+ const cx = function(cor, x, y, z, l, h, p) { return ['c', cor, x, y, z, [l, h, p]]; };
+ const cl = function(cor, x, y, z, r, h, g) { return ['y', cor, x, y, z, [r, h], g]; };
+ const an = function(cor, x, y, z, r, t, g) { return ['o', cor, x, y, z, [r, t], g]; };
+ const tb = function(cor, pts, r) { return ['t', cor, pts, r]; };
+ const n = function(q, f) { return Array.from({ length: q }, function(_, i) { return f(i); }); };
+ const peca = function(k, nome, parafusos, formas, ex, funcao) { P[k] = [nome, parafusos, formas, '', ex]; MOTOR_FUNCAO[k] = funcao; };
+ peca('i_disco', 'Disco de embreagem', 0, [cl('#8a6d4f', 1.82, 0, 0, .46, .05, X), cl(D, 1.82, 0, 0, .14, .12, X)].concat(n(6, function(i) { return cl(K, 1.85, Math.sin(i * 1.047) * .22, Math.cos(i * 1.047) * .22, .045, .05, X); })), [1.9, -1.0, 0], 'Liga e desliga o motor do câmbio.');
+ peca('i_plato', 'Platô de embreagem', 6, [an(D, 1.94, 0, 0, .47, .06, L), an(K, 1.98, 0, 0, .18, .025, L)].concat(n(12, function(i) { const a = i * .524; return ['c', C, 1.99, Math.sin(a) * .31, Math.cos(a) * .31, [.03, .26, .04], [Math.PI / 2 - a, 0, 0]]; })), [2.6, -1.0, 0], 'Pressiona o disco contra o volante.');
+ peca('i_rolamento', 'Rolamento de embreagem', 0, [cl(C, 2.14, 0, 0, .13, .12, X)], [3.2, -1.0, 0], 'Empurra o platô quando se pisa no pedal.');
+ peca('i_cambio', 'Caixa de câmbio F17', 9, [cl(C, 2.3, 0, 0, .66, .22, X), cl(D, 2.65, -.05, 0, .48, .5, X), cl(C, 3.0, -.1, 0, .34, .25, X), cx(D, 2.65, .45, 0, .45, .18, .4), cl(K, 2.6, -.35, .45, .12, .2, Z)].concat(n(8, function(i) { return cl(K, 2.2, Math.sin(i * .785) * .58, Math.cos(i * .785) * .58, .03, .08, X); })), [4.2, -.4, 0], 'Multiplica o torque e envia às rodas.');
+ peca('i_correia_acess', 'Correia de acessórios', 0, [tb('#23262b', [[-1.9, .34, -.05], [-1.9, .95, .55], [-1.9, .92, .95], [-1.9, .45, .98], [-1.9, -.1, 1.15], [-1.9, -.5, .95], [-1.9, -.34, .1], [-1.9, 0, -.34], [-1.9, .34, -.05]], .03)], [-4.3, .2, .6], 'Move o alternador e o compressor.');
+ peca('i_compressor', 'Compressor do ar-condicionado (se houver)', 4, [cl(D, -1.3, -.25, .85, .24, .6, X), cl(K, -1.75, -.25, .85, .2, .12, X)], [-.8, -1.2, 2.6], 'Comprime o gás do ar-condicionado.');
+ peca('i_catalisador', 'Catalisador', 3, [cl('#b9bec5', 0, -.25, .95, .24, .75), tb('#a8876f', [[0, .25, .75], [0, .15, .95]], .09), tb(D, [[0, -.6, .95], [0, -.9, 1.0], [.8, -1.0, 1.0]], .09)], [0, -1.6, 2.8], 'Reduz os gases poluentes.');
+ peca('i_sonda', 'Sonda lambda', 0, [cl(K, .28, .1, .98, .05, .2, X), tb('#111111', [[.38, .1, .98], [.7, .4, .9], [.9, 1.2, .7]], .015)], [1.0, -1.2, 3.2], 'Mede o oxigênio do escape para corrigir a mistura.');
+ peca('i_sensor_temp', 'Sensor de temperatura', 0, [cl('#c8a25a', 1.42, 1.68, -.28, .05, .16, X)], [2.2, 1.2, -1.0], 'Informa a temperatura do motor.');
+ peca('i_sensor_det', 'Sensor de detonação', 1, [cl(K, .0, .9, -.44, .08, .07, Z)], [0, .3, -3.0], 'Detecta batida de pino.');
+ peca('i_sensor_map', 'Sensor de pressão da admissão (MAP)', 1, [cx(K, -.5, 1.75, -1.0, .18, .13, .14)], [-.5, 1.6, -3.0], 'Mede a pressão do ar na admissão.');
+ peca('i_parafcab', 'Parafusos do cabeçote', 10, n(10, function(i) { return cl(K, -1.15 + (i % 5) * .575, 1.45, i < 5 ? -.22 : .22, .028, .65); }), [0, 3.5, 0], 'Fixam o cabeçote ao bloco.');
+ peca('i_tuchos', 'Tuchos hidráulicos', 0, [].concat.apply([], MOTOR_CIL.map(function(x) { return [-.1, .1].map(function(d) { return cl(D, x + d, 1.6, -.13, .045, .14); }); })), [0, 2.5, -1.2], 'Mantêm a folga das válvulas automaticamente.');
+ peca('i_junta_adm', 'Junta da admissão', 0, MOTOR_CIL.map(function(x) { return an('#c4785a', x, 1.5, -.38, .1, .018); }), [0, .5, -1.5], 'Veda entre coletor e cabeçote.');
+ peca('i_junta_esc', 'Junta do escape', 0, MOTOR_CIL.map(function(x) { return an('#c4785a', x, 1.45, .38, .095, .018); }), [0, -.2, 1.3], 'Veda a saída dos gases.');
+ peca('i_junta_carter', 'Junta do cárter', 0, [cx('#c4785a', 0, -.49, -.36, 2.55, .025, .05), cx('#c4785a', 0, -.49, .36, 2.55, .025, .05), cx('#c4785a', -1.26, -.49, 0, .05, .025, .75), cx('#c4785a', 1.26, -.49, 0, .05, .025, .75)], [0, -2.55, 0], 'Veda o cárter.');
+ peca('i_bujao', 'Bujão do cárter', 0, [cl('#c8a25a', 1.2, -.78, 0, .06, .12, X)], [1.0, -3.2, 0], 'Por onde se escoa o óleo.');
+ peca('i_vareta', 'Vareta de óleo', 0, [tb(D, [[.75, -.5, -.3], [.8, .8, -.55], [.85, 1.75, -.55]], .022), an('#57c4ee', .85, 1.82, -.55, .06, .018)], [.5, .6, -3.2], 'Mostra o nível do óleo.');
+ peca('i_ret_diant', 'Retentor dianteiro', 0, [an(K, -1.31, 0, 0, .13, .04, L)], [-.7, 0, 0], 'Veda a frente do virabrequim.');
+ peca('i_mangueiras', 'Mangueiras de arrefecimento', 4, [tb(K, [[1.8, 1.2, -.2], [1.9, .4, -.5], [1.6, .1, -1.0]], .07), tb(K, [[-1.45, .72, -.2], [-1.8, .9, -.7], [-1.6, 1.3, -1.1]], .07)], [0, .9, -3.6], 'Levam o líquido ao radiador e de volta.');
+}
+
+/* ===== caminhos do óleo, da água e do ar (bolinhas em movimento) ===== */
+let motorFluxo = '';
+const MOTOR_FLUXOS = { oleo: ['Óleo', '#d99a00', [[[-.2, -.7, 0], [-1.33, -.1, -.28], [-.55, .3, -.62], [-.5, .3, -.3], [-1.2, 0, 0], [1.2, 0, 0]], [[-.55, .3, -.5], [-1.0, 1.0, -.3], [-1.0, 1.68, 0], [1.1, 1.68, 0], [1.2, .6, .2], [.6, -.65, .1]]]], agua: ['Água', '#1d8fe0', [[[-1.6, 1.3, -1.1], [-1.3, .72, -.2], [-1.1, .9, .3], [1.1, .9, .3], [1.2, 1.45, 0], [1.38, 1.5, -.12], [1.8, 1.2, -.2], [1.6, .1, -1.0]]]], ar: ['Ar e gases', '#e8532f', MOTOR_CIL.map(function(x) { return [[1.3, 1.58, -.98], [x * .8, 1.6, -.95], [x, 1.8, -.62], [x, 1.45, -.2], [x, 1.1, 0], [x, 1.45, .3], [x, 1.3, .62], [0, .45, .72], [0, -.6, .95], [.8, -1.0, 1.0]]; })] };
+let motorBolas = null;
+function motorFluir(agora) {
+ if (!motorBolas || motorBolas.nome !== motorFluxo) {
+  if (motorBolas) motor3.cena.remove(motorBolas.g);
+  const g = new THREE.Group(), f = MOTOR_FLUXOS[motorFluxo], lista = [];
+  (f ? f[2] : []).forEach(function(pts) {
+   const c = new THREE.CatmullRomCurve3(pts.map(function(p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
+   g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(100)), new THREE.LineBasicMaterial({ color: f[1], depthTest: false })));
+   for (let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.045, 10, 8), new THREE.MeshBasicMaterial({ color: f[1], depthTest: false })); g.add(b); lista.push({ b: b, c: c, t: i / 14 }); }
+  });
+  motor3.cena.add(g); motorBolas = { nome: motorFluxo, g: g, lista: lista };
+ }
+ motorBolas.lista.forEach(function(x) { x.b.position.copy(x.c.getPointAt((x.t + agora * .00012) % 1)); });
+}
+function motorVerFluxo(v) { motorFluxo = v; if (v) { motorExplodir = false; motorSoCorreia = false; car.motor = {}; motor3.dist = 8.5; } motorDesenhar(); }
 
 /* ===== Motor por dentro (vista explodida). Números iguais aos do desenho do catálogo ===== */
 /* chave: [nome, parafusos, formas, número, deslocamento explodido] */
@@ -281,6 +332,7 @@ const INTERNO_PECAS = (function() {
  P.i_polia = ['Polia do virabrequim', 1, [y(D, -1.72, 0, 0, .3, .14, eixoX), y(C, -1.78, 0, 0, .15, .08, eixoX), y(K, -1.86, 0, 0, .06, .1, eixoX)].concat(n(3, function(i) { return o(K, -1.7 + i * .05, 0, 0, .34, .016, perfil); })), '23', [-3.6, 0, 0]];
  correiaDentada(P);
  pecasCompletas(P);
+ pecasExtras(P);
  return P;
 })();
 let motorSoCorreia = false;
