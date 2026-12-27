@@ -55,3 +55,4 @@ body:not(.prof-carro) .only-carro{display:none!important}
 #carSvg text{pointer-events:none}
 #carSvg circle{pointer-events:none}
 #aba-carro svg text{fill:#111827}
+#carBox canvas{display:block;border-radius:12px;touch-action:none;cursor:grab}

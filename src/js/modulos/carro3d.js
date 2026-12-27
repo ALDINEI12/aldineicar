@@ -1,6 +1,6 @@
 /* ===== Carro 3D: desmontagem, suporte, amassados e parafusos (salvo neste aparelho) ===== */
 let carBanco = null, car = null, carSel = null, carGiro = 35, carInc = 0.45, carZoom = 1, carMarcar = false, carFaces = [];
-function carNovoDado(nome) { return { nome: nome, cor: '#c8102e', est: {}, paraf: {}, am: [] }; }
+function carNovoDado(nome) { return { nome: nome, cor: '#b9bdc2', est: {}, paraf: {}, am: [] }; }
 function carSalvar() { try { localStorage.setItem('carro3d_' + usuarioAtualId, JSON.stringify(carBanco)); } catch (e) { mostrarToast('Não foi possível salvar neste aparelho.'); } }
 function abrirCarro3D() {
  try { carBanco = JSON.parse(localStorage.getItem('carro3d_' + usuarioAtualId)); } catch (e) { carBanco = null; }
@@ -17,153 +17,145 @@ const CAR_PECAS = { /* nome, parafusos, tipo de abertura */
  lte: ['Lanterna traseira esquerda', 3], ltd: ['Lanterna traseira direita', 3], rete: ['Retrovisor esquerdo', 3], retd: ['Retrovisor direito', 3],
  rde: ['Roda dianteira esquerda', 5], rdd: ['Roda dianteira direita', 5], rte: ['Roda traseira esquerda', 5], rtd: ['Roda traseira direita', 5]
 };
-let carGeo = null, carRaioX = false;
-function carGeometria() {
- if (carGeo) return carGeo;
- const G = [], face = function(k, q, tipo) { G.push({ k: k, q: q, tipo: tipo || '' }); };
- /* seções da carroceria: x, meia largura, linha de cintura, topo, meia largura do topo */
- const chave = [[0, .7, .78, .8, .55], [.2, .86, .9, .94, .66], [1.35, .93, 1.05, 1.1, .74], [2.05, .94, 1.08, 1.68, .66], [3.4, .94, 1.1, 1.7, .66], [4.1, .91, 1.12, 1.62, .64], [4.45, .82, 1.05, 1.1, .62]];
- const xs = [0, .08, .2, .45, .55, .7, .85, 1, 1.15, 1.25, 1.35, 1.6, 1.85, 2.05, 2.42, 2.75, 3.05, 3.2, 3.35, 3.5, 3.65, 3.8, 3.95, 4.1, 4.25, 4.45];
- const secao = function(x) {
-  let i = 0; while (i < chave.length - 2 && x > chave[i + 1][0]) i++;
-  const a = chave[i], b = chave[i + 1], t = (x - a[0]) / (b[0] - a[0]), v = [1, 2, 3, 4].map(function(j) { return a[j] + (b[j] - a[j]) * t; });
-  let zb = .32; [.85, 3.65].forEach(function(c) { const d = Math.abs(x - c); if (d < .45) zb = Math.max(zb, .36 + Math.sqrt(.45 * .45 - d * d)); });
-  const w = v[0], zc = v[1], zt = v[2], wt = v[3], meio = Math.max(zb + .03, .68);
-  return [[w * .96, zb], [w, meio], [w * .98, Math.max(meio + .03, (meio + zc) / 2 + .08)], [w * .95, zc], [(w * .95 + wt) / 2 + .02, (zc + zt) / 2], [wt, zt], [wt * .55, zt + .05], [0, zt + .07]];
+let carRaioX = true, carGrande = false, car3 = null;
+function carTres(pronto) {
+ const falhou = function() { mostrarToast('Não foi possível carregar o 3D.'); };
+ const dados = function() {
+  if (carDados) return pronto();
+  fetch('/celta.bin').then(function(r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b) { carDados = b; pronto(); }).catch(falhou);
  };
- for (let i = 0; i < xs.length - 1; i++) {
-  const x1 = xs[i], x2 = xs[i + 1], m = (x1 + x2) / 2, A = secao(x1), B = secao(x2);
-  [-1, 1].forEach(function(s) {
-   const E = s < 0, lado = function(e, d) { return E ? e : d; };
-   for (let j = 0; j < 7; j++) {
-    let k, tipo = '';
-    if (m < .2) k = j === 2 ? lado('fde', 'fdd') : 'pcd';
-    else if (j >= 5) { k = m < 1.35 ? 'capo' : m < 2.05 ? 'pbr' : m < 4.1 ? 'teto' : 'vtr'; if (k === 'pbr' || k === 'vtr') tipo = 'vidro'; }
-    else if (m < 1.35) k = lado('ple', 'pld');
-    else if (m < 3.2) { k = m < 2.42 ? lado('pde', 'pdd') : lado('pte', 'ptd'); if (j >= 3 && m > 1.6) tipo = 'vidro'; }
-    else if (m < 4.1) { k = lado('lte2', 'ltd2'); if (j >= 3 && m < 3.95) tipo = 'vidro'; }
-    else k = j < 2 ? 'pct' : j < 4 ? lado('lte', 'ltd') : 'tampa';
-    if (k[0] === 'f') tipo = 'farol'; if (k === 'lte' || k === 'ltd') tipo = 'lanterna';
-    face(k, [[x1, s * A[j][0], A[j][1]], [x2, s * B[j][0], B[j][1]], [x2, s * B[j + 1][0], B[j + 1][1]], [x1, s * A[j + 1][0], A[j + 1][1]]], tipo);
-   }
-  });
- }
- /* frente e traseira fechadas em faixas */
- [[0, 'pcd', 'grade'], [4.45, 'pct', 'tampa']].forEach(function(f) {
-  const A = secao(f[0]);
-  for (let j = 0; j < 7; j++) { const k = j >= 1 && j < 5 ? f[2] : j < 1 ? f[1] : f[0] ? 'tampa' : 'capo';
-   face(k, [[f[0], -A[j][0], A[j][1]], [f[0], A[j][0], A[j][1]], [f[0], A[j + 1][0], A[j + 1][1]], [f[0], -A[j + 1][0], A[j + 1][1]]], k === 'grade' ? 'grade' : ''); }
+ if (window.THREE) return dados();
+ const s = document.createElement('script'); s.src = '/three.min.js'; s.onload = dados; s.onerror = falhou; document.head.appendChild(s);
+}
+/* modelo do Celta: arquivo com as peças separadas (modelo de Dean3D, conversão Motors Garage) */
+let carDados = null;
+function carModelo() {
+ const G = {};
+ Object.keys(CAR_PECAS).concat('fixo').forEach(function(k) { G[k] = new THREE.Group(); G[k].userData.k = k === 'fixo' ? '' : k; });
+ const n = new DataView(carDados).getUint32(0, true), base = 4 + n;
+ JSON.parse(new TextDecoder().decode(new Uint8Array(carDados, 4, n))).forEach(function(h) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(carDados, base + h.p, h.n * 3), function(v) { return v / 8000; }), 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(carDados, base + h.q, h.n * 3), 3, true));
+  geo.setIndex(new THREE.BufferAttribute(new Uint32Array(carDados, base + h.t, h.i), 1));
+  const m = new THREE.Mesh(geo); m.userData.tipo = h.s; G[h.k].add(m);
  });
- const caixa = function(k, b, tipo) {
-  const c = []; [b[4], b[5]].forEach(function(z) { c.push([b[0], b[2], z], [b[1], b[2], z], [b[1], b[3], z], [b[0], b[3], z]); });
-  [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [2, 3, 7, 6], [1, 2, 6, 5], [3, 0, 4, 7]].forEach(function(l) { face(k, l.map(function(i) { return c[i]; }), tipo); });
- };
- caixa('rete', [1.45, 1.62, -1.14, -.95, 1.05, 1.22]); caixa('retd', [1.45, 1.62, .95, 1.14, 1.05, 1.22]);
- caixa('', [.3, 4.3, -.72, .72, .32, .4], 'int'); caixa('', [.45, 1.15, -.42, .42, .45, .82], 'motor');
- [[1.9, -.4], [1.9, .4], [2.9, -.4], [2.9, .4]].forEach(function(p) { caixa('', [p[0], p[0] + .45, p[1] - .24, p[1] + .24, .42, .68], 'banco'); caixa('', [p[0] + .36, p[0] + .5, p[1] - .24, p[1] + .24, .68, 1.25], 'banco'); });
- [['rde', .85, -1], ['rdd', .85, 1], ['rte', 3.65, -1], ['rtd', 3.65, 1]].forEach(function(r) {
-  for (let i = 0; i < 16; i++) {
-   const p = function(raio, y, n) { const t = n * Math.PI / 8; return [r[1] + raio * Math.cos(t), r[2] * y, .39 + raio * Math.sin(t)]; };
-   face(r[0], [p(.39, .76, i), p(.39, .98, i), p(.39, .98, i + 1), p(.39, .76, i + 1)], 'pneu');
-   face(r[0], [p(.39, .98, i), p(.25, .99, i), p(.25, .99, i + 1), p(.39, .98, i + 1)], 'pneu');
-   face(r[0], [p(.25, .99, i), p(.07, 1, i), p(.07, 1, i + 1), p(.25, .99, i + 1)], i % 3 ? 'aro' : 'pneu');
-  }
+ /* pneus e rodas: o arquivo do jogo não traz, então são colocados no cubo de cada eixo */
+ ['rde', 'rdd', 'rte', 'rtd'].forEach(function(k) {
+  const cubo = G[k].children.find(function(m) { return m.userData.tipo === 21; });
+  if (!cubo) return;
+  cubo.geometry.computeBoundingBox(); const c = cubo.geometry.boundingBox.getCenter(new THREE.Vector3());
+  c.z = Math.sign(c.z) * .72; c.y -= .05;
+  [[new THREE.TorusGeometry(.2, .085, 16, 40), 14, 0], [new THREE.TorusGeometry(.14, .022, 8, 36), 16, .06], [new THREE.CylinderGeometry(.045, .045, .05, 16).rotateX(Math.PI / 2), 16, .06]].concat([0, 1, 2, 3, 4].map(function(i) {
+   return [new THREE.BoxGeometry(.125, .035, .02).translate(.075, 0, 0).rotateZ(i * Math.PI * .4), 16, .055];
+  })).forEach(function(r) { const m = new THREE.Mesh(r[0]); m.position.copy(c); m.position.z += Math.sign(c.z) * r[2]; m.userData.tipo = r[1]; G[k].add(m); });
  });
- return (carGeo = G);
+ Object.keys(CAR_PECAS).forEach(function(k) { if (!G[k].children.length) { delete CAR_PECAS[k]; delete G[k]; } });
+ return G;
 }
 
-/* aberturas e suporte */
-function carTransformacoes() {
- const T = {}, G = carGeometria(); let cx = 0, linha = 0, fundo = 0;
+/* material de cada parte, pelo número do material no arquivo */
+const CAR_MAT = { 0: 'pintura', 1: '#2b2f36', 2: 'luz', 3: 'pintura', 4: '#1d2025', 5: '#3a3f47', 6: '#777d86', 7: '#c9ced6', 9: '#22262c', 10: '#30343b', 11: '#1a1c20', 12: '#24272d', 13: '#40444b', 14: '#15161a', 15: '#17181b', 16: '#c9ced6', 17: '#24272d', 18: '#b8bec7', 19: '#777d86', 21: '#555a62', 22: '#dddddd', 23: 'vidro' };
+function carMateriais() {
+ Object.keys(car3.G).forEach(function(k) {
+  const sel = k === carSel;
+  car3.G[k].children.forEach(function(o) {
+   if (!o.isMesh) return;
+   const c = CAR_MAT[o.userData.tipo] || '#555a62'; o.material.dispose();
+   if (carRaioX) o.material = new THREE.MeshBasicMaterial({ color: sel ? '#ffffff' : c === 'pintura' || c === 'vidro' ? '#ff9a3c' : '#ff4a1f', wireframe: true, transparent: true, opacity: sel ? .5 : .09, blending: THREE.AdditiveBlending, depthWrite: false });
+   else o.material = new THREE.MeshStandardMaterial({ color: c === 'pintura' ? car.cor : c === 'vidro' ? '#8fd0f0' : c === 'luz' ? (k[0] === 'l' ? '#c01515' : '#e8eef5') : c, metalness: .45, roughness: .32, side: THREE.DoubleSide, transparent: c === 'vidro', opacity: c === 'vidro' ? .3 : 1, depthWrite: c !== 'vidro', emissive: sel ? '#665200' : '#000000' });
+  });
+ });
+}
+
+/* define para onde cada peça vai: fechada, aberta ou no suporte */
+function carDestinos() {
+ let cx = -2.6, cz = 1.8, fundo = 0;
  Object.keys(CAR_PECAS).forEach(function(k) {
-  const e = carEstado(k), tipo = CAR_PECAS[k][2];
+  const g = car3.G[k], e = carEstado(k), tipo = CAR_PECAS[k][2], alvo = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
   if (e === 1 && tipo) {
-   const esq = k === 'pde' || k === 'pte', ang = tipo === 'porta' ? (esq ? -1 : 1) * 1 : tipo === 'capo' ? .9 : 1.1;
-   const hx = k[1] === 'd' ? 1.35 : 2.42, hy = esq ? -.93 : .93;
-   T[k] = function(v) {
-    const c = Math.cos(ang), s = Math.sin(ang);
-    if (tipo === 'porta') { const x = v[0] - hx, y = v[1] - hy; return [hx + x * c - y * s, hy + x * s + y * c, v[2]]; }
-    const ex = tipo === 'capo' ? 1.35 : 4.1, ez = tipo === 'capo' ? 1.12 : 1.65, x = v[0] - ex, z = v[2] - ez, sn = tipo === 'capo' ? s : -s;
-    return [ex + x * c - z * sn, v[1], ez + x * sn + z * c];
-   };
+   const cx0 = car3.caixas[k], lado = Math.sign(cx0.min.z + cx0.max.z) || 1;
+   const pivo = tipo === 'porta' ? new THREE.Vector3(cx0.min.x, 0, lado * .78) : new THREE.Vector3(tipo === 'capo' ? cx0.max.x : cx0.min.x, cx0.max.y, 0);
+   alvo.q.setFromAxisAngle(new THREE.Vector3(0, tipo === 'porta' ? 1 : 0, tipo === 'porta' ? 0 : 1), tipo === 'porta' ? -lado : tipo === 'capo' ? -.9 : 1.15);
+   alvo.p.copy(pivo).sub(pivo.clone().applyQuaternion(alvo.q));
   }
   if (e === 2) {
-   const min = [99, 99, 99], max = [-99, -99, -99];
-   G.forEach(function(f) { if (f.k === k) f.q.forEach(function(v) { v.forEach(function(n, j) { min[j] = Math.min(min[j], n); max[j] = Math.max(max[j], n); }); }); });
-   const gira = max[1] - min[1] > max[0] - min[0], lx = gira ? max[1] - min[1] : max[0] - min[0], ly = gira ? max[0] - min[0] : max[1] - min[1];
-   if (cx + lx > 5) { cx = 0; linha += fundo + .3; fundo = 0; }
-   const px = cx, py = 1.8 + linha; cx += lx + .3; fundo = Math.max(fundo, ly);
-   T[k] = function(v) { return [px + (gira ? v[1] - min[1] : v[0] - min[0]), py + (gira ? v[0] - min[0] : v[1] - min[1]), v[2] - min[2] + .05]; };
+   const b = car3.caixas[k], t = b.getSize(new THREE.Vector3()), gira = t.z > t.x;
+   if (gira) alvo.q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
+   const n = b.clone().applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(alvo.q)), s = n.getSize(new THREE.Vector3());
+   if (cx + s.x > 3.2) { cx = -2.6; cz += fundo + .3; fundo = 0; }
+   alvo.p.set(cx - n.min.x, .05 - n.min.y, cz - n.min.z); cx += s.x + .3; fundo = Math.max(fundo, s.z);
   }
+  g.userData.alvo = alvo;
  });
- return { T: T, fim: 1.8 + linha + fundo };
 }
-
-function carSvg() {
- const a = carGiro * Math.PI / 180, s = Math.sqrt(1 - carInc * carInc), tr = carTransformacoes();
- const R = function(v) { const x = v[0] - 2.25, y = v[1]; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), v[2]]; };
- const cores = { vidro: '#9fd3ee', farol: '#fef3c7', lanterna: '#b91c1c', grade: '#111827', int: '#374151', motor: '#6b7280', banco: '#3f2a2a', pneu: '#111827', aro: '#d1d5db' };
- carFaces = carGeometria().map(function(f) {
-  const m = tr.T[f.k] ? f.q.map(tr.T[f.k]) : f.q, r = m.map(R);
-  const u = [0, 1, 2].map(function(j) { return r[2][j] - r[0][j]; }), w = [0, 1, 2].map(function(j) { return r[3][j] - r[1][j]; });
-  const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], L = Math.hypot(n[0], n[1], n[2]) || 1;
-  return { k: f.k, tipo: f.tipo, base: f.q, cor: cores[f.tipo] || car.cor, luz: .45 * (1 - Math.abs(n[2] * .8 + n[1] * .5 - n[0] * .2) / L),
-   d: r.reduce(function(t, v) { return t + v[1] * s + v[2] * carInc; }, 0) / 4, p: r.map(function(v) { return [v[0], v[1] * carInc - v[2] * s]; }) };
- }).sort(function(p, q) { return p.d - q.d; });
- const todos = [].concat(...carFaces.map(function(f) { return f.p; }));
- const lim = function(j, fn) { return fn.apply(null, todos.map(function(p) { return p[j]; })); };
- const x1 = lim(0, Math.min), x2 = lim(0, Math.max), y1 = lim(1, Math.min), y2 = lim(1, Math.max);
- const w = (x2 - x1 + .3) / carZoom, h = (y2 - y1 + .3) / carZoom;
- const pts = function(p) { return p.map(function(q) { return q[0].toFixed(3) + ',' + q[1].toFixed(3); }).join(' '); };
- const g = carFaces.map(function(f, i) {
-  const sel = f.k && f.k === carSel;
-  const estilo = carRaioX ? 'fill="' + (sel ? '#facc15' : '#f97316') + '" fill-opacity="' + (sel ? .35 : .05) + '" stroke="' + (f.tipo === 'int' || f.tipo === 'banco' || f.tipo === 'motor' ? '#ef4444' : '#fbbf24') + '" stroke-width=".006"'
-   : 'fill="' + f.cor + '" stroke="' + (sel ? '#facc15' : f.cor) + '" stroke-width="' + (sel ? .018 : .006) + '"';
-  return '<polygon data-f="' + i + '" points="' + pts(f.p) + '" ' + estilo + '/>'
-   + (carRaioX ? '' : '<polygon points="' + pts(f.p) + '" fill="#000" opacity="' + Math.max(0, f.luz).toFixed(2) + '" pointer-events="none"/>')
-   + car.am.map(function(m, n) {
-    if (m.k !== f.k || f.base.map(String).join() !== m.face) return '';
-    const q = [0, 1].map(function(j) { return m.w.reduce(function(t, v, c) { return t + v * f.p[c][j]; }, 0); });
-    return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r=".07" fill="#facc15" stroke="#111827" stroke-width=".015"/><text x="' + q[0] + '" y="' + (q[1] + .035) + '" font-size=".09" text-anchor="middle">' + (n + 1) + '</text>';
-   }).join('');
- }).join('');
- return '<svg id="carSvg" style="background:' + (carRaioX ? '#000' : 'var(--bg-2)') + '" viewBox="' + [(x1 + x2 - w) / 2, (y1 + y2 - h) / 2, w, h].join(' ') + '" role="img" aria-label="Carro em 3D">' + g + '</svg>';
+function carMarcas() {
+ car3.marcas.forEach(function(s) { s.parent.remove(s); }); car3.marcas = [];
+ car.am.forEach(function(m, i) {
+  if (!m.pos) return;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  x.fillStyle = '#facc15'; x.beginPath(); x.arc(32, 32, 30, 0, 7); x.fill(); x.fillStyle = '#111'; x.font = 'bold 34px sans-serif'; x.textAlign = 'center'; x.fillText(i + 1, 32, 44);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  s.scale.set(.18, .18, 1); s.position.fromArray(m.pos); s.userData.marca = true; car3.G[m.k].add(s); car3.marcas.push(s);
+ });
 }
-function carAtualizar() { document.getElementById('carBox').innerHTML = carSvg(); }
-
-/* peso de cada canto no ponto tocado (face dividida em dois triângulos) */
-function carPesos(p, x, y) {
- for (const t of [[0, 1, 2], [0, 2, 3]]) {
-  const A = p[t[0]], B = p[t[1]], C = p[t[2]], d = (B[1] - C[1]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[1] - C[1]);
-  if (!d) continue;
-  const u = ((B[1] - C[1]) * (x - C[0]) + (C[0] - B[0]) * (y - C[1])) / d, v = ((C[1] - A[1]) * (x - C[0]) + (A[0] - C[0]) * (y - C[1])) / d;
-  if (u >= -0.01 && v >= -0.01 && u + v <= 1.01) { const w = [0, 0, 0, 0]; w[t[0]] = u; w[t[1]] = v; w[t[2]] = 1 - u - v; return w; }
- }
- return [0.25, 0.25, 0.25, 0.25];
+function carCriar() {
+ const r = new THREE.WebGLRenderer({ antialias: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+ const cena = new THREE.Scene(); cena.background = new THREE.Color('#070b14');
+ const sol = new THREE.DirectionalLight('#ffffff', .9); sol.position.set(-3, 6, 4);
+ cena.add(new THREE.HemisphereLight('#dbe7ff', '#20242e', .85), sol, new THREE.GridHelper(20, 40, '#1f3050', '#14203a'));
+ car3 = { raiz: new THREE.Group(), r: r, cena: cena, cam: new THREE.PerspectiveCamera(35, 1, .1, 100), G: carModelo(), caixas: {}, marcas: [], giro: 2.25, alto: 0.95, dist: 6.8 };
+ Object.keys(car3.G).forEach(function(k) { car3.caixas[k] = new THREE.Box3().setFromObject(car3.G[k]); car3.raiz.add(car3.G[k]); });
+ car3.raiz.position.y = .05; cena.add(car3.raiz);
+ carGestos(r.domElement);
 }
-function carArrasta(ev) {
- ev.preventDefault();
- const alvo = ev.target.dataset.f, x0 = ev.clientX, y0 = ev.clientY, g0 = carGiro, i0 = carInc;
- let andou = false;
- const mover = function(e) {
-  if (Math.hypot(e.clientX - x0, e.clientY - y0) > 6) andou = true;
-  if (andou) { carGiro = g0 + (e.clientX - x0) * 0.5; carInc = Math.min(0.98, Math.max(0.15, i0 + (e.clientY - y0) * 0.004)); carAtualizar(); }
+function carQuadro() {
+ const c = car3.r.domElement;
+ if (!c.isConnected || !c.clientWidth) { car3.rodando = false; return; }
+ const w = c.parentNode.clientWidth, h = Math.round(carGrande ? window.innerHeight * .65 : Math.min(window.innerHeight * .65, w * .85));
+ if (car3.w !== w || car3.h !== h) { car3.w = w; car3.h = h; car3.r.setSize(w, h); car3.cam.aspect = w / h; car3.cam.updateProjectionMatrix(); }
+ Object.keys(CAR_PECAS).forEach(function(k) { const g = car3.G[k], a = g.userData.alvo; g.position.lerp(a.p, .12); g.quaternion.slerp(a.q, .12); });
+ const d = car3.dist * Math.max(1, .9 * h / w), alvo = new THREE.Vector3(0, .6, Object.keys(car.paraf).length ? 1.2 : 0);
+ car3.cam.position.set(d * Math.sin(car3.alto) * Math.cos(car3.giro), d * Math.cos(car3.alto), d * Math.sin(car3.alto) * Math.sin(car3.giro)).add(alvo); car3.cam.lookAt(alvo);
+ car3.r.render(car3.cena, car3.cam); requestAnimationFrame(carQuadro);
+}
+function carZoom3(f) { car3.dist = Math.min(20, Math.max(3, car3.dist * f)); }
+function carGestos(c) {
+ const d = new Map(); let andou = false, ini;
+ c.addEventListener('wheel', function(e) { e.preventDefault(); carZoom3(e.deltaY > 0 ? 1.1 : .9); }, { passive: false });
+ c.onpointerdown = function(e) { c.setPointerCapture(e.pointerId); if (!d.size) { andou = false; ini = [e.clientX, e.clientY]; } d.set(e.pointerId, [e.clientX, e.clientY]); };
+ c.onpointermove = function(e) {
+  const a = d.get(e.pointerId); if (!a) return;
+  const dist = function() { const v = Array.from(d.values()); return Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); };
+  const antes = d.size > 1 ? dist() : 0; d.set(e.pointerId, [e.clientX, e.clientY]);
+  if (Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 8) andou = true;
+  if (antes) { andou = true; return carZoom3(antes / (dist() || 1)); }
+  if (andou) { car3.giro += (e.clientX - a[0]) * .008; car3.alto = Math.min(1.5, Math.max(.1, car3.alto - (e.clientY - a[1]) * .006)); }
  };
- const fim = function(e) {
-  window.removeEventListener('pointermove', mover); window.removeEventListener('pointerup', fim); window.removeEventListener('pointercancel', fim);
-  const f = carFaces[alvo];
-  if (andou || e.type !== 'pointerup' || !f || !f.k) return;
-  carSel = f.k;
-  if (carMarcar) {
-   const svg = document.getElementById('carSvg'), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-   const q = pt.matrixTransform(svg.getScreenCTM().inverse());
-   car.am.push({ k: f.k, face: f.base.map(String).join(), w: carPesos(f.p, q.x, q.y), nome: 'Amassado ' + (car.am.length + 1), g: 'Leve' });
-   carSalvar();
-  }
+ c.onpointercancel = function(e) { d.delete(e.pointerId); andou = true; };
+ c.onpointerup = function(e) {
+  d.delete(e.pointerId); if (andou || d.size) return;
+  const b = c.getBoundingClientRect(), raio = new THREE.Raycaster();
+  raio.setFromCamera(new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), car3.cam);
+  const hit = raio.intersectObjects(Object.keys(CAR_PECAS).map(function(k) { return car3.G[k]; }), true).find(function(h) { return h.object.isMesh; });
+  if (!hit) return;
+  let g = hit.object; while (!g.userData.k) g = g.parent;
+  carSel = g.userData.k;
+  if (carMarcar) { car.am.push({ k: carSel, pos: g.worldToLocal(hit.point.clone()).toArray(), nome: 'Amassado ' + (car.am.length + 1), g: 'Leve' }); carSalvar(); }
   carDesenhar();
  };
- window.addEventListener('pointermove', mover); window.addEventListener('pointerup', fim); window.addEventListener('pointercancel', fim);
 }
+function carMontarCena() {
+ carTres(function() {
+  const box = document.getElementById('carBox'); if (!box) return;
+  try { if (!car3) carCriar(); } catch (e) { box.textContent = 'Este aparelho não conseguiu abrir o 3D.'; return; }
+  box.textContent = ''; box.appendChild(car3.r.domElement);
+  carMateriais(); carDestinos(); carMarcas();
+  if (!car3.rodando) { car3.rodando = true; requestAnimationFrame(carQuadro); }
+ });
+}
+function carExpandir() { carGrande = !carGrande; carDesenhar(); }
+
 function carPor(k, e) {
  car.est[k] = e;
  if (e === 2) { if (car.paraf[k] === undefined) car.paraf[k] = CAR_PECAS[k][1]; } else delete car.paraf[k];
@@ -185,8 +177,8 @@ function carDesenhar() {
  let h = '<div class="page-head"><div class="page-head-text"><h2>Carro 3D</h2></div>' + bt('carNovo()', '＋ Carro') + '</div>'
   + '<div class="el-grid"><div><div class="el-card"><div class="el-3"><label>Veículo<select onchange="carTrocar(this.value)">' + carBanco.lista.map(function(c, i) { return op(i, c.nome, carBanco.atual); }).join('') + '</select></label>'
   + '<label>Nome ou placa<input value="' + lojaEsc(car.nome) + '" onchange="carCampo(\'nome\',this.value)"></label><label>Cor<input type="color" value="' + car.cor + '" onchange="carCampo(\'cor\',this.value)"></label></div>'
-  + '<div class="el-chips">' + bt('carMarcar=!carMarcar;carDesenhar()', '📍 Marcar amassado', carMarcar) + bt('carZoom=Math.min(3,carZoom*1.25);carAtualizar()', '＋') + bt('carZoom=Math.max(0.6,carZoom/1.25);carAtualizar()', '−') + bt('carRaioX=!carRaioX;carDesenhar()', 'Raio-X (malha)', carRaioX) + bt('carDesmontar()', 'Desmontar tudo') + bt('carMontar()', 'Montar tudo') + '</div>'
-  + '<div id="carBox" onpointerdown="carArrasta(event)">' + carSvg() + '</div><p class="el-dica">' + (carMarcar ? 'Toque no local do amassado.' : 'Arraste para girar. Toque numa peça.') + '</p>'
+  + '<div class="el-chips">' + bt('carMarcar=!carMarcar;carDesenhar()', '📍 Marcar amassado', carMarcar) + bt('carZoom3(0.8)', '＋') + bt('carZoom3(1.25)', '−') + bt('carExpandir()', carGrande ? 'Fechar tela cheia' : 'Expandir') + bt('carRaioX=!carRaioX;carDesenhar()', 'Raio-X (malha)', carRaioX) + bt('carDesmontar()', 'Desmontar tudo') + bt('carMontar()', 'Montar tudo') + '</div>'
+  + '<div id="carBox">Carregando 3D…</div><small>Modelo do Celta: Dean3D · conversão Motors Garage</small><p class="el-dica">' + (carMarcar ? 'Toque no local do amassado.' : 'Arraste para girar. Toque numa peça.') + '</p>'
   + '<label>Peça<select onchange="carSel=this.value;carDesenhar()">' + op('', 'Escolha', carSel || '') + Object.keys(CAR_PECAS).map(function(k) { return op(k, CAR_PECAS[k][0], carSel); }).join('') + '</select></label>'
   + (p && p[1] ? '<div class="el-chips">' + (p[2] ? bt('carPor(\'' + carSel + '\',1)', 'Abrir', carEstado(carSel) === 1) : '') + bt('carPor(\'' + carSel + '\',2)', 'Tirar e pôr no suporte', carEstado(carSel) === 2) + bt('carPor(\'' + carSel + '\',0)', p[2] ? 'Fechar / recolocar' : 'Recolocar') + '</div>' : '') + '</div></div><div>';
  const caixa = Object.keys(car.paraf);
@@ -197,4 +189,6 @@ function carDesenhar() {
   return '<div class="el-item"><label>' + (i + 1) + ' · ' + CAR_PECAS[m.k][0] + '<input value="' + lojaEsc(m.nome) + '" onchange="carAm(' + i + ',\'nome\',this.value)"></label><select onchange="carAm(' + i + ',\'g\',this.value)">' + ['Leve', 'Médio', 'Grave'].map(function(g) { return op(g, g, m.g); }).join('') + '</select>' + bt('carAmTirar(' + i + ')', 'Excluir') + '</div>';
  }).join('') || '<small>Nenhum marcado.</small>') + '</div></div></div>';
  document.getElementById('carConteudo').innerHTML = h;
+ if (carGrande) { const cd = document.getElementById('carBox').closest('.el-card'); cd.classList.add('el-cheia'); if (cd.showPopover) { cd.setAttribute('popover', 'manual'); cd.showPopover(); } }
+ carMontarCena();
 }
