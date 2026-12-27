@@ -21,7 +21,7 @@ let carRaioX = true, carGrande = false, car3 = null;
 function carTres(pronto) {
  const falhou = function() { mostrarToast('Não foi possível carregar o 3D.'); };
  const dados = function() {
-  if (carDados) return pronto();
+  if (carDados || carModo === 'motor') return pronto();
   fetch('/celta.bin').then(function(r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b) { carDados = b; pronto(); }).catch(falhou);
  };
  if (window.THREE) return dados();
@@ -171,10 +171,11 @@ function carTrocar(i) { carBanco.atual = Number(i); car = carBanco.lista[i]; car
 function carNovo() { carBanco.lista.push(carNovoDado('Carro ' + (carBanco.lista.length + 1))); carTrocar(carBanco.lista.length - 1); }
 
 function carDesenhar() {
+ if (carModo === 'motor') return motorDesenhar();
  const bt = function(a, t, on) { return '<button type="button" class="el-btn' + (on ? ' on' : '') + '" onclick="' + a + '">' + t + '</button>'; };
  const op = function(v, t, at) { return '<option value="' + v + '"' + (String(v) === String(at) ? ' selected' : '') + '>' + lojaEsc(t) + '</option>'; };
  const p = CAR_PECAS[carSel];
- let h = '<div class="page-head"><div class="page-head-text"><h2>Carro 3D</h2></div>' + bt('carNovo()', '＋ Carro') + '</div>'
+ let h = '<div class="page-head"><div class="page-head-text"><h2>Carro 3D</h2></div>' + bt('carModo=\'motor\';carDesenhar()', 'Cofre do motor') + bt('carNovo()', '＋ Carro') + '</div>'
   + '<div class="el-grid"><div><div class="el-card"><div class="el-3"><label>Veículo<select onchange="carTrocar(this.value)">' + carBanco.lista.map(function(c, i) { return op(i, c.nome, carBanco.atual); }).join('') + '</select></label>'
   + '<label>Nome ou placa<input value="' + lojaEsc(car.nome) + '" onchange="carCampo(\'nome\',this.value)"></label><label>Cor<input type="color" value="' + car.cor + '" onchange="carCampo(\'cor\',this.value)"></label></div>'
   + '<div class="el-chips">' + bt('carMarcar=!carMarcar;carDesenhar()', '📍 Marcar amassado', carMarcar) + bt('carZoom3(0.8)', '＋') + bt('carZoom3(1.25)', '−') + bt('carExpandir()', carGrande ? 'Fechar tela cheia' : 'Expandir') + bt('carRaioX=!carRaioX;carDesenhar()', 'Raio-X (malha)', carRaioX) + bt('carDesmontar()', 'Desmontar tudo') + bt('carMontar()', 'Montar tudo') + '</div>'
