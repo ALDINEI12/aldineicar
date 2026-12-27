@@ -110,7 +110,7 @@ function renderClientes() {
     }).join('');
   }).join('') : '<p class="mf-vazio">' + (busca ? 'Nenhum cliente encontrado.' : 'Nenhum cliente cadastrado.') + '</p>';
   const det = document.getElementById('cliDetalhe');
-  if (det) det.innerHTML = sel ? cliFicha(sel.cli, sel.i) : '';
+  if (det) det.innerHTML = sel ? cliFicha(sel.cli, sel.i) + '<button type="button" class="el-btn only-carro" onclick="abrirCarroCliente(' + sel.i + ')">🚗 Carro 3D deste cliente</button>' : '';
   const caixa = document.getElementById('cliCaixa');
   if (caixa) caixa.classList.toggle('com-sel', tocou);
 }

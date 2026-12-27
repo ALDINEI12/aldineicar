@@ -56,3 +56,5 @@ body:not(.prof-carro) .only-carro{display:none!important}
 #carSvg circle{pointer-events:none}
 #aba-carro svg text{fill:#111827}
 #carBox canvas,#motorBox canvas{display:block;border-radius:12px;touch-action:none;cursor:grab}
+.car-cor{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1px solid #0004}
+#aba-carro .el-item small{display:block}

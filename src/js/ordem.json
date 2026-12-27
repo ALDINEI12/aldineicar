@@ -22,7 +22,6 @@
  "modulos/eletrica.js",
  "modulos/eletrica-projetos.js",
   "modulos/carro3d.js",
-  "modulos/motor3d.js",
  "modulos/combustivel.js",
  "modulos/agenda.js",
  "modulos/notificacoes.js",
