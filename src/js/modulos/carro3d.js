@@ -1,5 +1,13 @@
 /* ===== Carro 3D: desmontagem, suporte, amassados e parafusos (salvo neste aparelho) ===== */
 let carBanco = null, car = null, carSel = null, carGiro = 35, carInc = 0.45, carZoom = 1, carMarcar = false, carFaces = [];
+/* modelos 3D: [nome, arquivo, crédito] */
+const CAR_MODELOS = {
+ celta: ['Chevrolet Celta 4 portas', 'celta.bin', 'Dean3D · conversão Motors Garage'],
+ uno: ['Fiat Uno (com escada)', 'carro_uno.bin', 'ClrModels (Sketchfab), CC BY 4.0, adaptado'],
+ palio: ['Fiat Palio ELX 2006', 'carro_palio.bin', 'zapkolenko07 (Sketchfab), CC BY 4.0, adaptado'],
+ onix: ['Chevrolet Onix 2024', 'carro_onix.bin', 'Doniyor 3D (Sketchfab), CC BY 4.0, adaptado']
+};
+const carArquivos = {}, carCenas = {};
 function carNovoDado(nome) { return { nome: nome, cor: '#b9bdc2', est: {}, paraf: {}, am: [] }; }
 function carSalvar() { try { localStorage.setItem('carro3d_' + usuarioAtualId, JSON.stringify(carBanco)); } catch (e) { mostrarToast('Não foi possível salvar neste aparelho.'); } }
 function abrirCarro3D() {
@@ -22,12 +30,14 @@ const CAR_PECAS = { /* nome, parafusos, tipo de abertura */
  lte: ['Lanterna traseira esquerda', 3], ltd: ['Lanterna traseira direita', 3], rete: ['Retrovisor esquerdo', 3], retd: ['Retrovisor direito', 3],
  fixo: ['Carroceria: teto e laterais', 0], rde: ['Roda dianteira esquerda', 5], rdd: ['Roda dianteira direita', 5], rte: ['Roda traseira esquerda', 5], rtd: ['Roda traseira direita', 5]
 };
+['grade', 'vtr', 'teto', 'lte2', 'ltd2', 'rete', 'retd'].forEach(function(k) { delete CAR_PECAS[k]; });
 let carRaioX = false, carGrande = false, car3 = null;
 function carTres(pronto) {
- const falhou = function() { mostrarToast('Não foi possível carregar o 3D.'); };
+ const falhou = function() { mostrarToast('Não foi possível carregar o 3D.'); }, id = car.modelo || 'celta';
  const dados = function() {
-  if (carDados) return pronto();
-  fetch('/celta.bin').then(function(r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b) { carDados = b; pronto(); }).catch(falhou);
+  const usar = function() { if ((car.modelo || 'celta') !== id) return; carDados = carArquivos[id]; car3 = carCenas[id] || null; pronto(); carCenas[id] = car3; };
+  if (carArquivos[id]) return usar();
+  fetch('/' + CAR_MODELOS[id][1]).then(function(r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b) { carArquivos[id] = b; usar(); }).catch(falhou);
  };
  if (window.THREE) return dados();
  const s = document.createElement('script'); s.src = '/three.min.js'; s.onload = dados; s.onerror = falhou; document.head.appendChild(s);
@@ -55,7 +65,7 @@ function carModelo() {
    return [new THREE.BoxGeometry(.125, .035, .02).translate(.075, 0, 0).rotateZ(i * Math.PI * .4), 16, .055];
   })).forEach(function(r) { const m = new THREE.Mesh(r[0]); m.position.copy(c); m.position.z += Math.sign(c.z) * r[2]; m.userData.tipo = r[1]; G[k].add(m); });
  });
- Object.keys(CAR_PECAS).forEach(function(k) { if (!G[k].children.length) { delete CAR_PECAS[k]; delete G[k]; } });
+ Object.keys(CAR_PECAS).forEach(function(k) {  });
  return G;
 }
 
@@ -67,7 +77,7 @@ function carMateriais() {
   const etapa = CAR_ETAPAS[(car.status || {})[k]];
   car3.G[k].children.forEach(function(o) {
    if (!o.isMesh) return;
-   const c = CAR_MAT[o.userData.tipo] || '#555a62'; o.material.dispose();
+   const c = String(o.userData.tipo)[0] === '#' ? o.userData.tipo : CAR_MAT[o.userData.tipo] || '#555a62'; o.material.dispose();
    if (carRaioX) o.material = new THREE.MeshBasicMaterial({ color: sel ? '#ffffff' : c === 'pintura' || c === 'vidro' ? '#ff9a3c' : '#ff4a1f', wireframe: true, transparent: true, opacity: sel ? .5 : .09, blending: THREE.AdditiveBlending, depthWrite: false });
    else o.material = new THREE.MeshStandardMaterial({ vertexColors: !!o.geometry.attributes.color, color: c === 'pintura' ? (etapa && etapa[1] || car.cor) : c === 'vidro' ? '#8fd0f0' : c === 'luz' ? (k[0] === 'l' ? '#c01515' : '#e8eef5') : c, metalness: c === 'pintura' && etapa && etapa[1] ? .05 : .45, roughness: c === 'pintura' && etapa && etapa[1] ? .85 : .32, side: THREE.DoubleSide, transparent: c === 'vidro', opacity: c === 'vidro' ? .3 : 1, depthWrite: c !== 'vidro', emissive: sel ? '#665200' : '#000000' });
   });
@@ -78,7 +88,7 @@ function carMateriais() {
 function carDestinos() {
  let cx = -2.6, cz = 1.8, fundo = 0;
  Object.keys(CAR_PECAS).forEach(function(k) {
-  const g = car3.G[k], e = carEstado(k), tipo = CAR_PECAS[k][2], alvo = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
+  const g = car3.G[k], e = car3.caixas[k].isEmpty() ? 0 : carEstado(k), tipo = CAR_PECAS[k][2], alvo = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
   if (e === 1 && tipo) {
    const cx0 = car3.caixas[k], lado = Math.sign(cx0.min.z + cx0.max.z) || 1;
    const pivo = tipo === 'porta' ? new THREE.Vector3(cx0.min.x, 0, lado * .78) : new THREE.Vector3(tipo === 'capo' ? cx0.max.x : cx0.min.x, cx0.max.y, 0);
@@ -235,7 +245,7 @@ function carPor(k, e) {
 }
 function carMontar() { abrirConfirmacao('Montar o carro inteiro? Os parafusos saem da caixa.', function() { car.est = {}; car.paraf = {}; carSalvar(); carDesenhar(); }); }
 function carDesmontar() { Object.keys(CAR_PECAS).forEach(function(k) { if (CAR_PECAS[k][1]) { car.est[k] = 2; if (car.paraf[k] === undefined) car.paraf[k] = CAR_PECAS[k][1]; } }); carSalvar(); carDesenhar(); }
-function carCampo(k, v) { car[k] = v; carSalvar(); carDesenhar(); }
+function carCampo(k, v) { if (k === 'modelo' && car.am.length && v !== car.modelo) car.am.forEach(function(m) { delete m.n; }); car[k] = v; carSalvar(); carDesenhar(); }
 function carParaf(k, v) { car.paraf[k] = Math.max(0, Number(v) || 0); carSalvar(); carDesenhar(); }
 function carAm(i, k, v) { car.am[i][k] = v; carSalvar(); if (k === 'g') carDesenhar(); }
 function carAmTirar(i) { car.am.splice(i, 1); carSalvar(); carDesenhar(); }
@@ -248,9 +258,10 @@ function carDesenhar() {
  const p = CAR_PECAS[carSel];
  let h = '<div class="page-head"><div class="page-head-text"><h2>Carro 3D</h2></div>' + bt('carNovo()', '＋ Carro') + '</div>'
   + '<div class="el-grid"><div><div class="el-card"><div class="el-3"><label>Veículo<select onchange="carTrocar(this.value)">' + carBanco.lista.map(function(c, i) { return op(i, c.nome, carBanco.atual); }).join('') + '</select></label>'
+  + '<label>Modelo do carro<select onchange="carCampo(\'modelo\',this.value)">' + Object.keys(CAR_MODELOS).map(function(k) { return op(k, CAR_MODELOS[k][0], car.modelo || 'celta'); }).join('') + '</select></label>'
   + '<label>Nome ou placa<input value="' + lojaEsc(car.nome) + '" onchange="carCampo(\'nome\',this.value)"></label><label>Cor<input type="color" value="' + car.cor + '" onchange="carCampo(\'cor\',this.value)"></label></div>'
   + '<div class="el-chips">' + bt('carMarcar=!carMarcar;carDesenhar()', '📍 Marcar amassado', carMarcar) + bt('carZoom3(0.8)', '＋') + bt('carZoom3(1.25)', '−') + bt('carExpandir()', carGrande ? 'Fechar tela cheia' : 'Expandir') + bt('carRaioX=!carRaioX;carDesenhar()', 'Raio-X (malha)', carRaioX) + bt('carDesmontar()', 'Desmontar tudo') + bt('carMontar()', 'Montar tudo') + '</div>'
-  + '<div id="carBox">Carregando 3D…</div><small>Modelo do Celta: Dean3D · conversão Motors Garage</small><p class="el-dica">' + (carMarcar ? 'Toque no local do amassado.' : 'Arraste para girar. Toque numa peça.') + '</p>'
+  + '<div id="carBox">Carregando 3D…</div><small>Modelo 3D: ' + CAR_MODELOS[car.modelo || 'celta'][2] + '</small><p class="el-dica">' + (carMarcar ? 'Toque no local do amassado.' : 'Arraste para girar. Toque numa peça.') + '</p>'
   + '<label>Peça<select onchange="carSel=this.value;carDesenhar()">' + op('', 'Escolha', carSel || '') + Object.keys(CAR_PECAS).map(function(k) { return op(k, CAR_PECAS[k][0], carSel); }).join('') + '</select></label>'
   + (p && p[1] ? '<div class="el-chips">' + (p[2] ? bt('carPor(\'' + carSel + '\',1)', 'Abrir', carEstado(carSel) === 1) : '') + bt('carPor(\'' + carSel + '\',2)', 'Tirar e pôr no suporte', carEstado(carSel) === 2) + bt('carPor(\'' + carSel + '\',0)', p[2] ? 'Fechar / recolocar' : 'Recolocar') + '</div>' : '') + (p ? '<label>Etapa da pintura<select onchange="carEtapa(\'' + carSel + '\',this.value)">' + op('', 'Sem preparo (como chegou)', (car.status || {})[carSel] || '') + Object.keys(CAR_ETAPAS).map(function(k) { return op(k, CAR_ETAPAS[k][0], (car.status || {})[carSel]); }).join('') + '</select></label>' : '') + '</div></div><div>';
  h += '<div class="el-card"><h3>Andamento da pintura</h3>' + Object.keys(CAR_ETAPAS).map(function(e) {
