@@ -1,0 +1,847 @@
+{
+  "build.mjs": {
+    "mtime": 1798395205.2349448,
+    "seen": 1798502072.6945722,
+    "ast_hash": "99de6db150967816c040e593eba97ba7",
+    "semantic_hash": "99de6db150967816c040e593eba97ba7"
+  },
+  "docs/funcoes-duplicadas-removidas.js": {
+    "mtime": 1798395203.4345427,
+    "seen": 1798502072.6945722,
+    "ast_hash": "2f1faaf07416a6634bb49844472cfaef",
+    "semantic_hash": "2f1faaf07416a6634bb49844472cfaef"
+  },
+  "docs/legado/auth.js": {
+    "mtime": 1798395203.4543102,
+    "seen": 1798502072.6945722,
+    "ast_hash": "6783dd36f6d386735b6e017322d6ec65",
+    "semantic_hash": "6783dd36f6d386735b6e017322d6ec65"
+  },
+  "package.json": {
+    "mtime": 1798395205.2419405,
+    "seen": 1798502072.6945722,
+    "ast_hash": "59a5a4d21719e32b892dcb6b0d2b3c53",
+    "semantic_hash": "59a5a4d21719e32b892dcb6b0d2b3c53"
+  },
+  "src/css/estilo/01-reset-e-estrutura.css": {
+    "mtime": 1798395204.1093173,
+    "seen": 1798502072.6945722,
+    "ast_hash": "da44fd02c4f0ba239c843e0360fd343c",
+    "semantic_hash": "da44fd02c4f0ba239c843e0360fd343c",
+    "ast_empty": true
+  },
+  "src/css/estilo/02-componentes-e-orcamento.css": {
+    "mtime": 1798395204.034975,
+    "seen": 1798502072.6945722,
+    "ast_hash": "5a148293980356b8321d69ed1eb397d9",
+    "semantic_hash": "5a148293980356b8321d69ed1eb397d9",
+    "ast_empty": true
+  },
+  "src/css/estilo/03-clientes-historico-e-agenda.css": {
+    "mtime": 1798395204.2152314,
+    "seen": 1798502072.6945722,
+    "ast_hash": "2561274bb3f257ec42ee1867b4ef0cc4",
+    "semantic_hash": "2561274bb3f257ec42ee1867b4ef0cc4",
+    "ast_empty": true
+  },
+  "src/css/estilo/04-modais-login-menu-e-fotos.css": {
+    "mtime": 1798395204.13206,
+    "seen": 1798502072.6945722,
+    "ast_hash": "bffdcc3cbd69529d6340bf3a50af30c7",
+    "semantic_hash": "bffdcc3cbd69529d6340bf3a50af30c7",
+    "ast_empty": true
+  },
+  "src/css/estilo/05-vitrine-publica.css": {
+    "mtime": 1798395204.1767008,
+    "seen": 1798502072.6945722,
+    "ast_hash": "22e0443961cfed20623cb9d5b167a05d",
+    "semantic_hash": "22e0443961cfed20623cb9d5b167a05d",
+    "ast_empty": true
+  },
+  "src/css/estilo/06-calendario-gastos-e-admin.css": {
+    "mtime": 1798395204.0464783,
+    "seen": 1798502072.6945722,
+    "ast_hash": "f68fd18bfa876f5db1f77fa0a8f2d5f0",
+    "semantic_hash": "f68fd18bfa876f5db1f77fa0a8f2d5f0",
+    "ast_empty": true
+  },
+  "src/css/estilo/07-dashboard-mobile.css": {
+    "mtime": 1798395204.0683725,
+    "seen": 1798502072.6945722,
+    "ast_hash": "2e32c036830c25ee558fb9c8c322d1e4",
+    "semantic_hash": "2e32c036830c25ee558fb9c8c322d1e4",
+    "ast_empty": true
+  },
+  "src/css/estilo/08-resumo-financeiro.css": {
+    "mtime": 1798395204.2440994,
+    "seen": 1798502072.6945722,
+    "ast_hash": "c4fbae0667d263f8e6ceb7c0df4021d8",
+    "semantic_hash": "c4fbae0667d263f8e6ceb7c0df4021d8",
+    "ast_empty": true
+  },
+  "src/css/estilo/09-desktop-menu-e-layout.css": {
+    "mtime": 1798395204.1905272,
+    "seen": 1798502072.6945722,
+    "ast_hash": "e1b752f671df3cb8decd2e83de482a49",
+    "semantic_hash": "e1b752f671df3cb8decd2e83de482a49",
+    "ast_empty": true
+  },
+  "src/css/estilo/10-escuro-variaveis.css": {
+    "mtime": 1798395204.056965,
+    "seen": 1798502072.6945722,
+    "ast_hash": "9ec7c77c72046b09cd90335c079e61cc",
+    "semantic_hash": "9ec7c77c72046b09cd90335c079e61cc",
+    "ast_empty": true
+  },
+  "src/css/estilo/11-escuro-base-e-titulos.css": {
+    "mtime": 1798395204.0895143,
+    "seen": 1798502072.6945722,
+    "ast_hash": "f10e3144f63d406759bc77617e046f2c",
+    "semantic_hash": "f10e3144f63d406759bc77617e046f2c",
+    "ast_empty": true
+  },
+  "src/css/estilo/12-escuro-cards-e-formularios.css": {
+    "mtime": 1798395204.1198063,
+    "seen": 1798502072.6945722,
+    "ast_hash": "2d1fd0ba5d1893a9673f6c4b9345b4ca",
+    "semantic_hash": "2d1fd0ba5d1893a9673f6c4b9345b4ca",
+    "ast_empty": true
+  },
+  "src/css/estilo/13-escuro-botoes.css": {
+    "mtime": 1798395204.202424,
+    "seen": 1798502072.6945722,
+    "ast_hash": "0222bb25077c680c549f3dd7f558c5ea",
+    "semantic_hash": "0222bb25077c680c549f3dd7f558c5ea",
+    "ast_empty": true
+  },
+  "src/css/estilo/14-escuro-materiais-e-resumo.css": {
+    "mtime": 1798395204.2546172,
+    "seen": 1798502072.6945722,
+    "ast_hash": "469fbe04dbf995eacdb7d497c86dd5d2",
+    "semantic_hash": "469fbe04dbf995eacdb7d497c86dd5d2",
+    "ast_empty": true
+  },
+  "src/css/estilo/15-escuro-agenda-e-vitrine.css": {
+    "mtime": 1798395204.2688065,
+    "seen": 1798502072.6945722,
+    "ast_hash": "f5e18e3d87aeb6e3ef885f727aac851d",
+    "semantic_hash": "f5e18e3d87aeb6e3ef885f727aac851d",
+    "ast_empty": true
+  },
+  "src/css/estilo/16-escuro-pastas-e-dashboard.css": {
+    "mtime": 1798395204.0804923,
+    "seen": 1798502072.6945722,
+    "ast_hash": "7e2823b45c1ed51739660b6b764446da",
+    "semantic_hash": "7e2823b45c1ed51739660b6b764446da",
+    "ast_empty": true
+  },
+  "src/css/estilo/17-escuro-modais-resumo-e-gastos.css": {
+    "mtime": 1798395204.1654613,
+    "seen": 1798502072.6945722,
+    "ast_hash": "987579bb903119c199236de8e2b8773b",
+    "semantic_hash": "987579bb903119c199236de8e2b8773b",
+    "ast_empty": true
+  },
+  "src/css/estilo/18-escuro-tons-suaves.css": {
+    "mtime": 1798395204.2903073,
+    "seen": 1798502072.6945722,
+    "ast_hash": "f22f41f4db428216e503736ce01694f5",
+    "semantic_hash": "f22f41f4db428216e503736ce01694f5",
+    "ast_empty": true
+  },
+  "src/css/estilo/19-novo-agendamento.css": {
+    "mtime": 1798395204.302724,
+    "seen": 1798502072.6945722,
+    "ast_hash": "d0974fc77024a3ae3ff0668e69475c60",
+    "semantic_hash": "d0974fc77024a3ae3ff0668e69475c60",
+    "ast_empty": true
+  },
+  "src/css/estilo/20-materiais.css": {
+    "mtime": 1798395204.2326689,
+    "seen": 1798502072.6945722,
+    "ast_hash": "4f80fb86eefbc8b01d6282b815c847e0",
+    "semantic_hash": "4f80fb86eefbc8b01d6282b815c847e0",
+    "ast_empty": true
+  },
+  "src/css/estilo/21-resumo-folha.css": {
+    "mtime": 1798395204.1431558,
+    "seen": 1798502072.6945722,
+    "ast_hash": "060679af63b0031a511de3dd8fbb6545",
+    "semantic_hash": "060679af63b0031a511de3dd8fbb6545",
+    "ast_empty": true
+  },
+  "src/css/estilo/22-editor-pdf.css": {
+    "mtime": 1798395204.1534536,
+    "seen": 1798502072.6945722,
+    "ast_hash": "8ef8a7b5194e2728178d86a84d3f9a5a",
+    "semantic_hash": "8ef8a7b5194e2728178d86a84d3f9a5a",
+    "ast_empty": true
+  },
+  "src/css/estilo/23-clientes-servicos.css": {
+    "mtime": 1798395204.2794588,
+    "seen": 1798502072.6945722,
+    "ast_hash": "088e1b197ca1489a4a9749b73ffefe56",
+    "semantic_hash": "088e1b197ca1489a4a9749b73ffefe56",
+    "ast_empty": true
+  },
+  "src/css/estilo/ordem.json": {
+    "mtime": 1798395204.099328,
+    "seen": 1798502072.6945722,
+    "ast_hash": "25f0dd1f9c293d0d2e774bd6726d6bb0",
+    "semantic_hash": "25f0dd1f9c293d0d2e774bd6726d6bb0",
+    "ast_empty": true
+  },
+  "src/css/tema/01-tokens.css": {
+    "mtime": 1798395204.5402124,
+    "seen": 1798502072.6945722,
+    "ast_hash": "b6c29b61a68c357fcd72e6dc5167ba12",
+    "semantic_hash": "b6c29b61a68c357fcd72e6dc5167ba12",
+    "ast_empty": true
+  },
+  "src/css/tema/02-base-e-tipografia.css": {
+    "mtime": 1798395204.336409,
+    "seen": 1798502072.6945722,
+    "ast_hash": "45638d5d39d4043c127f12c938cbe42b",
+    "semantic_hash": "45638d5d39d4043c127f12c938cbe42b",
+    "ast_empty": true
+  },
+  "src/css/tema/03-cabecalho.css": {
+    "mtime": 1798395204.5692334,
+    "seen": 1798502072.6945722,
+    "ast_hash": "e450f7aa00006108c5e5f619d69863a2",
+    "semantic_hash": "e450f7aa00006108c5e5f619d69863a2",
+    "ast_empty": true
+  },
+  "src/css/tema/04-menu-lateral.css": {
+    "mtime": 1798395204.5602195,
+    "seen": 1798502072.6945722,
+    "ast_hash": "0d617b3a9f044744069d114d26ba07aa",
+    "semantic_hash": "0d617b3a9f044744069d114d26ba07aa",
+    "ast_empty": true
+  },
+  "src/css/tema/05-barra-inferior.css": {
+    "mtime": 1798395204.4919853,
+    "seen": 1798502072.6945722,
+    "ast_hash": "351de133be9adf4990ac9f89a22c71bc",
+    "semantic_hash": "351de133be9adf4990ac9f89a22c71bc",
+    "ast_empty": true
+  },
+  "src/css/tema/06-botoes.css": {
+    "mtime": 1798395204.5035923,
+    "seen": 1798502072.6945722,
+    "ast_hash": "c35b30a2b0ba1d1e421718ae9e89efd6",
+    "semantic_hash": "c35b30a2b0ba1d1e421718ae9e89efd6",
+    "ast_empty": true
+  },
+  "src/css/tema/07-cartoes-e-tabelas.css": {
+    "mtime": 1798395204.3137307,
+    "seen": 1798502072.6945722,
+    "ast_hash": "522abc90cacc1ca23a31188eb45f7cee",
+    "semantic_hash": "522abc90cacc1ca23a31188eb45f7cee",
+    "ast_empty": true
+  },
+  "src/css/tema/08-formularios.css": {
+    "mtime": 1798395204.5170395,
+    "seen": 1798502072.6945722,
+    "ast_hash": "f2dc8f2156bf08b4c55918eeb8a61b45",
+    "semantic_hash": "f2dc8f2156bf08b4c55918eeb8a61b45",
+    "ast_empty": true
+  },
+  "src/css/tema/09-modais.css": {
+    "mtime": 1798395204.607778,
+    "seen": 1798502072.6945722,
+    "ast_hash": "60287fc4fea23de45ac10fb923df1995",
+    "semantic_hash": "60287fc4fea23de45ac10fb923df1995",
+    "ast_empty": true
+  },
+  "src/css/tema/10-login.css": {
+    "mtime": 1798395204.349408,
+    "seen": 1798502072.6945722,
+    "ast_hash": "2747cb0e852cb6b59f07afc273b3b549",
+    "semantic_hash": "2747cb0e852cb6b59f07afc273b3b549",
+    "ast_empty": true
+  },
+  "src/css/tema/11-vitrine-publica.css": {
+    "mtime": 1798395204.5512218,
+    "seen": 1798502072.6945722,
+    "ast_hash": "75ad3e9307ed4cf3cb24cd83eccf90f7",
+    "semantic_hash": "75ad3e9307ed4cf3cb24cd83eccf90f7",
+    "ast_empty": true
+  },
+  "src/css/tema/12-acabamento.css": {
+    "mtime": 1798395204.4814599,
+    "seen": 1798502072.6945722,
+    "ast_hash": "d6e1ac1b34b78fa70ec03652cde0b75a",
+    "semantic_hash": "d6e1ac1b34b78fa70ec03652cde0b75a",
+    "ast_empty": true
+  },
+  "src/css/tema/13-escuro-correcoes.css": {
+    "mtime": 1798395204.4498982,
+    "seen": 1798502072.6945722,
+    "ast_hash": "0ab6888d04f21cc89108cd88078e9594",
+    "semantic_hash": "0ab6888d04f21cc89108cd88078e9594",
+    "ast_empty": true
+  },
+  "src/css/tema/14-gastos.css": {
+    "mtime": 1798395204.5962665,
+    "seen": 1798502072.6945722,
+    "ast_hash": "a8ff7639ba90732d436e4d06239048c2",
+    "semantic_hash": "a8ff7639ba90732d436e4d06239048c2",
+    "ast_empty": true
+  },
+  "src/css/tema/15-config-oficina.css": {
+    "mtime": 1798395204.3694172,
+    "seen": 1798502072.6945722,
+    "ast_hash": "630e45e89ad262f7e87ff37b028a20a2",
+    "semantic_hash": "630e45e89ad262f7e87ff37b028a20a2",
+    "ast_empty": true
+  },
+  "src/css/tema/16-minha-loja.css": {
+    "mtime": 1798395204.325101,
+    "seen": 1798502072.6945722,
+    "ast_hash": "f86d3cc82fd59a0e2b67d158548fdde0",
+    "semantic_hash": "f86d3cc82fd59a0e2b67d158548fdde0",
+    "ast_empty": true
+  },
+  "src/css/tema/17-vendas.css": {
+    "mtime": 1798395204.5291872,
+    "seen": 1798502072.6945722,
+    "ast_hash": "bd0a0869fefdef7decc6d77d6b4058c3",
+    "semantic_hash": "bd0a0869fefdef7decc6d77d6b4058c3",
+    "ast_empty": true
+  },
+  "src/css/tema/18-revisoes-vitrine.css": {
+    "mtime": 1798395204.587746,
+    "seen": 1798502072.6945722,
+    "ast_hash": "2200474983eab62113fe1f7f2048935e",
+    "semantic_hash": "2200474983eab62113fe1f7f2048935e",
+    "ast_empty": true
+  },
+  "src/css/tema/19-eletrica.css": {
+    "mtime": 1798395204.3594067,
+    "seen": 1798502072.6945722,
+    "ast_hash": "cdb765ddb16bd0f333635f609aa32329",
+    "semantic_hash": "cdb765ddb16bd0f333635f609aa32329",
+    "ast_empty": true
+  },
+  "src/css/tema/20-combustivel.css": {
+    "mtime": 1798395204.577738,
+    "seen": 1798502072.6945722,
+    "ast_hash": "e0470f1d796cfd7842d93e740c7fbe54",
+    "semantic_hash": "e0470f1d796cfd7842d93e740c7fbe54",
+    "ast_empty": true
+  },
+  "src/css/tema/ordem.json": {
+    "mtime": 1798395204.4616427,
+    "seen": 1798502072.6945722,
+    "ast_hash": "a53b199c3720ee4ce0d6ee82932c1b54",
+    "semantic_hash": "a53b199c3720ee4ce0d6ee82932c1b54",
+    "ast_empty": true
+  },
+  "src/css/visual/01-tokens-app.css": {
+    "mtime": 1798395203.9489632,
+    "seen": 1798502072.6945722,
+    "ast_hash": "4e0e26325c0fa84923ec56ec7fc02a34",
+    "semantic_hash": "4e0e26325c0fa84923ec56ec7fc02a34",
+    "ast_empty": true
+  },
+  "src/css/visual/02-cabecalho-e-barra-inferior.css": {
+    "mtime": 1798395203.9694405,
+    "seen": 1798502072.6945722,
+    "ast_hash": "93e92c41fcd558e994040737edffec3e",
+    "semantic_hash": "93e92c41fcd558e994040737edffec3e",
+    "ast_empty": true
+  },
+  "src/css/visual/03-atalhos.css": {
+    "mtime": 1798395204.0104952,
+    "seen": 1798502072.6945722,
+    "ast_hash": "ceff9f0311d6f071090dcf31c8708e9b",
+    "semantic_hash": "ceff9f0311d6f071090dcf31c8708e9b",
+    "ast_empty": true
+  },
+  "src/css/visual/03-icones-e-atalhos.css": {
+    "mtime": 1798395203.9584262,
+    "seen": 1798502072.6945722,
+    "ast_hash": "e70c75f37eec14f93d797073212216d9",
+    "semantic_hash": "e70c75f37eec14f93d797073212216d9",
+    "ast_empty": true
+  },
+  "src/css/visual/04-proximo-atendimento.css": {
+    "mtime": 1798395203.9981208,
+    "seen": 1798502072.6945722,
+    "ast_hash": "1c1eb09778a1b46c82f22968aa73c380",
+    "semantic_hash": "1c1eb09778a1b46c82f22968aa73c380",
+    "ast_empty": true
+  },
+  "src/css/visual/05-agenda-calor.css": {
+    "mtime": 1798395204.022507,
+    "seen": 1798502072.6945722,
+    "ast_hash": "1ba42b8db969a4934575cf23156799a3",
+    "semantic_hash": "1ba42b8db969a4934575cf23156799a3",
+    "ast_empty": true
+  },
+  "src/css/visual/ordem.json": {
+    "mtime": 1798395203.9813514,
+    "seen": 1798502072.6945722,
+    "ast_hash": "25925e13d10f4d399e7de269a987f1d1",
+    "semantic_hash": "25925e13d10f4d399e7de269a987f1d1",
+    "ast_empty": true
+  },
+  "src/js/boot/00-vars-hoisted.js": {
+    "mtime": 1798395204.8533435,
+    "seen": 1798502072.6945722,
+    "ast_hash": "fdc503031fc1c30841adf86de38e50f1",
+    "semantic_hash": "fdc503031fc1c30841adf86de38e50f1"
+  },
+  "src/js/boot/00b-eventos.js": {
+    "mtime": 1798395204.7040048,
+    "seen": 1798502072.6955698,
+    "ast_hash": "680fbc8a5b38be3ec5c6b307673031a9",
+    "semantic_hash": "680fbc8a5b38be3ec5c6b307673031a9"
+  },
+  "src/js/boot/01-utilitarios.js": {
+    "mtime": 1798395204.8401704,
+    "seen": 1798502072.6955698,
+    "ast_hash": "28918fa2fa0d3fe41b56772d60fd064c",
+    "semantic_hash": "28918fa2fa0d3fe41b56772d60fd064c"
+  },
+  "src/js/boot/02-dados.js": {
+    "mtime": 1798395204.6614285,
+    "seen": 1798502072.6955698,
+    "ast_hash": "a9c16d7df6b768fc569696340240131b",
+    "semantic_hash": "a9c16d7df6b768fc569696340240131b"
+  },
+  "src/js/boot/03-cadastro.js": {
+    "mtime": 1798395204.8753617,
+    "seen": 1798502072.6955698,
+    "ast_hash": "89cb5f7669935ebdabfc8046f9042d21",
+    "semantic_hash": "89cb5f7669935ebdabfc8046f9042d21"
+  },
+  "src/js/boot/04-orcamento.js": {
+    "mtime": 1798395204.8683574,
+    "seen": 1798502072.6955698,
+    "ast_hash": "99c55e39ac3030491a86cb7692d7b11c",
+    "semantic_hash": "99c55e39ac3030491a86cb7692d7b11c"
+  },
+  "src/js/boot/05-utilitarios.js": {
+    "mtime": 1798395204.805151,
+    "seen": 1798502072.6955698,
+    "ast_hash": "96a1b82ccfb54334e4947523bcf787d7",
+    "semantic_hash": "96a1b82ccfb54334e4947523bcf787d7"
+  },
+  "src/js/boot/06-orcamento.js": {
+    "mtime": 1798395204.7422383,
+    "seen": 1798502072.6966631,
+    "ast_hash": "3cd243a2c62033f401fbd78e675f9a94",
+    "semantic_hash": "3cd243a2c62033f401fbd78e675f9a94"
+  },
+  "src/js/boot/07-vitrine.js": {
+    "mtime": 1798395204.6684425,
+    "seen": 1798502072.6966631,
+    "ast_hash": "a4a2480cc2412898f468be60023b4474",
+    "semantic_hash": "a4a2480cc2412898f468be60023b4474"
+  },
+  "src/js/boot/08-pix.js": {
+    "mtime": 1798395204.6974864,
+    "seen": 1798502072.6966631,
+    "ast_hash": "b647df7fa7b9e7414b6d6bb5519d8214",
+    "semantic_hash": "b647df7fa7b9e7414b6d6bb5519d8214"
+  },
+  "src/js/boot/09-loja.js": {
+    "mtime": 1798395204.7857087,
+    "seen": 1798502072.6966631,
+    "ast_hash": "7763eaf956408f9b118c6eda06cf93c5",
+    "semantic_hash": "7763eaf956408f9b118c6eda06cf93c5"
+  },
+  "src/js/boot/10-vendas.js": {
+    "mtime": 1798395204.6348796,
+    "seen": 1798502072.6966631,
+    "ast_hash": "efa46f9e9be1c21ac0ab5e1c3dd3d9bb",
+    "semantic_hash": "efa46f9e9be1c21ac0ab5e1c3dd3d9bb"
+  },
+  "src/js/boot/11-utilitarios.js": {
+    "mtime": 1798395204.8265486,
+    "seen": 1798502072.6966631,
+    "ast_hash": "7739dabf1cd4b79b56c4cc59a9e5fb01",
+    "semantic_hash": "7739dabf1cd4b79b56c4cc59a9e5fb01"
+  },
+  "src/js/boot/12-dashboard.js": {
+    "mtime": 1798395204.8857863,
+    "seen": 1798502072.6966631,
+    "ast_hash": "13904fe3c945a4ccbf1d2ad10d7d5493",
+    "semantic_hash": "13904fe3c945a4ccbf1d2ad10d7d5493"
+  },
+  "src/js/boot/13-agenda.js": {
+    "mtime": 1798395204.711006,
+    "seen": 1798502072.697666,
+    "ast_hash": "78f726334e3586efcae166eaa1154392",
+    "semantic_hash": "78f726334e3586efcae166eaa1154392"
+  },
+  "src/js/boot/14-vitrine.js": {
+    "mtime": 1798395204.7587607,
+    "seen": 1798502072.697666,
+    "ast_hash": "c807b9d1512ec894c83b499bf5e2b6c3",
+    "semantic_hash": "c807b9d1512ec894c83b499bf5e2b6c3"
+  },
+  "src/js/boot/15-agenda.js": {
+    "mtime": 1798395204.8479083,
+    "seen": 1798502072.697666,
+    "ast_hash": "29f7b34e2379c9bb3b913293002c71db",
+    "semantic_hash": "29f7b34e2379c9bb3b913293002c71db"
+  },
+  "src/js/boot/16-notificacoes.js": {
+    "mtime": 1798395204.7986553,
+    "seen": 1798502072.697666,
+    "ast_hash": "52703a32ecc97aa495fa813bfc9160b4",
+    "semantic_hash": "52703a32ecc97aa495fa813bfc9160b4"
+  },
+  "src/js/boot/17-loja.js": {
+    "mtime": 1798395204.772273,
+    "seen": 1798502072.697666,
+    "ast_hash": "ba299c846d90149143489c0012220592",
+    "semantic_hash": "ba299c846d90149143489c0012220592"
+  },
+  "src/js/boot/18-fotos.js": {
+    "mtime": 1798395204.7292423,
+    "seen": 1798502072.697666,
+    "ast_hash": "195e11d1946bf14951a4829b0ec4d52b",
+    "semantic_hash": "195e11d1946bf14951a4829b0ec4d52b"
+  },
+  "src/js/boot/19-navegacao.js": {
+    "mtime": 1798395204.813543,
+    "seen": 1798502072.697666,
+    "ast_hash": "9c9c07a74ccb3e47f54480779d44f66b",
+    "semantic_hash": "9c9c07a74ccb3e47f54480779d44f66b"
+  },
+  "src/js/boot/20-vitrine.js": {
+    "mtime": 1798395204.7362566,
+    "seen": 1798502072.6986651,
+    "ast_hash": "c1841db113a802a228155cd09d23ea10",
+    "semantic_hash": "c1841db113a802a228155cd09d23ea10"
+  },
+  "src/js/boot/21-dashboard.js": {
+    "mtime": 1798395204.6288881,
+    "seen": 1798502072.6986651,
+    "ast_hash": "0e4a0988a8b9c9ce5efdeaafaa102703",
+    "semantic_hash": "0e4a0988a8b9c9ce5efdeaafaa102703"
+  },
+  "src/js/boot/22-navegacao.js": {
+    "mtime": 1798395204.8351665,
+    "seen": 1798502072.6986651,
+    "ast_hash": "b7bfb20f8037500e576980f7d3eb7f32",
+    "semantic_hash": "b7bfb20f8037500e576980f7d3eb7f32"
+  },
+  "src/js/boot/23-fotos.js": {
+    "mtime": 1798395204.6909728,
+    "seen": 1798502072.6986651,
+    "ast_hash": "098b73a99ebfa48a66ef8856a311d6fc",
+    "semantic_hash": "098b73a99ebfa48a66ef8856a311d6fc"
+  },
+  "src/js/boot/24-vitrine.js": {
+    "mtime": 1798395204.6754441,
+    "seen": 1798502072.6986651,
+    "ast_hash": "9cec5920244d83638ea034be8873c8d5",
+    "semantic_hash": "9cec5920244d83638ea034be8873c8d5"
+  },
+  "src/js/boot/25-autenticacao.js": {
+    "mtime": 1798395204.6839821,
+    "seen": 1798502072.6986651,
+    "ast_hash": "f04b133041045fecc27ff537f724eb2d",
+    "semantic_hash": "f04b133041045fecc27ff537f724eb2d"
+  },
+  "src/js/boot/26-vitrine.js": {
+    "mtime": 1798395204.7180183,
+    "seen": 1798502072.6986651,
+    "ast_hash": "6444bf350705a350104b7630c176eafa",
+    "semantic_hash": "6444bf350705a350104b7630c176eafa"
+  },
+  "src/js/boot/27-admin.js": {
+    "mtime": 1798395204.6414497,
+    "seen": 1798502072.6986651,
+    "ast_hash": "49c4df2bce0033b95493c79a5e7fe027",
+    "semantic_hash": "49c4df2bce0033b95493c79a5e7fe027"
+  },
+  "src/js/boot/28-mercadopago.js": {
+    "mtime": 1798395204.6544335,
+    "seen": 1798502072.699669,
+    "ast_hash": "0bf671ba8d3d61101174cb6651a7dec5",
+    "semantic_hash": "0bf671ba8d3d61101174cb6651a7dec5"
+  },
+  "src/js/boot/29-tema.js": {
+    "mtime": 1798395204.8205438,
+    "seen": 1798502072.699669,
+    "ast_hash": "0139cf4f05d19b6609197572ddfab2aa",
+    "semantic_hash": "0139cf4f05d19b6609197572ddfab2aa"
+  },
+  "src/js/boot/30-dashboard.js": {
+    "mtime": 1798395204.6212366,
+    "seen": 1798502072.699669,
+    "ast_hash": "3c9f12b9013f404e70ac41cc94872d97",
+    "semantic_hash": "3c9f12b9013f404e70ac41cc94872d97"
+  },
+  "src/js/boot/31-editor-pdf.js": {
+    "mtime": 1798395204.7497616,
+    "seen": 1798502072.699669,
+    "ast_hash": "6f639e3409dee7e9d3635f603d8d68c7",
+    "semantic_hash": "6f639e3409dee7e9d3635f603d8d68c7"
+  },
+  "src/js/boot/32-tema.js": {
+    "mtime": 1798395204.7652762,
+    "seen": 1798502072.699669,
+    "ast_hash": "95719e6cbe1ac2d1ac4677fd0f2d22a8",
+    "semantic_hash": "95719e6cbe1ac2d1ac4677fd0f2d22a8"
+  },
+  "src/js/boot/33-editor-pdf.js": {
+    "mtime": 1798395204.648428,
+    "seen": 1798502072.70057,
+    "ast_hash": "05c54205421ce96aab1440f8b8702253",
+    "semantic_hash": "05c54205421ce96aab1440f8b8702253"
+  },
+  "src/js/boot/34-tema.js": {
+    "mtime": 1798395204.8603451,
+    "seen": 1798502072.70057,
+    "ast_hash": "1f5b4cf431328d3d8f5138648e1aded3",
+    "semantic_hash": "1f5b4cf431328d3d8f5138648e1aded3"
+  },
+  "src/js/boot/98-proximo-atendimento.js": {
+    "mtime": 1798395204.7917168,
+    "seen": 1798502072.70057,
+    "ast_hash": "fb9231f4154bb4f09780bf964b6c3f77",
+    "semantic_hash": "fb9231f4154bb4f09780bf964b6c3f77"
+  },
+  "src/js/boot/99-pwa-registrar-sw.js": {
+    "mtime": 1798395204.7786663,
+    "seen": 1798502072.70057,
+    "ast_hash": "a4c8e09f87004094a164745f054e3a3d",
+    "semantic_hash": "a4c8e09f87004094a164745f054e3a3d"
+  },
+  "src/js/modulos/admin.js": {
+    "mtime": 1798395205.1153612,
+    "seen": 1798502072.70057,
+    "ast_hash": "9376c372e4ebc76efe03caeceff6b462",
+    "semantic_hash": "9376c372e4ebc76efe03caeceff6b462"
+  },
+  "src/js/modulos/agenda.js": {
+    "mtime": 1798395204.974806,
+    "seen": 1798502072.70057,
+    "ast_hash": "3aaf1c6dcff1c5aa1fa9f85d439aaff4",
+    "semantic_hash": "3aaf1c6dcff1c5aa1fa9f85d439aaff4"
+  },
+  "src/js/modulos/assinatura.js": {
+    "mtime": 1798395204.9568007,
+    "seen": 1798502072.7015688,
+    "ast_hash": "04e7a44dede436a3a8b844262638d440",
+    "semantic_hash": "04e7a44dede436a3a8b844262638d440"
+  },
+  "src/js/modulos/autenticacao.js": {
+    "mtime": 1798395204.9668062,
+    "seen": 1798502072.7015688,
+    "ast_hash": "7f2a4b12a3cdb65b85562fcf1212faec",
+    "semantic_hash": "7f2a4b12a3cdb65b85562fcf1212faec"
+  },
+  "src/js/modulos/balcao.js": {
+    "mtime": 1798395204.9192903,
+    "seen": 1798502072.7015688,
+    "ast_hash": "bd804a4ea2b4f36a9035d462e2f531e9",
+    "semantic_hash": "bd804a4ea2b4f36a9035d462e2f531e9"
+  },
+  "src/js/modulos/cadastro.js": {
+    "mtime": 1798395205.081333,
+    "seen": 1798502072.7015688,
+    "ast_hash": "3a6270b07d83b2bf32f9940dd351e023",
+    "semantic_hash": "3a6270b07d83b2bf32f9940dd351e023"
+  },
+  "src/js/modulos/carro3d.js": {
+    "mtime": 1798395205.1723433,
+    "seen": 1798502072.7015688,
+    "ast_hash": "c9429f85e5f318299061010f966fa7cf",
+    "semantic_hash": "c9429f85e5f318299061010f966fa7cf"
+  },
+  "src/js/modulos/clientes.js": {
+    "mtime": 1798395205.1425104,
+    "seen": 1798502072.7015688,
+    "ast_hash": "6d19d916d8000a9c7004456e18be001d",
+    "semantic_hash": "6d19d916d8000a9c7004456e18be001d"
+  },
+  "src/js/modulos/combustivel.js": {
+    "mtime": 1798395205.0527997,
+    "seen": 1798502072.7025688,
+    "ast_hash": "295be86e81792303e47ece03615198e3",
+    "semantic_hash": "295be86e81792303e47ece03615198e3"
+  },
+  "src/js/modulos/dados.js": {
+    "mtime": 1798395205.1354063,
+    "seen": 1798502072.7025688,
+    "ast_hash": "8b606362025ca65a2359116290df94d9",
+    "semantic_hash": "8b606362025ca65a2359116290df94d9"
+  },
+  "src/js/modulos/dashboard.js": {
+    "mtime": 1798395205.0915372,
+    "seen": 1798502072.7025688,
+    "ast_hash": "2a3bccf92c47f4833fd23a6eda321320",
+    "semantic_hash": "2a3bccf92c47f4833fd23a6eda321320"
+  },
+  "src/js/modulos/editor-pdf.js": {
+    "mtime": 1798395205.0066712,
+    "seen": 1798502072.7025688,
+    "ast_hash": "828449bd5955994a5e2105419d008e05",
+    "semantic_hash": "828449bd5955994a5e2105419d008e05"
+  },
+  "src/js/modulos/eletrica-projetos.js": {
+    "mtime": 1798395205.158839,
+    "seen": 1798502072.7025688,
+    "ast_hash": "6cac91a73d07704d4046aa37893989f1",
+    "semantic_hash": "6cac91a73d07704d4046aa37893989f1"
+  },
+  "src/js/modulos/eletrica.js": {
+    "mtime": 1798395205.103356,
+    "seen": 1798502072.7025688,
+    "ast_hash": "69f05eefa60721b014e175c9f77992ed",
+    "semantic_hash": "69f05eefa60721b014e175c9f77992ed"
+  },
+  "src/js/modulos/fotos.js": {
+    "mtime": 1798395204.9020185,
+    "seen": 1798502072.7035675,
+    "ast_hash": "461c26f3e9271fa9e751d5bba52c26eb",
+    "semantic_hash": "461c26f3e9271fa9e751d5bba52c26eb"
+  },
+  "src/js/modulos/gastos.js": {
+    "mtime": 1798395205.0432827,
+    "seen": 1798502072.7035675,
+    "ast_hash": "6a1553757a83e74ac8fbfb071476dc68",
+    "semantic_hash": "6a1553757a83e74ac8fbfb071476dc68"
+  },
+  "src/js/modulos/historico.js": {
+    "mtime": 1798395205.0628035,
+    "seen": 1798502072.7035675,
+    "ast_hash": "9a9c154fedd3ec9a89853ea41fc05a17",
+    "semantic_hash": "9a9c154fedd3ec9a89853ea41fc05a17"
+  },
+  "src/js/modulos/loja.js": {
+    "mtime": 1798395205.1263614,
+    "seen": 1798502072.7035675,
+    "ast_hash": "c243596353cbf551e21c64763f7bf4fc",
+    "semantic_hash": "c243596353cbf551e21c64763f7bf4fc"
+  },
+  "src/js/modulos/mercadopago.js": {
+    "mtime": 1798395204.9482791,
+    "seen": 1798502072.7035675,
+    "ast_hash": "cb74bd8e5a68cc6c3e9c36ef5a3f99ea",
+    "semantic_hash": "cb74bd8e5a68cc6c3e9c36ef5a3f99ea"
+  },
+  "src/js/modulos/motor3d.js": {
+    "mtime": 1798335091.0166116,
+    "seen": 1798502072.7035675,
+    "ast_hash": "cd9e0899186538b857dab685d358a3c6",
+    "semantic_hash": "cd9e0899186538b857dab685d358a3c6"
+  },
+  "src/js/modulos/navegacao.js": {
+    "mtime": 1798395204.8935013,
+    "seen": 1798502072.7035675,
+    "ast_hash": "433eaa068d58f25448077b3c01d88abd",
+    "semantic_hash": "433eaa068d58f25448077b3c01d88abd"
+  },
+  "src/js/modulos/notificacoes.js": {
+    "mtime": 1798395204.991384,
+    "seen": 1798502072.7035675,
+    "ast_hash": "10f70e94feceeedaddfb475a04f40eb6",
+    "semantic_hash": "10f70e94feceeedaddfb475a04f40eb6"
+  },
+  "src/js/modulos/oficina.js": {
+    "mtime": 1798395204.9262874,
+    "seen": 1798502072.7046666,
+    "ast_hash": "949fa8a8c5ff10ac9f4cce93bbd3929b",
+    "semantic_hash": "949fa8a8c5ff10ac9f4cce93bbd3929b"
+  },
+  "src/js/modulos/orcamento.js": {
+    "mtime": 1798395205.1508286,
+    "seen": 1798502072.7046666,
+    "ast_hash": "7a0a3773d4670d35cbee6054048f40eb",
+    "semantic_hash": "7a0a3773d4670d35cbee6054048f40eb"
+  },
+  "src/js/modulos/pdf.js": {
+    "mtime": 1798395204.911024,
+    "seen": 1798502072.7046666,
+    "ast_hash": "874c2c22c64273247bac33c6a5b33387",
+    "semantic_hash": "874c2c22c64273247bac33c6a5b33387"
+  },
+  "src/js/modulos/pix.js": {
+    "mtime": 1798395204.9833856,
+    "seen": 1798502072.7046666,
+    "ast_hash": "69eb306374028f45d733ee1ee2cba649",
+    "semantic_hash": "69eb306374028f45d733ee1ee2cba649"
+  },
+  "src/js/modulos/revisoes.js": {
+    "mtime": 1798395205.070821,
+    "seen": 1798502072.7046666,
+    "ast_hash": "64e807d4eee81a4e87b732c786b2d99f",
+    "semantic_hash": "64e807d4eee81a4e87b732c786b2d99f"
+  },
+  "src/js/modulos/tema.js": {
+    "mtime": 1798395204.9372802,
+    "seen": 1798502072.7046666,
+    "ast_hash": "510b2760f9592b3c36019585b06f97da",
+    "semantic_hash": "510b2760f9592b3c36019585b06f97da"
+  },
+  "src/js/modulos/utilitarios.js": {
+    "mtime": 1798395205.0342522,
+    "seen": 1798502072.7046666,
+    "ast_hash": "3bb755148eebfc6aee611fce1ef86b0d",
+    "semantic_hash": "3bb755148eebfc6aee611fce1ef86b0d"
+  },
+  "src/js/modulos/vendas.js": {
+    "mtime": 1798395205.0167356,
+    "seen": 1798502072.7056727,
+    "ast_hash": "098ae1216fd58807c9ae4533cc507909",
+    "semantic_hash": "098ae1216fd58807c9ae4533cc507909"
+  },
+  "src/js/modulos/vitrine.js": {
+    "mtime": 1798395205.0247362,
+    "seen": 1798502072.7056727,
+    "ast_hash": "7e224b86f9b26afacf434426c601e0fd",
+    "semantic_hash": "7e224b86f9b26afacf434426c601e0fd"
+  },
+  "src/js/ordem.json": {
+    "mtime": 1798395204.6149685,
+    "seen": 1798502072.7056727,
+    "ast_hash": "95bb4b790f8c242c7da18420a79c5564",
+    "semantic_hash": "95bb4b790f8c242c7da18420a79c5564",
+    "ast_empty": true
+  },
+  "src/public/manifest.json": {
+    "mtime": 1798395203.8295355,
+    "seen": 1798502072.7056727,
+    "ast_hash": "202102bb2563e743e0411ad83f402008",
+    "semantic_hash": "202102bb2563e743e0411ad83f402008"
+  },
+  "src/public/sw.template.js": {
+    "mtime": 1798395203.8371596,
+    "seen": 1798502072.7056727,
+    "ast_hash": "3a567602088719d17b74611acee8d12e",
+    "semantic_hash": "3a567602088719d17b74611acee8d12e"
+  },
+  "src/public/three.min.js": {
+    "mtime": 1798395203.8486404,
+    "seen": 1798502072.7056727,
+    "ast_hash": "f76d110bdfafaa99cdabf2df3968369c",
+    "semantic_hash": "f76d110bdfafaa99cdabf2df3968369c"
+  },
+  "supabase/functions/leilao-ia/index.ts": {
+    "mtime": 1798395205.2186382,
+    "seen": 1798502072.7056727,
+    "ast_hash": "1167d7b9add1a2a2b35c16f61a53358f",
+    "semantic_hash": "1167d7b9add1a2a2b35c16f61a53358f"
+  },
+  "vercel.json": {
+    "mtime": 1798395205.270237,
+    "seen": 1798502072.7056727,
+    "ast_hash": "b4a63a9c19037f4a5ee11533b5022def",
+    "semantic_hash": "b4a63a9c19037f4a5ee11533b5022def"
+  },
+  "package-lock.json": {
+    "mtime": 1798395205.2536523,
+    "seen": 1798502072.7066655,
+    "ast_hash": "ca2ea23d33cd15d9ae906f40d9733f05",
+    "semantic_hash": "ca2ea23d33cd15d9ae906f40d9733f05"
+  }
+}

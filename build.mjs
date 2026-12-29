@@ -48,9 +48,6 @@ escrever(`${DIST}/index.html`, html);
 // ---------- arquivos públicos (manifest, ícones) ----------
 fs.cpSync(`${SRC}/public/icons`, `${DIST}/icons`, { recursive: true });
 fs.copyFileSync(`${SRC}/public/manifest.json`, `${DIST}/manifest.json`);
-fs.copyFileSync(`${SRC}/public/celta.bin`, `${DIST}/celta.bin`);
-['uno', 'palio', 'onix'].forEach(n => fs.copyFileSync(`${SRC}/public/carro_${n}.bin`, `${DIST}/carro_${n}.bin`));
-fs.copyFileSync(`${SRC}/public/three.min.js`, `${DIST}/three.min.js`);
 
 // ---------- service worker ----------
 const assets = ["./", "./index.html", "./manifest.json", `./${cssEstilo}`, `./${cssTema}`, `./${cssVisual}`, `./${jsArq}`,
