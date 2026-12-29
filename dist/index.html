@@ -21,11 +21,11 @@
     <link rel="stylesheet" href="estilo.7d101171.css">
     <link rel="stylesheet" href="tema.c9a1fe6f.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
-    <link rel="stylesheet" href="visual.9f0ae691.css">
+    <link rel="stylesheet" href="visual.5aa0b287.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.23aa0a00.js"></script>
+    <script src="app.7791ef3f.js"></script>
 </head>
 <body>
 
@@ -370,7 +370,7 @@
                   <span class="side-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M13 3v7h6l-8 11v-7h-6z" /></svg></span>
                   <span class="side-txt">Projeto</span>
                 </button>
-                <button type="button" class="side-item" data-aba="combustivel" onclick="mostrarAba('combustivel')">
+                <button type="button" class="side-item only-eletrica" data-aba="combustivel" onclick="mostrarAba('combustivel')">
                   <span class="side-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14M3 20h12M4 11h10M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0v-8l-3 -3" /></svg></span>
                   <span class="side-txt">Combustível</span>
                 </button>
@@ -1347,7 +1347,7 @@
         <button type="button" class="bn-item only-eletrica" data-aba="eletrica" onclick="mostrarAba('eletrica')">
             <span class="bn-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M13 3v7h6l-8 11v-7h-6z" /></svg></span><span class="bn-label">Projeto</span>
         </button>
-        <button type="button" class="bn-item" data-aba="combustivel" onclick="mostrarAba('combustivel')">
+        <button type="button" class="bn-item only-eletrica" data-aba="combustivel" onclick="mostrarAba('combustivel')">
             <span class="bn-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14M3 20h12M4 11h10M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0v-8l-3 -3" /></svg></span><span class="bn-label">Combustível</span>
         </button>
         <button type="button" class="bn-item" data-aba="vendas" onclick="mostrarAba('vendas')">

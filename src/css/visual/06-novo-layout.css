@@ -41,3 +41,6 @@ html[data-theme="dark"]{--bg:#0e1116!important;--surface:#1b212b!important;--lin
 #loginOverlay #tabLogin[style*="ffd700"],#loginOverlay #tabSignup[style*="ffd700"]{background:#d81f26!important;color:#fff!important}
 #loginPainel .lp-marca span{color:#ff5a5f!important}
 .c3-baixo{grid-template-columns:1fr}
+/* itens exclusivos de uma profissão (precisa vencer a regra geral do menu) */
+html body:not(.prof-leiloeiro) .only-leilao,
+html body:not(.prof-eletricista) .only-eletrica{display:none!important}

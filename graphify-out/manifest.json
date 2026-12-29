@@ -740,9 +740,9 @@
     "semantic_hash": "949fa8a8c5ff10ac9f4cce93bbd3929b"
   },
   "src/js/modulos/orcamento.js": {
-    "mtime": 1798502806.116988,
-    "seen": 1798502811.6111977,
-    "ast_hash": "6e41d16eda9a77ff45d03918279e011e",
+    "mtime": 1798579067.0508096,
+    "seen": 1798579072.9557266,
+    "ast_hash": "da59ee21af3e615d9072ba941b418662",
     "semantic_hash": ""
   },
   "src/js/modulos/pdf.js": {
@@ -950,9 +950,9 @@
     "semantic_hash": ""
   },
   "src/partials/app/menu-lateral.html": {
-    "mtime": 1798502799.2366827,
-    "seen": 1798502811.6112268,
-    "ast_hash": "9e14b4db0e8bbe983337b740142177b0",
+    "mtime": 1798579067.048537,
+    "seen": 1798579072.956405,
+    "ast_hash": "53676ffcb8fe37aa189e2c86c71addea",
     "semantic_hash": ""
   },
   "src/partials/app/resumo-orcamento.html": {
@@ -1022,9 +1022,9 @@
     "semantic_hash": ""
   },
   "src/partials/navegacao-inferior.html": {
-    "mtime": 1798502799.237,
-    "seen": 1798502811.6112359,
-    "ast_hash": "7af95304332cd9d06b7b24c6ed7fd6f2",
+    "mtime": 1798579067.0497434,
+    "seen": 1798579072.9567094,
+    "ast_hash": "7fa4c2bfe7cd8aa689886f890a539c81",
     "semantic_hash": ""
   },
   "src/partials/resumo-financeiro.html": {
@@ -1064,9 +1064,9 @@
     "semantic_hash": ""
   },
   "src/css/visual/06-novo-layout.css": {
-    "mtime": 1798578249.3668,
-    "seen": 1798578356.288541,
-    "ast_hash": "76ed49ec8a4249e017d05e31b700abf9",
+    "mtime": 1798579067.044626,
+    "seen": 1798579072.9543562,
+    "ast_hash": "9cb000f11e3fd250c7cc0977be8aba49",
     "semantic_hash": ""
   },
   "src/js/boot/97-novo-layout.js": {
@@ -1076,8 +1076,8 @@
     "semantic_hash": ""
   },
   "package-lock.json": {
-    "mtime": 1798558673.0890958,
-    "seen": 1798578356.290962,
+    "mtime": 1798579044.872627,
+    "seen": 1798579072.9568439,
     "ast_hash": "ca2ea23d33cd15d9ae906f40d9733f05",
     "semantic_hash": "ca2ea23d33cd15d9ae906f40d9733f05"
   }
