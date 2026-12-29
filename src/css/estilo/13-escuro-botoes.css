@@ -7,9 +7,9 @@ html[data-theme="dark"] .btn-page-action,
 html[data-theme="dark"] .btn-loja-prim,
 html[data-theme="dark"] .btn-plus,
 html[data-theme="dark"] .hist-btn-carregar-mais {
-  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  background: linear-gradient(135deg, #ef4444, #b9151c) !important;
   color: #ffffff !important;
-  border-color: #dc2626 !important;
+  border-color: #b9151c !important;
 }
 html[data-theme="dark"] .btn-green,
 html[data-theme="dark"] .agenda-btn-ok {
@@ -38,7 +38,7 @@ html[data-theme="dark"] .categorias-materiais button,
 html[data-theme="dark"] #botoesCategorias button,
 html[data-theme="dark"] #botoesCategoriasLoja button,
 html[data-theme="dark"] .cat-loja-chip {
-  background: #243044 !important;
+  background: #3a1d23 !important;
   color: #ffffff !important;
   border: 1px solid var(--line-2) !important;
 }
@@ -53,9 +53,9 @@ html[data-theme="dark"] #botoesCategoriasLoja button.active,
 html[data-theme="dark"] .cat-loja-chip.active,
 html[data-theme="dark"] .cat-loja-chip.is-active,
 html[data-theme="dark"] .side-item.active {
-  background: #dc2626 !important;
+  background: #b9151c !important;
   color: #ffffff !important;
-  border-color: #dc2626 !important;
+  border-color: #b9151c !important;
 }
 html[data-theme="dark"] .bn-item {
   background: transparent !important;
@@ -72,6 +72,6 @@ html[data-theme="dark"] .side-item {
   border: none !important;
 }
 html[data-theme="dark"] .side-item.active {
-  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  background: linear-gradient(135deg, #ef4444, #b9151c) !important;
   color: #ffffff !important;
 }

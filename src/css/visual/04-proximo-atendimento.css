@@ -1,13 +1,13 @@
 /* ---------- Agenda: cartão "Próximo atendimento" ---------- */
 .prox-wrap { margin: 4px 0 16px; }
 .prox-card {
-  background: #0f172a;
+  background: #221014;
   color: #ffffff;
   border-radius: var(--radius, 16px);
   padding: 16px;
   box-shadow: var(--shadow-md, 0 4px 16px rgba(15, 23, 42, .12));
 }
-html[data-theme="dark"] .prox-card { background: #1b2230; border: 1px solid var(--line); }
+html[data-theme="dark"] .prox-card { background: #221014; border: 1px solid var(--line); }
 .prox-quando { font-size: 12px; font-weight: 600; letter-spacing: .2px; color: #fca5a5; }
 .prox-exec .prox-quando { color: #86efac; }
 .prox-titulo { font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.2; }
@@ -19,8 +19,8 @@ html[data-theme="dark"] .prox-card { background: #1b2230; border: 1px solid var(
   font-family: var(--font); font-size: 15px; font-weight: 600;
   text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.prox-btn-main { flex: 1; background: var(--brand, #dc2626); color: #ffffff; }
-.prox-btn-ico { width: 52px; background: #1e293b; color: #e2e8f0; }
+.prox-btn-main { flex: 1; background: var(--brand, #b9151c); color: #ffffff; }
+.prox-btn-ico { width: 52px; background: #2a151a; color: #e2e8f0; }
 .prox-btn-wa { color: #4ade80; }
 .prox-btn .ico { width: 21px; height: 21px; }
 .prox-btn:active { transform: scale(.97); }

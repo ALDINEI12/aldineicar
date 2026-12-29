@@ -1,6 +1,6 @@
 /* ---------- 9. Modais ---------- */
 body .modal-content {
-  background: #14171c;
+  background: #150b0d;
   border: 1px solid rgba(255, 255, 255, .09);
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
@@ -16,8 +16,8 @@ body .modal-content h3 {
 body .modal-content input,
 body .modal-content select,
 body .modal-content textarea {
-  background: #1d2128;
-  border: 1px solid #323945;
+  background: #221014;
+  border: 1px solid #3a1d23;
   border-radius: var(--radius-sm);
 }
 body .modal-content input:focus,

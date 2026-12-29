@@ -22,7 +22,7 @@
 .resumo .folha-acoes { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
 .resumo .folha-acoes button { min-height: 48px; margin: 0; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .resumo .folha-acoes .folha-enviar { grid-column: 1 / -1; background: #0b7a50 !important; border: 0; color: #fff !important; }
-.resumo .folha-acoes .folha-salvar { background: #14182b !important; border: 0; color: #fff !important; }
+.resumo .folha-acoes .folha-salvar { background: #221014 !important; border: 0; color: #fff !important; }
 html[data-theme="dark"] .resumo .folha-acoes .folha-salvar { background: #b91c1c !important; }
 .resumo button.folha-link { grid-column: 1 / -1; min-height: 36px; margin: 0; padding: 4px; background: transparent !important; border: 0 !important; color: var(--muted) !important; font-size: 13px; text-decoration: underline; cursor: pointer; }
 @media (min-width: 993px) {

@@ -1,7 +1,7 @@
 #aba-combustivel{width:100%;color:var(--ink)}
 #aba-combustivel .cb-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
 @media (min-width:900px){#aba-combustivel .cb-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#aba-combustivel .cb-painel{background:linear-gradient(150deg,#14171c,#3a1518);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px}
+#aba-combustivel .cb-painel{background:linear-gradient(150deg,#150b0d,#3a1518);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px}
 #aba-combustivel .cb-painel small{display:block;color:#c9ced6}
 #aba-combustivel .cb-painel strong{font-size:30px}
 #aba-combustivel .cb-painel>div{display:flex;justify-content:space-between;gap:8px;margin-top:10px}

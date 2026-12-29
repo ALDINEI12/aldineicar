@@ -17,13 +17,13 @@
   --bg: #e5e7ea;
   --bg-2: #eef0f2;
   --surface: #ffffff;
-  --ink: #13161b;
-  --ink-2: #262b33;
+  --ink: #150b0d;
+  --ink-2: #2a151a;
   --muted: #59616c;
   --muted-2: #8a919b;
   --line: #d5d9de;
   --line-2: #bcc3cc;
-  --brand: #dc2626;
+  --brand: #b9151c;
   --brand-2: #b91c1c;
   --brand-soft: rgba(220, 38, 38, .10);
   --ok: #0f8a5f;
@@ -32,8 +32,8 @@
   --info: #1f5fbf;
 
   /* cromo (cabeçalho, menu lateral, barra inferior) */
-  --chrome: #12151a;
-  --chrome-2: #1a1e25;
+  --chrome: #150b0d;
+  --chrome-2: #221014;
   --chrome-line: rgba(255, 255, 255, .08);
   --chrome-ink: #eceef2;
   --chrome-muted: #939ba7;
@@ -50,17 +50,17 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #0e1013;
-  --bg-2: #14171c;
-  --surface: #1a1e25;
+  --bg: #0f0708;
+  --bg-2: #150b0d;
+  --surface: #221014;
   --ink: #f4f5f7;
   --ink-2: #e6e8ec;
   --muted: #b3bac4;
   --muted-2: #8a919b;
-  --line: #2a303a;
-  --line-2: #3a424e;
-  --chrome: #0a0c0f;
-  --chrome-2: #14171c;
+  --line: #2a151a;
+  --line-2: #3a1d23;
+  --chrome: #0f0708;
+  --chrome-2: #150b0d;
   --shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 1px 3px rgba(0, 0, 0, .5);
   --shadow-md: 0 4px 14px rgba(0, 0, 0, .5);
   --shadow-lg: 0 18px 44px rgba(0, 0, 0, .6);

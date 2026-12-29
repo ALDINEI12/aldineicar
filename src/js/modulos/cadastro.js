@@ -15,8 +15,8 @@ function toggleTab(tab) {
  if (signupForm) signupForm.style.display = tab === 'signup' ? 'block' : 'none';
  if (tabLogin) {
  if (tab === 'login') {
- tabLogin.style.background = '#ffd700';
- tabLogin.style.color = '#111';
+ tabLogin.style.background = '#b9151c';
+ tabLogin.style.color = '#fff';
  tabLogin.style.border = 'none';
  } else {
  tabLogin.style.background = 'transparent';
@@ -26,8 +26,8 @@ function toggleTab(tab) {
  }
  if (tabSignup) {
  if (tab === 'signup') {
- tabSignup.style.background = '#ffd700';
- tabSignup.style.color = '#111';
+ tabSignup.style.background = '#b9151c';
+ tabSignup.style.color = '#fff';
  tabSignup.style.border = 'none';
  } else {
  tabSignup.style.background = 'transparent';
