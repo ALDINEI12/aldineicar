@@ -1,0 +1,43 @@
+html[data-theme="dark"]{--bg:#0e1116!important;--surface:#1b212b!important;--line:#343c49!important;--brand:#d81f26!important}
+/* login */
+#loginOverlay{background:#10141b!important;flex-direction:column;justify-content:flex-start!important;align-items:center!important;overflow:auto;gap:16px;padding:20px 0}
+#loginPainel{width:90%;max-width:520px;color:#f5f7fa;text-align:left}
+.lp-marca{font:italic 800 34px 'Barlow Condensed',Impact,sans-serif}.lp-marca span{color:#ff5a5f}
+.lp-frase{font-size:18px;font-weight:700;margin:6px 0 14px}
+.lp-palco{position:relative;height:150px}
+.lp-cena{position:absolute;inset:0;background:#1b212b;border:1px solid #343c49;border-radius:16px;padding:14px 18px;opacity:0;animation:lpcena 20s infinite both}
+.lp-cena b,.lp-cena small{display:block}.lp-cena small{color:#aeb7c4}
+.lp-cena p{display:flex;justify-content:space-between;border-top:1px solid #303846;margin:8px 0 0;padding-top:8px;font-size:13px}
+@keyframes lpcena{0%{opacity:0;transform:translateX(30px)}3%,18%{opacity:1;transform:none}20%,100%{opacity:0;transform:translateX(-30px)}}
+@media (prefers-reduced-motion:reduce){.lp-cena{animation:none}.lp-cena:first-child{opacity:1}}
+#loginBoxInner{background:#151a23!important;border:1px solid #343c49;flex:none;margin:0}
+#tabLogin,#tabSignup{border-radius:10px!important}
+#loginForm input{border:1px solid #343c49!important;border-radius:12px!important;background:#1b212b!important;color:#f5f7fa!important}
+.lp-ver{background:none;border:0;color:#ff9b9b;min-height:40px;cursor:pointer}
+@media (min-width:900px){#loginOverlay{flex-direction:row;justify-content:space-evenly!important;padding:0}#loginPainel .lp-marca{font-size:48px}.lp-frase{font-size:34px}}
+/* resumo passo a passo */
+.resumo[data-p="1"] [data-passo]:not([data-passo="1"]),.resumo[data-p="2"] [data-passo]:not([data-passo="2"]),.resumo[data-p="3"] [data-passo]:not([data-passo="3"]),.resumo[data-p="4"] [data-passo]:not([data-passo="4"]){display:none!important}
+.passo-barra,.passo-nav{display:flex;gap:6px;margin:10px 0}
+.passo-barra button{flex:1;min-height:40px;background:none;border:0;border-top:4px solid #8b93a1;color:inherit;font-size:12px;cursor:pointer}
+.passo-barra button.feito{border-top-color:#d81f26;font-weight:700}
+.passo-nav button{flex:1;min-height:46px;border-radius:10px;border:1px solid #8b93a1;background:none;color:inherit;font-weight:700;cursor:pointer}
+.passo-nav button:last-child{flex:2;background:#d81f26;border-color:#d81f26;color:#fff}.passo-nav button:disabled{opacity:.4}
+/* início 3C */
+#inicio3c{margin-bottom:14px;text-align:left}
+.c3-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.c3-baixo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.c3-card{background:#1b212b;color:#f5f7fa;border:1px solid #343c49;border-radius:14px;padding:14px}
+.c3-card small{display:block;color:#aeb7c4}.c3-card strong{font-size:22px}.c3-card p strong{font-size:14px}.c3-card .bom{color:#4ade80}.c3-card .ruim{color:#ff9b9b}
+.c3-graf{display:flex;align-items:flex-end;gap:10px;height:160px}
+.c3-graf div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:11px}
+.c3-graf i{width:100%;min-height:2px;border-radius:6px 6px 0 0;background:#d81f26}
+/* menu lateral escuro, com botões grandes */
+#appSidebar{background:#10141b!important}
+#appSidebar .side-item{color:#fff!important;background:#1b212b!important;border:1px solid #343c49!important;border-radius:12px!important;margin-bottom:4px}
+#appSidebar .side-item.active{background:#d81f26!important;border-color:#d81f26!important}
+#aba-dashboard .dash-fat-card{background:#1b212b!important;border:1px solid #343c49;box-shadow:none!important}
+#aba-dashboard .dash-fat-card :is(.dash-fat-label,.dash-fat-valor,.dash-fat-hint){color:#f5f7fa!important}
+/* detalhes do login */
+#loginOverlay #tabLogin[style*="ffd700"],#loginOverlay #tabSignup[style*="ffd700"]{background:#d81f26!important;color:#fff!important}
+#loginPainel .lp-marca span{color:#ff5a5f!important}
+.c3-baixo{grid-template-columns:1fr}

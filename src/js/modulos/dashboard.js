@@ -872,6 +872,7 @@ function renderDashboard() {
  const { ini, fim } = obterPeriodoDashboard();
  const dados = calcularDadosPorPeriodo(ini, fim);
 
+ if (typeof atualizarDashMobileUI === 'function') atualizarDashMobileUI(dados, ini, fim);
  const labelEl = document.getElementById('dashPeriodoLabel');
  if (labelEl) {
  labelEl.innerText = 'Período: ' + formatarDataBR(ini) + ' → ' + formatarDataBR(fim);
@@ -892,7 +893,7 @@ function renderDashboard() {
  set('kpi-vendas-sub', dados.qtdVendas + ' venda(s) paga(s) no período');
  set('kpi-gastos-sub', (dados.qtdGastos || 0) + ' despesa(s) no período');
  set('kpi-lucro-sub', 'Receitas − materiais − gastos oficina');
- if (typeof atualizarDashMobileUI === 'function') atualizarDashMobileUI(dados, ini, fim);
+ 
 
  const tbody = document.getElementById('tabela-resumo-mensal');
  if (tbody) {

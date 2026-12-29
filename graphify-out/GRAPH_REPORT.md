@@ -1,18 +1,19 @@
 # Graph Report - site  (2026-12-29)
 
 ## Corpus Check
-- 132 files · ~112,134 words
+- 134 files · ~113,038 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
 ## Summary
-- 983 nodes · 1857 edges · 71 communities (36 shown, 35 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 29 edges (avg confidence: 0.85)
+- 990 nodes · 1866 edges · 72 communities (37 shown, 35 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 33 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
 - eletrica.js
 - agenda.js
+- 97-novo-layout.js
 - 34-tema.js
 - vitrine.js
 - dashboard.js
@@ -66,9 +67,9 @@
 5. `ele3DAtualizar()` - 13 edges
 6. `pdfEdPreview()` - 13 edges
 7. `renderHistorico()` - 13 edges
-8. `ele3D()` - 11 edges
-9. `eleComando()` - 11 edges
-10. `calcularDadosPorPeriodo()` - 11 edges
+8. `calcularDadosPorPeriodo()` - 11 edges
+9. `ele3D()` - 11 edges
+10. `eleComando()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `bind()` --indirect_call--> `corrigirCalendarioEscuro()`  [INFERRED]
@@ -77,7 +78,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (71 total, 35 thin omitted)
+## Communities (72 total, 35 thin omitted)
 
 ### Community 0 - "eletrica.js"
 Cohesion: 0.05
@@ -86,6 +87,10 @@ Nodes (91): ele3D(), ele3DAcao(), ele3DArrasta(), ele3DAtualizar(), ele3DCard(),
 ### Community 1 - "agenda.js"
 Cohesion: 0.06
 Nodes (79): abrirMiniOrcamentosAgenda(), abrirModalNovoAgendamento(), agdAtivo(), agdAvisoCarga(), _agdDataHora(), agdDias(), agdGarantirCampoDuracao(), _agendamentoEHoje() (+71 more)
+
+### Community 2 - "97-novo-layout.js"
+Cohesion: 0.43
+Nodes (4): inicio(), login(), montar(), passos()
 
 ### Community 3 - "34-tema.js"
 Cohesion: 0.08

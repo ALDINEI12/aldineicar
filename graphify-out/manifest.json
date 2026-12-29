@@ -380,11 +380,10 @@
     "ast_empty": true
   },
   "src/css/visual/ordem.json": {
-    "mtime": 1798395203.0,
-    "seen": 1798502811.6111515,
-    "ast_hash": "25925e13d10f4d399e7de269a987f1d1",
-    "semantic_hash": "25925e13d10f4d399e7de269a987f1d1",
-    "ast_empty": true
+    "mtime": 1798558672.285894,
+    "seen": 1798578356.2885435,
+    "ast_hash": "48e50e2b3dc3d6c29345b5e1916fd76d",
+    "semantic_hash": ""
   },
   "src/js/boot/00-vars-hoisted.js": {
     "mtime": 1798395204.0,
@@ -669,10 +668,10 @@
     "semantic_hash": "8b606362025ca65a2359116290df94d9"
   },
   "src/js/modulos/dashboard.js": {
-    "mtime": 1798395205.0,
-    "seen": 1798502811.6111884,
-    "ast_hash": "2a3bccf92c47f4833fd23a6eda321320",
-    "semantic_hash": "2a3bccf92c47f4833fd23a6eda321320"
+    "mtime": 1798578263.5372875,
+    "seen": 1798578356.2895834,
+    "ast_hash": "cce9cb919a9bd48f891e52cac3c920aa",
+    "semantic_hash": ""
   },
   "src/js/modulos/editor-pdf.js": {
     "mtime": 1798395205.0,
@@ -789,9 +788,9 @@
     "semantic_hash": "7e224b86f9b26afacf434426c601e0fd"
   },
   "src/js/ordem.json": {
-    "mtime": 1798502799.234928,
-    "seen": 1798502811.6112044,
-    "ast_hash": "f72c4d1595b66a0f8fad393f72b4292e",
+    "mtime": 1798558672.287121,
+    "seen": 1798578356.2900047,
+    "ast_hash": "61b8e23adbeb6d0d805bb1223d74cb30",
     "semantic_hash": ""
   },
   "src/public/manifest.json": {
@@ -1064,9 +1063,21 @@
     "ast_hash": "ee6d580efb03de8665e0f3f208fe4deb",
     "semantic_hash": ""
   },
+  "src/css/visual/06-novo-layout.css": {
+    "mtime": 1798578249.3668,
+    "seen": 1798578356.288541,
+    "ast_hash": "76ed49ec8a4249e017d05e31b700abf9",
+    "semantic_hash": ""
+  },
+  "src/js/boot/97-novo-layout.js": {
+    "mtime": 1798578295.2953005,
+    "seen": 1798578356.2893493,
+    "ast_hash": "ee0e00829ca20ac237b3035e0704ee92",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1798502799.8992767,
-    "seen": 1798502811.6112416,
+    "mtime": 1798558673.0890958,
+    "seen": 1798578356.290962,
     "ast_hash": "ca2ea23d33cd15d9ae906f40d9733f05",
     "semantic_hash": "ca2ea23d33cd15d9ae906f40d9733f05"
   }
