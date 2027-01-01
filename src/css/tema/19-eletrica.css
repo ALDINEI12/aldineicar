@@ -21,12 +21,12 @@ body :is(#aba-eletrica,#aba-combustivel) button.el-pri{background:var(--brand);b
 #ele3d{display:block;width:100%;height:auto;max-height:60vh}
 #ele3d .el-piso{fill:var(--bg-2)}
 :is(#aba-eletrica,#aba-combustivel) svg text{fill:#fff;text-anchor:middle;font-weight:700;font-family:var(--font)}
-:is(#aba-eletrica,#aba-combustivel) svg text.el-n{fill:#150b0d}
+:is(#aba-eletrica,#aba-combustivel) svg text.el-n{fill:var(--d1)}
 #eleSvg text{fill:#fff}
 :is(#aba-eletrica,#aba-combustivel) input[type=range]{padding:0;border:0}
 #eleSvg .el-sala{fill:none;stroke:var(--ink);stroke-width:.08}
 #eleSvg text.el-n{fill:var(--muted)}
-#ele3d text.el-n{fill:#150b0d}
+#ele3d text.el-n{fill:var(--d1)}
 #ele3dBox{touch-action:none;cursor:grab;user-select:none;overflow:hidden}
 #ele3dInfo{font-size:14px;margin:8px 0}
 :is(#aba-eletrica,#aba-combustivel) .el-cheia{position:fixed;inset:0;z-index:100000;margin:0;border:0;border-radius:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;overflow:auto;padding-top:calc(14px + env(safe-area-inset-top,0px))}

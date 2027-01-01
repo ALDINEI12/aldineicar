@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
  const el = document.getElementById(id);
  return el && el.style.display === 'block';
  });
- if (!algumaAtiva && typeof mostrarAba === 'function') mostrarAba('dashboard');
+ if (!window.__abriuInicio && typeof mostrarAba === 'function') { window.__abriuInicio = true; mostrarAba('dashboard'); }
  } else {
  const loginEl = document.getElementById('loginOverlay');
  if (loginEl) loginEl.style.display = 'flex';

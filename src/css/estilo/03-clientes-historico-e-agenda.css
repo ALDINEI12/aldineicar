@@ -245,7 +245,7 @@
 
 .hist-btn-del {
   background: #fff5f5;
-  color: #b9151c;
+  color: var(--brand);
   border: 1px solid #fecdd3;
 }
 
@@ -370,7 +370,7 @@
 .agenda-data-box,
 .ag-day {
   min-width: 72px;
-  background: #221014;
+  background: var(--d2);
   color: #fff;
   border-radius: 12px;
   display: flex;
@@ -497,7 +497,7 @@
 .agenda-btn-cancel,
 .agenda-btn-del {
   background: #fff5f5;
-  color: #b9151c;
+  color: var(--brand);
   border: 1px solid #fecdd3;
 }
 
@@ -527,7 +527,7 @@
 }
 
 .atr-c {
-  color: #b9151c;
+  color: var(--brand);
   font-weight: 800;
 }
 
@@ -585,7 +585,7 @@
 
 .btn-bloq {
   background: #fff5f5;
-  color: #b9151c;
+  color: var(--brand);
   border: 1px solid #fecdd3;
 }
 
@@ -612,7 +612,7 @@
 
 .status-pronto {
   background: #dcfce7;
-  color: #3a1d23;
+  color: var(--d4);
 }
 
 .status-pago {

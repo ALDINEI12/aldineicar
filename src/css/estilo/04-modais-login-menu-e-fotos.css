@@ -22,7 +22,7 @@
 }
 
 .modal-content {
-  background: #150b0d;
+  background: var(--d1);
   padding: 28px;
   border-radius: 18px;
   width: 100%;
@@ -64,10 +64,10 @@
   width: 100%;
   padding: 12px;
   margin: 6px 0 14px;
-  border: 1px solid #2a151a;
+  border: 1px solid var(--d3);
   border-radius: 12px;
   color: #fff;
-  background: #221014;
+  background: var(--d2);
   font-size: 14px;
 }
 
@@ -75,7 +75,7 @@
 .modal-content select:focus,
 .modal-content textarea:focus {
   outline: none;
-  border-color: #b9151c;
+  border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(220, 38, 38, .2);
 }
 
@@ -149,13 +149,13 @@
   background:
     radial-gradient(
       900px 500px at 50% -15%,
-      #2a151a 0%,
+      var(--d3) 0%,
       transparent 55%),
     radial-gradient(
       600px 400px at 80% 100%,
       rgba(220, 38, 38, .18) 0%,
       transparent 50%),
-    #0f0708 !important;
+    var(--d0) !important;
   padding: 20px;
 }
 
@@ -188,8 +188,8 @@
   width: 100%;
   padding: 13px 14px !important;
   margin: 8px 0 !important;
-  background: #150b0d !important;
-  border: 1px solid #3a1d23 !important;
+  background: var(--d1) !important;
+  border: 1px solid var(--d4) !important;
   border-radius: 12px !important;
   color: #fff !important;
   font-size: 14px !important;
@@ -197,7 +197,7 @@
 
 #loginOverlay input:focus {
   outline: none;
-  border-color: #b9151c !important;
+  border-color: var(--brand) !important;
   box-shadow: 0 0 0 3px rgba(220, 38, 38, .22) !important;
 }
 
@@ -329,7 +329,7 @@
   width: 14px;
   height: 3px;
   border-radius: 99px;
-  background: #b9151c;
+  background: var(--brand);
 }
 
 .bn-item:active {
@@ -426,7 +426,7 @@
 }
 
 .menu-mais-sair {
-  color: #b9151c !important;
+  color: var(--brand) !important;
   margin-top: 6px;
   border-top: 1px solid #f1f5f9 !important;
   padding-top: 16px !important;
@@ -442,7 +442,7 @@
   background:
     linear-gradient(
       135deg,
-      #b9151c,
+      var(--brand),
       #b91c1c);
   color: #fff;
   border: none;
@@ -498,7 +498,7 @@
 }
 
 .toast-erro {
-  background: #b9151c;
+  background: var(--brand);
 }
 
 .toast-aviso {
@@ -587,7 +587,7 @@
 .btn-foto-remover {
   padding: 10px 14px;
   background: #fff5f5;
-  color: #b9151c;
+  color: var(--brand);
   border: 1px solid #fecdd3;
   border-radius: 10px;
   font-size: 12px;
@@ -659,7 +659,7 @@
 .btn-foto-limpar {
   padding: 10px 12px;
   background: #fff5f5;
-  color: #b9151c;
+  color: var(--brand);
   border: 1px solid #fecdd3;
   border-radius: 10px;
   font-size: 12px;
@@ -667,18 +667,18 @@
 }
 
 .fotos-grid-dark .foto-thumb {
-  background: #150b0d;
-  border-color: #3a1d23;
+  background: var(--d1);
+  border-color: var(--d4);
 }
 
 .btn-foto-add-dark {
-  background: #b9151c;
+  background: var(--brand);
 }
 
 .btn-foto-limpar-dark {
-  background: #2a151a;
+  background: var(--d3);
   color: #a1a1aa;
-  border-color: #3a1d23;
+  border-color: var(--d4);
 }
 
 .foto-lightbox {
@@ -722,7 +722,7 @@ button[onclick*=enviarWhatsApp] {
 }
 
 body.modo-vitrine-publica {
-  background: #0f0708 !important;
+  background: var(--d0) !important;
 }
 
 body.modo-vitrine-publica #bottom-nav,
@@ -745,7 +745,7 @@ body.modo-vitrine-publica #visao-cliente-externo {
   opacity: 1 !important;
   min-height: 100vh;
   min-height: 100dvh;
-  background: #0f0708 !important;
+  background: var(--d0) !important;
   color: #fafafa !important;
   flex-direction: column;
   padding-top: calc(64px + env(safe-area-inset-top, 0px));

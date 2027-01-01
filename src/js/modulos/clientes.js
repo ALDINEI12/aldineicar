@@ -104,11 +104,13 @@ function renderClientes() {
   let sel = vistos.find(function (r) { return r.cli === window.__cliSel; });
   const tocou = !!sel;
   if (!sel && window.innerWidth >= 993) sel = vistos[0];
+  const rolagem = c.scrollTop;
   c.innerHTML = vistos.length ? cidades.map(function (k) {
     return '<span class="mf-cidade">' + appEsc(k) + ' · ' + grupos[k].length + '</span>' + grupos[k].map(function (r) {
       return '<button type="button" class="mf-item mf-pessoa' + (sel && sel.i === r.i ? ' sel' : '') + '" onclick="cliAbrir(' + r.i + ')">' + cliAvatar(r.cli) + '<b aria-hidden="true">›</b></button>';
     }).join('');
   }).join('') : '<p class="mf-vazio">' + (busca ? 'Nenhum cliente encontrado.' : 'Nenhum cliente cadastrado.') + '</p>';
+  c.scrollTop = rolagem;
   const det = document.getElementById('cliDetalhe');
   if (det) det.innerHTML = sel ? cliFicha(sel.cli, sel.i) : '';
   const caixa = document.getElementById('cliCaixa');

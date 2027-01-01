@@ -5,14 +5,14 @@
    ################################################################ */
 
 html[data-theme="dark"] {
-  --bg: #0f0708;
-  --bg-2: #150b0d;
-  --surface: #2a151a;
+  --bg: var(--d0);
+  --bg-2: var(--d1);
+  --surface: var(--d3);
   --ink: #ffffff;
   --ink-2: #f1f5f9;
   --muted: #cbd5e1;
   --muted-2: #94a3b8;
-  --line: #3a1d23;
+  --line: var(--d4);
   --line-2: #3b4c66;
   --brand: #f87171;
   --brand-2: #ef4444;

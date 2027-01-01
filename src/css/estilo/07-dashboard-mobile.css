@@ -29,7 +29,7 @@
 .dash-st-lbl{font-size:10px;font-weight:700;color:#64748b;margin-top:2px}
 .dash-st-pend{background:#fff7ed;border-color:#fed7aa}.dash-st-pend .dash-st-num{color:#c2410c}
 .dash-st-serv{background:var(--bg-2);border-color:#bfdbfe}.dash-st-serv .dash-st-num{color:#1d4ed8}
-.dash-st-ok{background:#f0fdf4;border-color:#bbf7d0}.dash-st-ok .dash-st-num{color:#3a1d23}
+.dash-st-ok{background:#f0fdf4;border-color:#bbf7d0}.dash-st-ok .dash-st-num{color:var(--d4)}
 .dash-st-pago{background:#f5f3ff;border-color:#ddd6fe}.dash-st-pago .dash-st-num{color:#6d28d9}
 .dash-agenda-list{display:flex;flex-direction:column;gap:8px}
 .dash-ag-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line)}

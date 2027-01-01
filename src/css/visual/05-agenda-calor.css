@@ -1,6 +1,6 @@
 /* ---------- Agenda: mapa de calor do mês ---------- */
-#aba-agenda { --c0:#e8ebf2; --c1:#f6cccc; --c2:#e77975; --c3:#cb3a31; --t0:#94a0b8; --t1:#7f1d1d; --sel:#221014; }
-html[data-theme="dark"] #aba-agenda { --c0:#2a151a; --c1:#5b2a2e; --c2:#a4413f; --c3:#dc4a40; --t0:#8894ab; --t1:#fecaca; --sel:#fff; }
+#aba-agenda { --c0:#e8ebf2; --c1:#f6cccc; --c2:#e77975; --c3:#cb3a31; --t0:#94a0b8; --t1:#7f1d1d; --sel:var(--d2); }
+html[data-theme="dark"] #aba-agenda { --c0:var(--d3); --c1:#5b2a2e; --c2:#a4413f; --c3:#dc4a40; --t0:#8894ab; --t1:#fecaca; --sel:#fff; }
 #aba-agenda .page-head-actions button { min-width:44px; min-height:44px; font-size:22px; }
 #aba-agenda .cal-weekdays, #aba-agenda #cal-grid { display:grid !important; grid-template-columns:repeat(7,minmax(0,1fr)) !important; gap:6px !important; background:none !important; border:0 !important; text-align:center; }
 #aba-agenda #cal-grid button.cal-cell { aspect-ratio:1; min-height:0 !important; height:auto !important; padding:0 !important; display:flex; align-items:center; justify-content:center; border:0 !important; border-radius:12px !important; background:var(--c0) !important; color:var(--t0) !important; box-shadow:none; }

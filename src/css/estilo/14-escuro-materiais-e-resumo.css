@@ -7,13 +7,13 @@ html[data-theme="dark"] .qtd {
   color: #ffffff !important;
 }
 html[data-theme="dark"] .controls {
-  background: #221014 !important;
+  background: var(--d2) !important;
   border-color: var(--line-2) !important;
 }
 
 /* ===== RESUMO ===== */
 html[data-theme="dark"] .resumo-total-item {
-  background: #3a1d23 !important;
+  background: var(--d4) !important;
   border: 1px solid var(--line) !important;
   color: #e2e8f0 !important;
 }
@@ -22,7 +22,7 @@ html[data-theme="dark"] .resumo-total-item b {
   color: #ffffff !important;
 }
 html[data-theme="dark"] .resumo-lucro {
-  background: linear-gradient(135deg, #2a151a, #221014) !important;
+  background: linear-gradient(135deg, var(--d3), var(--d2)) !important;
   border-color: #059669 !important;
 }
 html[data-theme="dark"] .resumo-lucro strong,
@@ -34,7 +34,7 @@ html[data-theme="dark"] .resumo-grupo {
   border: 1px solid var(--line) !important;
 }
 html[data-theme="dark"] .resumo-grupo > summary {
-  background: #150b0d !important;
+  background: var(--d1) !important;
   color: #ffffff !important;
 }
 html[data-theme="dark"] .resumo-grupo-body {
@@ -45,11 +45,11 @@ html[data-theme="dark"] .resumo-label {
   color: #cbd5e1 !important;
 }
 html[data-theme="dark"] .resumo-acoes button {
-  background: #3a1d23 !important;
+  background: var(--d4) !important;
   color: #ffffff !important;
 }
 html[data-theme="dark"] .resumo-acoes .btn-primary {
-  background: linear-gradient(135deg, #ef4444, #b9151c) !important;
+  background: linear-gradient(135deg, #ef4444, var(--brand)) !important;
 }
 html[data-theme="dark"] .resumo-acoes .btn-green {
   background: #059669 !important;

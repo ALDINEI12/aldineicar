@@ -18,18 +18,18 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 
     <!-- Estilos: o tema vem DEPOIS do estilo base. Para voltar ao visual antigo, remova a linha do tema. -->
-    <link rel="stylesheet" href="estilo.204939d7.css">
-    <link rel="stylesheet" href="tema.8352fccc.css">
+    <link rel="stylesheet" href="estilo.527b57ec.css">
+    <link rel="stylesheet" href="tema.438b283a.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
-    <link rel="stylesheet" href="visual.7586b6f1.css">
+    <link rel="stylesheet" href="visual.08434090.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.ebc371b8.js"></script>
+    <script src="app.832f32ee.js"></script>
 </head>
 <body>
 
-   <div id="visao-cliente-externo" style="display:none; min-height:100vh; background:#0f0708; color:#fafafa; flex-direction:column;">
+   <div id="visao-cliente-externo" style="display:none; min-height:100vh; background:var(--d0); color:#fafafa; flex-direction:column;">
     <header class="vt-header">
         <div class="vt-brand">
             <span class="vt-logo" id="vt-header-nome">ALDINEI<span>CAR</span></span>
@@ -160,35 +160,35 @@
 </div>
 
 <div id="modalCompraProduto" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99999; justify-content:center; align-items:center; backdrop-filter: blur(4px);">
-    <div style="background:#221014; padding:24px; border-radius:12px; width:90%; max-width:420px; box-shadow:0 10px 25px rgba(0,0,0,0.5); border: 1px solid #2a151a; color: #ffffff;">
+    <div style="background:var(--d2); padding:24px; border-radius:12px; width:90%; max-width:420px; box-shadow:0 10px 25px rgba(0,0,0,0.5); border: 1px solid var(--d3); color: #ffffff;">
         <h3 id="compraProdutoNome" style="margin-top:0; color:#ffffff; font-size: 18px; font-weight: 700;">Finalizar Compra</h3>
         <p id="compraProdutoPreco" style="font-weight:700; color:#22c55e; margin-top: 8px; font-size: 16px;"></p>
         <p id="compraProdutoDisponivel" style="font-size:12px; color:#a1a1aa; margin-top: 2px;"></p>
         
-        <hr style="border: 0; border-top: 1px solid #2a151a; margin: 16px 0;">
+        <hr style="border: 0; border-top: 1px solid var(--d3); margin: 16px 0;">
         
         <div style="margin-bottom: 14px;">
             <label style="display:block; margin-bottom:6px; font-size: 13px; color: #a1a1aa; font-weight:600;">Quantidade:</label>
-            <input type="number" id="compraQtd" value="1" min="1" oninput="calcularTotalCompra()" style="width:100%; padding:10px; background: #2a151a; border:1px solid #3a1d23; border-radius:8px; color: #ffffff; font-weight: 600;">
+            <input type="number" id="compraQtd" value="1" min="1" oninput="calcularTotalCompra()" style="width:100%; padding:10px; background: var(--d3); border:1px solid var(--d4); border-radius:8px; color: #ffffff; font-weight: 600;">
         </div>
 
-        <div style="background:#2a151a; padding:12px; border-radius:8px; margin-bottom:16px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="background:var(--d3); padding:12px; border-radius:8px; margin-bottom:16px; display: flex; justify-content: space-between; align-items: center;">
             <span style="font-size: 14px; color: #a1a1aa; font-weight: 600;">Total a Pagar:</span>
             <span id="compraTotalExibicao" style="font-weight:800; color:#22c55e; font-size: 18px;">R$ 0,00</span>
         </div>
 
         <div style="margin-bottom: 12px;">
             <label style="display:block; margin-bottom:6px; font-size: 13px; color: #a1a1aa; font-weight:600;">Seu Nome:</label>
-            <input type="text" id="compraNomeCliente" placeholder="Digite seu nome" style="width:100%; padding:10px; background: #2a151a; border:1px solid #3a1d23; border-radius:8px; color: #ffffff;">
+            <input type="text" id="compraNomeCliente" placeholder="Digite seu nome" style="width:100%; padding:10px; background: var(--d3); border:1px solid var(--d4); border-radius:8px; color: #ffffff;">
         </div>
 
         <div style="margin-bottom: 20px;">
             <label style="display:block; margin-bottom:6px; font-size: 13px; color: #a1a1aa; font-weight:600;">Seu Telefone (WhatsApp):</label>
-            <input type="text" id="compraTelCliente" placeholder="(75) 99999-9999" style="width:100%; padding:10px; background: #2a151a; border:1px solid #3a1d23; border-radius:8px; color: #ffffff;">
+            <input type="text" id="compraTelCliente" placeholder="(75) 99999-9999" style="width:100%; padding:10px; background: var(--d3); border:1px solid var(--d4); border-radius:8px; color: #ffffff;">
         </div>
 
         <div style="display: flex; gap: 10px; justify-content: flex-end;">
-            <button onclick="fecharModalCompra()" style="background:#3a1d23; color:#ffffff; border:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size: 13px; cursor:pointer;">Cancelar</button>
+            <button onclick="fecharModalCompra()" style="background:var(--d4); color:#ffffff; border:none; padding:10px 16px; border-radius:8px; font-weight:600; font-size: 13px; cursor:pointer;">Cancelar</button>
             <button data-acao="processarPagamentoPix" style="background:#22c55e; color:#ffffff; border:none; padding:10px 20px; border-radius:8px; font-weight:700; font-size: 13px; cursor:pointer;">Pagar via PIX</button>
         </div>
     </div>
@@ -201,27 +201,27 @@
 </button>
 
     <div id="loginOverlay" style="display:flex; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.95); align-items:center; justify-content:center; z-index:9999;">
-        <div id="loginBoxInner" style="background:#221014; padding:28px 22px; border-radius:16px; width:90%; max-width:400px; text-align:center; max-height:92vh; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+        <div id="loginBoxInner" style="background:var(--d2); padding:28px 22px; border-radius:16px; width:90%; max-width:400px; text-align:center; max-height:92vh; overflow-y:auto; -webkit-overflow-scrolling:touch;">
             <h1 style="color:#fbf4f5; margin-bottom:8px;">ALDINEICAR</h1>
             <p style="color:#888; margin-bottom:25px;">Sistema Profissional</p>
 
             <div id="loginTabsBar" style="display:flex; gap:8px; margin-bottom:20px;">
-                <button id="tabLogin" data-acao="toggleTab" data-args='["login"]' style="flex:1; padding:12px; background:#b9151c; color:#fff; border:none; border-radius:10px; font-weight:bold;">Entrar</button>
-                <button id="tabSignup" data-acao="toggleTab" data-args='["signup"]' style="flex:1; padding:12px; background:transparent; color:white; border:2px solid #3a1d23; border-radius:10px; font-weight:bold;">Cadastrar</button>
+                <button id="tabLogin" data-acao="toggleTab" data-args='["login"]' style="flex:1; padding:12px; background:var(--brand); color:#fff; border:none; border-radius:10px; font-weight:bold;">Entrar</button>
+                <button id="tabSignup" data-acao="toggleTab" data-args='["signup"]' style="flex:1; padding:12px; background:transparent; color:white; border:2px solid var(--d4); border-radius:10px; font-weight:bold;">Cadastrar</button>
             </div>
 
             <div id="loginForm">
-                <input type="email" id="loginEmail" placeholder="Email" style="width:100%; padding:13px; margin:8px 0; background:#2a151a; border:none; border-radius:10px; color:white;">
-                <input type="password" id="loginPassword" placeholder="Senha" style="width:100%; padding:13px; margin:8px 0; background:#2a151a; border:none; border-radius:10px; color:white;">
+                <input type="email" id="loginEmail" placeholder="Email" style="width:100%; padding:13px; margin:8px 0; background:var(--d3); border:none; border-radius:10px; color:white;">
+                <input type="password" id="loginPassword" placeholder="Senha" style="width:100%; padding:13px; margin:8px 0; background:var(--d3); border:none; border-radius:10px; color:white;">
                 <button data-acao="handleLogin" style="width:100%; padding:14px; background:#d40000; color:white; border:none; border-radius:10px; margin-top:10px; font-weight:bold;">Entrar</button>
                 <button type="button" data-acao="abrirEsqueciSenha" style="width:100%; margin-top:8px; padding:10px; background:transparent; color:#93c5fd; border:none; font-size:13px; font-weight:700; cursor:pointer; text-decoration:underline;">Esqueci a senha</button>
-                <button type="button" id="btnJaPagueiRecuperar" data-acao="cadastroIrParaCriarConta" style="width:100%; margin-top:10px; padding:10px; background:transparent; color:#94a3b8; border:1px solid #3a1d23; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">Já paguei e não liberou? Toque aqui</button>
+                <button type="button" id="btnJaPagueiRecuperar" data-acao="cadastroIrParaCriarConta" style="width:100%; margin-top:10px; padding:10px; background:transparent; color:#94a3b8; border:1px solid var(--d4); border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">Já paguei e não liberou? Toque aqui</button>
             </div>
 
             <div id="signupForm" style="display:none;">
                 <!-- Etapa 1: dados -->
                 <div id="signupEtapaDados">
-                    <div id="signupPlanoBox" style="background:#150b0d; border:1px solid #3a1d23; border-radius:12px; padding:14px; margin-bottom:12px; text-align:left;">
+                    <div id="signupPlanoBox" style="background:var(--d1); border:1px solid var(--d4); border-radius:12px; padding:14px; margin-bottom:12px; text-align:left;">
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                             <div>
                                 <div style="font-size:12px; color:#888; font-weight:700; text-transform:uppercase; letter-spacing:.4px;">Plano de acesso</div>
@@ -234,9 +234,9 @@
                         </div>
                         <p style="margin:10px 0 0; font-size:12px; color:#a1a1aa; line-height:1.4;">Plano mensal de R$ 15,00. O primeiro mês é pago no cadastro. A cada mês você renova; sem pagamento a conta é bloqueada automaticamente.</p>
                     </div>
-                    <input type="text" id="signupName" placeholder="Nome completo" style="width:100%; padding:13px; margin:8px 0; background:#2a151a; border:none; border-radius:10px; color:white;">
-                    <input type="email" id="signupEmail" placeholder="Email" style="width:100%; padding:13px; margin:8px 0; background:#2a151a; border:none; border-radius:10px; color:white;">
-                    <input type="password" id="signupPassword" placeholder="Senha (mín. 6 caracteres)" style="width:100%; padding:13px; margin:8px 0; background:#2a151a; border:none; border-radius:10px; color:white;">
+                    <input type="text" id="signupName" placeholder="Nome completo" style="width:100%; padding:13px; margin:8px 0; background:var(--d3); border:none; border-radius:10px; color:white;">
+                    <input type="email" id="signupEmail" placeholder="Email" style="width:100%; padding:13px; margin:8px 0; background:var(--d3); border:none; border-radius:10px; color:white;">
+                    <input type="password" id="signupPassword" placeholder="Senha (mín. 6 caracteres)" style="width:100%; padding:13px; margin:8px 0; background:var(--d3); border:none; border-radius:10px; color:white;">
                     <button type="button" id="btnSignupContinuar" onclick="iniciarCadastroComPagamento()" style="width:100%; padding:14px; background:#00a651; color:white; border:none; border-radius:10px; margin-top:10px; font-weight:bold;">Continuar para pagamento</button>
                 </div>
 
@@ -245,15 +245,15 @@
                     <button type="button" data-acao="voltarSignupDados" style="background:transparent; border:none; color:#94a3b8; font-size:13px; font-weight:700; padding:0 0 10px; cursor:pointer;">← Voltar</button>
                     <h3 style="margin:0 0 4px; color:#fff; font-size:16px;">Pagamento da ativação</h3>
                     <p id="signupPixInstrucao" style="margin:0 0 12px; color:#888; font-size:12px;">Pague abaixo e confirme para criar sua conta.</p>
-                    <div id="signupPixManualBox" style="background:#0f0708; border:1px solid #3a1d23; border-radius:12px; padding:14px; text-align:center;">
+                    <div id="signupPixManualBox" style="background:var(--d0); border:1px solid var(--d4); border-radius:12px; padding:14px; text-align:center;">
                         <div id="signupPixValor" style="font-size:26px; font-weight:900; color:#22c55e; margin-bottom:10px;">R$ 0,00</div>
                         <div id="signupPixQr" style="display:flex; justify-content:center; min-height:180px; align-items:center; margin-bottom:10px;"></div>
                         <label style="display:block; font-size:11px; color:#888; margin-bottom:4px; text-align:left;">PIX Copia e Cola</label>
-                        <textarea id="signupPixCopia" readonly style="width:100%; height:64px; font-size:10px; background:#150b0d; color:#e4e4e7; border:1px solid #3a1d23; border-radius:8px; padding:8px; resize:none;"></textarea>
-                        <button type="button" data-acao="copiarSignupPix" style="width:100%; margin-top:8px; padding:10px; background:#2a151a; color:#fff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">📋 Copiar código PIX</button>
+                        <textarea id="signupPixCopia" readonly style="width:100%; height:64px; font-size:10px; background:var(--d1); color:#e4e4e7; border:1px solid var(--d4); border-radius:8px; padding:8px; resize:none;"></textarea>
+                        <button type="button" data-acao="copiarSignupPix" style="width:100%; margin-top:8px; padding:10px; background:var(--d3); color:#fff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">📋 Copiar código PIX</button>
                         <p id="signupPixChave" style="margin:10px 0 0; font-size:11px; color:#71717a;"></p>
                     </div>
-                    <div id="signupMpStatusBox" style="display:none; background:#0f0708; border:1px solid #3a1d23; border-radius:12px; padding:16px; text-align:center;">
+                    <div id="signupMpStatusBox" style="display:none; background:var(--d0); border:1px solid var(--d4); border-radius:12px; padding:16px; text-align:center;">
                         <p id="signupMpStatusTxt" style="margin:0; color:#e4e4e7; font-size:14px; font-weight:600;"></p>
                     </div>
                     <button type="button" id="btnSignupConfirmarPagamento" onclick="confirmarPagamentoECriarConta()" style="width:100%; padding:14px; background:#d40000; color:white; border:none; border-radius:10px; margin-top:14px; font-weight:bold;">✓ Já paguei — criar minha conta</button>
@@ -267,7 +267,7 @@
                 <h3 style="color:#fff; margin:0 0 6px; font-size:17px;">Recuperar senha</h3>
                 <p style="color:#94a3b8; font-size:13px; margin:0 0 14px; line-height:1.4;">Digite o e-mail da sua conta. Enviaremos um link para criar uma nova senha.</p>
                 <label style="display:block;font-size:12px;color:#a1a1aa;margin-bottom:4px;">E-mail</label>
-                <input type="email" id="recuperarEmail" placeholder="seu@email.com" style="width:100%; padding:13px; margin:0 0 12px; background:#2a151a; border:none; border-radius:10px; color:white; box-sizing:border-box;">
+                <input type="email" id="recuperarEmail" placeholder="seu@email.com" style="width:100%; padding:13px; margin:0 0 12px; background:var(--d3); border:none; border-radius:10px; color:white; box-sizing:border-box;">
                 <button type="button" id="btnEnviarRecuperacao" data-acao="recuperarSenha" style="width:100%; padding:14px; background:#2563eb; color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">Enviar link de recuperação</button>
                 <p id="esqueciSenhaMsg" style="display:none;margin:12px 0 0;font-size:12px;color:#86efac;line-height:1.4;"></p>
             </div>
@@ -277,11 +277,11 @@
                 <h3 style="color:#fff; margin:0 0 6px; font-size:17px;">Nova senha</h3>
                 <p id="novaSenhaStatus" style="color:#94a3b8; font-size:13px; margin:0 0 14px; line-height:1.4;">Validando link...</p>
                 <label style="display:block;font-size:12px;color:#a1a1aa;margin-bottom:4px;">Nova senha</label>
-                <input type="password" id="novaSenhaRec" placeholder="Mínimo 6 caracteres" style="width:100%; padding:13px; margin:0 0 10px; background:#2a151a; border:none; border-radius:10px; color:white; box-sizing:border-box;">
+                <input type="password" id="novaSenhaRec" placeholder="Mínimo 6 caracteres" style="width:100%; padding:13px; margin:0 0 10px; background:var(--d3); border:none; border-radius:10px; color:white; box-sizing:border-box;">
                 <label style="display:block;font-size:12px;color:#a1a1aa;margin-bottom:4px;">Repetir senha</label>
-                <input type="password" id="novaSenhaRec2" placeholder="Repita a senha" style="width:100%; padding:13px; margin:0 0 12px; background:#2a151a; border:none; border-radius:10px; color:white; box-sizing:border-box;">
+                <input type="password" id="novaSenhaRec2" placeholder="Repita a senha" style="width:100%; padding:13px; margin:0 0 12px; background:var(--d3); border:none; border-radius:10px; color:white; box-sizing:border-box;">
                 <button type="button" id="btnSalvarNovaSenha" data-acao="salvarNovaSenhaRecuperacao" style="width:100%; padding:14px; background:#16a34a; color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">Salvar nova senha</button>
-                <button type="button" data-acao="voltarParaLogin" style="width:100%; margin-top:10px; padding:10px; background:transparent; color:#94a3b8; border:1px solid #3a1d23; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">Voltar ao login</button>
+                <button type="button" data-acao="voltarParaLogin" style="width:100%; margin-top:10px; padding:10px; background:transparent; color:#94a3b8; border:1px solid var(--d4); border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">Voltar ao login</button>
             </div>
 </div>
         </div>
@@ -414,6 +414,12 @@
                                 <div class="ini-topo">
                                     <p id="iniData"></p>
                                     <h2 id="iniOla">Olá, oficina</h2>
+                                </div>
+                                <div class="ini-atalhos">
+                                    <button type="button" data-acao="mostrarAba" data-args='["agenda"]'>Agenda</button>
+                                    <button type="button" data-acao="mostrarAba" data-args='["clientes"]'>Clientes</button>
+                                    <button type="button" data-acao="mostrarAba" data-args='["materiais"]'>Materiais</button>
+                                    <button type="button" data-acao="mostrarAba" data-args='["loja"]'>Loja</button>
                                 </div>
                                 <div class="ini-grade">
                                     <div class="ini-col">
@@ -731,7 +737,7 @@
 </div>
 
 
-                        <div id="aba-materiais">
+                        <div id="aba-materiais" style="display:none">
     <div class="mat-topo">
         <h2>Materiais</h2>
         <button type="button" class="mat-novo" data-acao="abrirModal">+ Novo</button>
@@ -752,7 +758,7 @@
 <div id="aba-pdfeditor" style="display:none"></div>
 
                             <div id="conteudo-logistica-eletricista" style="display:none; margin-top:15px; padding: 24px; background: white; border-radius: 12px; border: 1px solid #e2e8f0;">
-                            <h4 style="margin-top: 0; color: #2a151a; font-size: 15px;">📋 CÁLCULO DE DESLOCAMENTO</h4>
+                            <h4 style="margin-top: 0; color: var(--d3); font-size: 15px;">📋 CÁLCULO DE DESLOCAMENTO</h4>
                             <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">Preencha os dados abaixo para adicionar automaticamente o custo de gasolina ao resumo.</p>
                             <div class="row-inputs-logistica">
                             <div class="form-group">
@@ -1076,7 +1082,7 @@
 <section class="cfg-sec" data-sec="dados">
 <div class="cfg-topo"><button type="button" class="cfg-voltar" data-acao="cfgAbrir" data-args='[""]' aria-label="Voltar">‹</button><h3>Dados da oficina</h3></div>
 <label style="font-size:11px; font-weight:bold; color:#ff9aa0; display:block; margin-top:10px;">RAMO DE ATUAÇÃO / ESPECIALIDADE</label>
-            <select id="oficinaProfissao" style="background:#2a151a; color:white; border:none; padding:12px; width:100%; border-radius:8px; margin-top:6px;">
+            <select id="oficinaProfissao" style="background:var(--d3); color:white; border:none; padding:12px; width:100%; border-radius:8px; margin-top:6px;">
             <option value="pintor">🎨 Pintura Automotiva</option>
             <option value="mecanico">🔧 Mecânica Geral</option>
             <option value="eletricista">⚡ Elétrica (Construção)</option>
@@ -1085,7 +1091,7 @@
             </select>
 <p class="cfg-nota">Trocar o ramo pode carregar outra lista de materiais.</p>
 <label style="font-size:11px; font-weight:bold; color:#ff9aa0; display:block; margin-top:10px;">LOGO DA OFICINA</label>
-            <input type="file" id="oficinaLogoFile" accept="image/*" data-acao-change="processarNovaLogo" data-args-change='[{"$":"this"}]' style="background: #2a151a; color: white; border: none; padding: 5px;">
+            <input type="file" id="oficinaLogoFile" accept="image/*" data-acao-change="processarNovaLogo" data-args-change='[{"$":"this"}]' style="background: var(--d3); color: white; border: none; padding: 5px;">
             <div id="previewLogoModal" style="margin-top: 5px; text-align: center;"></div>
 <label style="font-size:11px; font-weight:bold; color:#ff9aa0; display:block; margin-top:10px;">NOME COMERCIAL</label>
             <input type="text" id="oficinaNome" placeholder="Nome Comercial" value="ALDINEICAR">
@@ -1108,7 +1114,7 @@
             <p style="font-size:11px;color:#94a3b8;margin:4px 0 10px;line-height:1.45;">Conecte a conta Mercado Pago da oficina com <b>um toque</b>. O cliente paga e o dinheiro cai <b>na conta dela</b>, com confirmação automática. Não precisa copiar token.</p>
             <p id="oficinaMpStatus" style="font-size:12px;margin:0 0 10px;color:#94a3b8;"></p>
             <button type="button" id="btnConectarMp" data-acao="conectarMercadoPagoOficina" style="width:100%;padding:14px;background:linear-gradient(135deg,#009ee3,#007eb5);color:#fff;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:8px;">🔗 Conectar Mercado Pago</button>
-            <button type="button" id="btnDesconectarMp" data-acao="desconectarMercadoPagoOficina" style="display:none;width:100%;padding:12px;background:#3a1d23;color:#e4e4e7;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">Desconectar Mercado Pago</button>
+            <button type="button" id="btnDesconectarMp" data-acao="desconectarMercadoPagoOficina" style="display:none;width:100%;padding:12px;background:var(--d4);color:#e4e4e7;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">Desconectar Mercado Pago</button>
             <input type="hidden" id="oficinaMpToken" value="">
 </section>
 <section class="cfg-sec" data-sec="vitrine">
@@ -1126,21 +1132,18 @@
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
               <button type="button" id="btn-toggle-notif" onclick="alternarNotificacoes()" style="flex:1;min-width:140px;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;background:#10b981;color:#fff;">🔔 Ativadas</button>
               <label style="font-size:12px;color:#e2e8f0;font-weight:700;">Horário do aviso
-                <input type="time" id="alarmeAgendaHora" value="18:00" data-acao-change="salvarHoraAlarmeAgenda" data-args-change='[{"$":"this.value"}]' style="display:block;margin-top:4px;padding:10px;border-radius:8px;border:1px solid #3a1d23;background:#2a151a;color:#fff;font-weight:700;">
+                <input type="time" id="alarmeAgendaHora" value="18:00" data-acao-change="salvarHoraAlarmeAgenda" data-args-change='[{"$":"this.value"}]' style="display:block;margin-top:4px;padding:10px;border-radius:8px;border:1px solid var(--d4);background:var(--d3);color:#fff;font-weight:700;">
               </label>
             </div>
-            <button type="button" data-acao="testarAlarmeAgenda" style="width:100%;padding:11px;margin-bottom:10px;background:#3a1d23;color:#e2e8f0;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">🔔 Testar alarme agora</button>
+            <button type="button" data-acao="testarAlarmeAgenda" style="width:100%;padding:11px;margin-bottom:10px;background:var(--d4);color:#e2e8f0;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;">🔔 Testar alarme agora</button>
 </section>
 <section class="cfg-sec" data-sec="aparencia">
 <div class="cfg-topo"><button type="button" class="cfg-voltar" data-acao="cfgAbrir" data-args='[""]' aria-label="Voltar">‹</button><h3>Aparência</h3></div>
-<p style="font-size:11px;color:#94a3b8;margin:4px 0 10px;line-height:1.45;">Escolha o tema claro ou escuro do aplicativo.</p>
-            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-              <button type="button" id="btnToggleTema" data-acao="alternarTemaApp" style="flex:1;min-width:140px;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;background:#2a151a;color:#e2e8f0;">🌙 Tema escuro</button>
-              <select id="selectTemaApp" data-acao-change="definirTemaApp" data-args-change='[{"$":"this.value"}]' style="flex:1;min-width:120px;padding:12px;border-radius:10px;border:1px solid #3a1d23;background:#221014;color:#fff;font-weight:700;">
-                <option value="light">Claro</option>
-                <option value="dark">Escuro</option>
-              </select>
-            </div>
+<h4 class="ap-t">Tema</h4>
+<div class="ap-grade" id="apTemas"></div>
+<h4 class="ap-t">Layout</h4>
+<div class="ap-grade" id="apLayouts"></div>
+<p class="ap-nota">A escolha vale na hora e fica salva neste aparelho.</p>
 </section>
 </div>
 </div>
@@ -1155,7 +1158,7 @@
     <input type="hidden" id="editandoId">
 
     <div id="modalConfirmar" class="modal">
-        <div class="modal-content" style="max-width:350px; text-align:center; background:white; color:#3a1d23;">
+        <div class="modal-content" style="max-width:350px; text-align:center; background:white; color:var(--d4);">
             <h2 style="margin-bottom:15px;">Confirmar exclusão</h2>
             <p id="textoConfirmacao" style="margin-bottom:20px; font-size:15px; color:#666;">Deseja realmente excluir?</p>
             <div style="display:flex; gap:10px;">

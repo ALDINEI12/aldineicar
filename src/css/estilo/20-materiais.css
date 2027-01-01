@@ -5,7 +5,7 @@
 #aba-materiais .mat-novo { min-height: 44px; padding: 0 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; font-weight: 700; }
 #aba-materiais #botoesCategorias { display: flex; flex-wrap: wrap !important; gap: 6px; margin-bottom: 12px; overflow: visible; padding: 0; }
 #aba-materiais #botoesCategorias button { min-height: 40px; padding: 0 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; font-size: 14px; font-weight: 500; }
-#aba-materiais #botoesCategorias button.active { background: #221014 !important; border-color: #221014 !important; color: #fff !important; }
+#aba-materiais #botoesCategorias button.active { background: var(--d2) !important; border-color: var(--d2) !important; color: #fff !important; }
 html[data-theme="dark"] #aba-materiais #botoesCategorias button.active { background: #b91c1c !important; border-color: #b91c1c !important; }
 #aba-materiais .mat-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap: 28px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
 #aba-materiais .mat-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -18,7 +18,7 @@ html[data-theme="dark"] #aba-materiais #botoesCategorias button.active { backgro
 #aba-materiais .mat-qtd span { min-width: 26px; text-align: center; font-size: 17px; font-weight: 700; color: var(--ink); }
 #aba-materiais .mat-qtd button { width: 44px; height: 44px; padding: 0; border-radius: 10px; font-size: 20px; }
 #aba-materiais .mat-qtd .mat-menos { background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); }
-#aba-materiais .mat-qtd .mat-mais { background: #221014 !important; color: #fff !important; border: 0; }
+#aba-materiais .mat-qtd .mat-mais { background: var(--d2) !important; color: #fff !important; border: 0; }
 html[data-theme="dark"] #aba-materiais .mat-qtd .mat-mais { background: #b91c1c !important; }
 #aba-materiais .lista-vazia { padding: 24px 0; grid-column: 1 / -1; text-align: center; }
 #aba-materiais .mat-barra { position: sticky; bottom: calc(var(--nav-h) + 8px + env(safe-area-inset-bottom, 0px)); z-index: 20; margin-top: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); }

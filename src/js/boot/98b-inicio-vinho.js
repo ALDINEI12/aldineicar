@@ -3,10 +3,6 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
 
-  var temaOriginal = window.aplicarTema;
-  window.obterTemaAtual = function () { return 'dark'; };
-  if (temaOriginal) window.aplicarTema = function () { temaOriginal('dark'); };
-
   function lucroSemana() {
     var ini = new Date(); ini.setDate(ini.getDate() - 6); ini.setHours(0, 0, 0, 0);
     var fim = new Date(); fim.setHours(23, 59, 59, 999);
@@ -73,7 +69,7 @@
   var olho = window.toggleDashValores;
   if (olho) window.toggleDashValores = function () { olho.apply(this, arguments); seguro(); };
 
-  function iniciar() { window.aplicarTema('dark'); seguro(); }
+  function iniciar() { seguro(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
   setInterval(function () { var a = $('aba-dashboard'); if (a && a.style.display !== 'none' && !document.hidden) seguro(); }, 60000);
 })();

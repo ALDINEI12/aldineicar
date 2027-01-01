@@ -67,5 +67,6 @@
  "boot/98-proximo-atendimento.js",
  "boot/97-novo-layout.js",
  "boot/98b-inicio-vinho.js",
+ "boot/98c-aparencia.js",
  "boot/99-pwa-registrar-sw.js"
 ]

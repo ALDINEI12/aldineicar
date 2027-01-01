@@ -1,7 +1,7 @@
 /* ---------- 10. Tela de login ---------- */
-body #loginOverlay { background: #0f0708 !important; }
+body #loginOverlay { background: var(--d0) !important; }
 body #loginBoxInner {
-  background: #150b0d !important;
+  background: var(--d1) !important;
   border: 1px solid rgba(255, 255, 255, .09);
   border-top: 4px solid var(--brand);
   border-radius: 14px !important;
@@ -17,8 +17,8 @@ body #loginBoxInner h1 {
 }
 body #loginBoxInner p { color: var(--chrome-muted) !important; }
 body #loginBoxInner input {
-  background: #221014 !important;
-  border: 1px solid #3a1d23 !important;
+  background: var(--d2) !important;
+  border: 1px solid var(--d4) !important;
   border-radius: var(--radius-sm) !important;
   font-size: 16px;
 }

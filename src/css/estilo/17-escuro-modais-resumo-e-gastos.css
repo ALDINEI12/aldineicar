@@ -8,7 +8,7 @@ html[data-theme="dark"] #modalOficina .modal-content {
 /* ===== RF ===== */
 html[data-theme="dark"] .rf-page,
 html[data-theme="dark"] .rf-track {
-  background: #150b0d !important;
+  background: var(--d1) !important;
   color: #ffffff !important;
 }
 html[data-theme="dark"] .rf-dots {
@@ -22,7 +22,7 @@ html[data-theme="dark"] .rf-legend-val {
 
 /* ===== GASTOS ===== */
 html[data-theme="dark"] .gasto-cat {
-  background: #3a1d23 !important;
+  background: var(--d4) !important;
   color: #e2e8f0 !important;
   border-color: var(--line-2) !important;
 }
@@ -31,13 +31,13 @@ html[data-theme="dark"] .gasto-valor {
 }
 
 /* ===== INLINE RESIDUAL (HTML style="") ===== */
-html[data-theme="dark"] [style*="color:#221014"],
-html[data-theme="dark"] [style*="color: #221014"],
-html[data-theme="dark"] [style*="color:#0f0708"],
-html[data-theme="dark"] [style*="color:#3a1d23"],
+html[data-theme="dark"] [style*="color:var(--d2)"],
+html[data-theme="dark"] [style*="color: var(--d2)"],
+html[data-theme="dark"] [style*="color:var(--d0)"],
+html[data-theme="dark"] [style*="color:var(--d4)"],
 html[data-theme="dark"] [style*="color:#555"],
-html[data-theme="dark"] [style*="color:#2a151a"],
-html[data-theme="dark"] [style*="color:#3a1d23"],
+html[data-theme="dark"] [style*="color:var(--d3)"],
+html[data-theme="dark"] [style*="color:var(--d4)"],
 html[data-theme="dark"] [style*="color:#475569"],
 html[data-theme="dark"] [style*="color:#64748b"] {
   color: #e2e8f0 !important;
@@ -50,6 +50,6 @@ html[data-theme="dark"] [style*="background:#f8fafc"],
 html[data-theme="dark"] [style*="background: #f8fafc"],
 html[data-theme="dark"] [style*="background:#f1f5f9"],
 html[data-theme="dark"] [style*="background: #f1f5f9"] {
-  background: #2a151a !important;
+  background: var(--d3) !important;
   color: #ffffff !important;
 }

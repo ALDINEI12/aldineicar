@@ -8,13 +8,13 @@
 #aba-gastos .gv-resumo b { font: 700 28px var(--font-display); }
 #aba-gastos .gv-resumo .falta b { color: var(--brand); }
 #aba-gastos .gv-linha { display: flex; align-items: center; gap: 12px; }
-#aba-gastos .gv-dia { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 700 20px var(--font-display); background: #3a1d23; color: #fff; }
+#aba-gastos .gv-dia { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 700 20px var(--font-display); background: var(--d4); color: #fff; }
 #aba-gastos .urgente .gv-dia { background: #b91c1c; }
 #aba-gastos .paga .gv-dia { background: #64748b; }
 #aba-gastos .gv-info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #aba-gastos .gv-info span { display: block; font-size: 13px; color: var(--muted); }
 #aba-gastos .gv-valor { white-space: nowrap; }
-#aba-gastos .gv-pagar { width: 100%; min-height: 46px; margin-top: 10px; border: 0; border-radius: 12px; background: #b9151c; color: #fff; font-weight: 700; }
+#aba-gastos .gv-pagar { width: 100%; min-height: 46px; margin-top: 10px; border: 0; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 700; }
 #aba-gastos .gv-digitar { display: flex; align-items: center; gap: 10px; margin-top: 10px; white-space: nowrap; }
 #aba-gastos .gv-digitar input { flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); color: var(--ink); }
 #aba-gastos summary { cursor: pointer; font-size: 13px; color: var(--muted); padding-top: 8px; }

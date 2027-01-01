@@ -55,7 +55,8 @@ async function handleLogin() {
  if (data && data.user) {
  await carregarDadosDoUsuario(data.user.id);
  document.getElementById('loginOverlay').style.display = 'none';
- mostrarAba('materiais');
+ window.__abriuInicio = true;
+ mostrarAba('dashboard');
  }
  } catch (err) {
  console.error("Erro no login:", err); mostrarToast("Erro ao entrar: " + ((err && err.message) || "conexão ou servidor"), "erro");
@@ -66,6 +67,7 @@ async function handleLogin() {
  }
 
 async function handleLogout() {
+ window.__abriuInicio = false;
  try { if (typeof salvarNoBancoAgora === 'function') await salvarNoBancoAgora(true); } catch (e) {}
  await supabaseClient.auth.signOut();
  usuarioAtualId = null;

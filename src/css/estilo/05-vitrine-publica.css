@@ -35,15 +35,15 @@
 }
 
 .vt-logo span {
-  color: #b9151c;
+  color: var(--brand);
 }
 
 .vt-badge {
   font-size: 10px;
   font-weight: 800;
   color: #a1a1aa;
-  background: #150b0d;
-  border: 1px solid #2a151a;
+  background: var(--d1);
+  border: 1px solid var(--d3);
   padding: 3px 8px;
   border-radius: 999px;
 }
@@ -53,7 +53,7 @@
   background:
     linear-gradient(
       135deg,
-      #b9151c,
+      var(--brand),
       #b91c1c);
   color: #fff;
   border: none;
@@ -74,9 +74,9 @@
   background:
     linear-gradient(
       145deg,
-      #150b0d 0%,
-      #150b0d 100%);
-  border: 1px solid #2a151a;
+      var(--d1) 0%,
+      var(--d1) 100%);
+  border: 1px solid var(--d3);
   border-radius: 20px;
   padding: 24px 20px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, .3);
@@ -101,7 +101,7 @@
 .vt-btn-outline {
   background: transparent;
   color: #fff;
-  border: 1px solid #3a1d23;
+  border: 1px solid var(--d4);
   padding: 11px 14px;
   border-radius: 12px;
   font-weight: 700;
@@ -158,15 +158,15 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 800;
-  border: 1px solid #3a1d23;
-  background: #150b0d;
+  border: 1px solid var(--d4);
+  background: var(--d1);
   color: #a1a1aa;
   transition: .15s ease;
 }
 
 .vt-chip.active {
-  background: #b9151c;
-  border-color: #b9151c;
+  background: var(--brand);
+  border-color: var(--brand);
   color: #fff;
   box-shadow: 0 6px 16px rgba(220, 38, 38, .3);
 }
@@ -198,7 +198,7 @@
 }
 
 .vt-card {
-  background: #150b0d;
+  background: var(--d1);
   border: 1px solid rgba(255, 255, 255, .06);
   border-radius: 22px;
   overflow: hidden;
@@ -258,7 +258,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #0f0708;
+  background: var(--d0);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -270,7 +270,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  background: #0f0708;
+  background: var(--d0);
 }
 
 .vt-card-cat {
@@ -329,7 +329,7 @@
   gap: 8px;
   margin-top: 6px;
   padding-top: 10px;
-  border-top: 1px solid #2a151a;
+  border-top: 1px solid var(--d3);
 }
 
 .vt-card-price {
@@ -383,7 +383,7 @@
 .vt-footer {
   text-align: center;
   padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid #221014;
+  border-top: 1px solid var(--d2);
   color: #52525b;
   font-size: 12px;
 }
@@ -613,7 +613,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #b9151c;
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -708,8 +708,8 @@ body,
 
 .vt-tab {
   flex: 1;
-  border: 1px solid #3a1d23;
-  background: #150b0d;
+  border: 1px solid var(--d4);
+  background: var(--d1);
   color: #a1a1aa;
   border-radius: 12px;
   padding: 12px 10px;
@@ -718,8 +718,8 @@ body,
 }
 
 .vt-tab.active {
-  background: #b9151c;
-  border-color: #b9151c;
+  background: var(--brand);
+  border-color: var(--brand);
   color: #fff;
 }
 
@@ -772,8 +772,8 @@ body,
 }
 
 .vt-servico-card {
-  background: #150b0d;
-  border: 1px solid #2a151a;
+  background: var(--d1);
+  border: 1px solid var(--d3);
   border-radius: 16px;
   padding: 16px;
 }
@@ -796,7 +796,7 @@ body,
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  border-top: 1px solid #2a151a;
+  border-top: 1px solid var(--d3);
   padding-top: 12px;
 }
 
@@ -807,7 +807,7 @@ body,
 }
 
 .vt-servico-btn {
-  background: #b9151c;
+  background: var(--brand);
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -935,8 +935,8 @@ body {
     background:
       linear-gradient(
         180deg,
-        #221014 0%,
-        #150b0d 100%) !important;
+        var(--d2) 0%,
+        var(--d1) 100%) !important;
     align-self: stretch !important;
     position: fixed !important;
     top: var(--header-h,64px) !important;
@@ -1056,8 +1056,8 @@ body {
 
 .vt-tab {
   flex: 1;
-  border: 1px solid #3a1d23;
-  background: #150b0d;
+  border: 1px solid var(--d4);
+  background: var(--d1);
   color: #a1a1aa;
   border-radius: 12px;
   padding: 12px 10px;
@@ -1066,8 +1066,8 @@ body {
 }
 
 .vt-tab.active {
-  background: #b9151c;
-  border-color: #b9151c;
+  background: var(--brand);
+  border-color: var(--brand);
   color: #fff;
   box-shadow: 0 8px 18px rgba(220, 38, 38, .3);
 }
@@ -1085,8 +1085,8 @@ body {
 }
 
 .vt-servico-card {
-  background: #150b0d;
-  border: 1px solid #2a151a;
+  background: var(--d1);
+  border: 1px solid var(--d3);
   border-radius: 16px;
   padding: 16px;
 }
@@ -1110,7 +1110,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  border-top: 1px solid #2a151a;
+  border-top: 1px solid var(--d3);
   padding-top: 12px;
 }
 
@@ -1124,7 +1124,7 @@ body {
   background:
     linear-gradient(
       135deg,
-      #b9151c,
+      var(--brand),
       #b91c1c);
   color: #fff;
   border: none;
@@ -1162,7 +1162,7 @@ body {
   display: block;
   font-size: 13px;
   font-weight: 800;
-  color: #b9151c;
+  color: var(--brand);
 }
 
 .servico-admin-item small {
@@ -1226,12 +1226,12 @@ body {
     overflow: visible !important;
     padding: 22px 12px 24px !important;
     margin: 0 !important;
-    background: #150b0d !important;
+    background: var(--d1) !important;
     background-image:
       linear-gradient(
         180deg,
-        #221014 0%,
-        #150b0d 100%) !important;
+        var(--d2) 0%,
+        var(--d1) 100%) !important;
     border-right: 1px solid rgba(255, 255, 255, .05) !important;
     gap: 4px !important;
     box-sizing: border-box !important;
@@ -1311,13 +1311,13 @@ body {
     max-height: none !important;
     position: relative !important;
     top: auto !important;
-    background: #150b0d !important;
+    background: var(--d1) !important;
     background-image:
       linear-gradient(
         180deg,
-        #221014 0%,
-        #150b0d 40%,
-        #150b0d 100%) !important;
+        var(--d2) 0%,
+        var(--d1) 40%,
+        var(--d1) 100%) !important;
   }
   .container::before {
     content: "";
@@ -1326,7 +1326,7 @@ body {
     top: 0;
     bottom: 0;
     width: 248px;
-    background: #150b0d;
+    background: var(--d1);
     z-index: 0;
     pointer-events: none;
   }
@@ -1522,8 +1522,8 @@ body {
 }
 
 .modal-agendamento-sheet {
-  background: #150b0d;
-  border: 1px solid #2a151a;
+  background: var(--d1);
+  border: 1px solid var(--d3);
   border-radius: 18px 18px 0 0;
   width: 100%;
   max-width: 480px;
@@ -1548,7 +1548,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 16px 16px 12px;
-  border-bottom: 1px solid #2a151a;
+  border-bottom: 1px solid var(--d3);
   flex-shrink: 0;
 }
 
@@ -1571,7 +1571,7 @@ body {
   height: 36px;
   border: none;
   border-radius: 10px;
-  background: #2a151a;
+  background: var(--d3);
   color: #a1a1aa;
   font-size: 16px;
   font-weight: 700;
@@ -1591,6 +1591,6 @@ body {
   display: flex;
   gap: 8px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid #2a151a;
-  background: #150b0d;
+  border-top: 1px solid var(--d3);
+  background: var(--d1);
 }

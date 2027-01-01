@@ -1,5 +1,5 @@
 /* Correções do modo escuro: só cores, o layout não muda */
-html[data-theme="dark"] { --brand: #b9151c; --brand-2: #b91c1c; }
+html[data-theme="dark"] { --brand: var(--brand); --brand-2: #b91c1c; }
 html[data-theme="dark"] body .dash-fat-card :is(.dash-fat-label, .dash-fat-valor, .dash-fat-hint, .dash-fat-icon, .dash-fat-eye, .dash-fat-expand) { color: #1c1300 !important; }
-html[data-theme="dark"] body #btn-resumo-flutuante { background: #b9151c !important; }
-html[data-theme="dark"] body :is(#servVitrineFotoPreview, .btn-foto-escolher) { background: #150b0d !important; color: #e6e8ec !important; border-color: #3a1d23 !important; }
+html[data-theme="dark"] body #btn-resumo-flutuante { background: var(--brand) !important; }
+html[data-theme="dark"] body :is(#servVitrineFotoPreview, .btn-foto-escolher) { background: var(--d1) !important; color: #e6e8ec !important; border-color: var(--d4) !important; }

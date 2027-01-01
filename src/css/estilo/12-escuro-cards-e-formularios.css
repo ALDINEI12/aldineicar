@@ -33,7 +33,7 @@ html[data-theme="dark"] .grupo-card-head,
 html[data-theme="dark"] .grupo-card-summary,
 html[data-theme="dark"] summary.grupo-card-summary,
 html[data-theme="dark"] .grupo-card > summary {
-  background: #150b0d !important;
+  background: var(--d1) !important;
   color: #ffffff !important;
 }
 html[data-theme="dark"] .grupo-card-body {
@@ -45,7 +45,7 @@ html[data-theme="dark"] .grupo-card-body {
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea {
-  background: #221014 !important;
+  background: var(--d2) !important;
   color: #ffffff !important;
   border-color: var(--line-2) !important;
 }

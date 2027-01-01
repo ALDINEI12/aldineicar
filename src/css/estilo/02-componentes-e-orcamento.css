@@ -46,7 +46,7 @@
 
 .mat-icon-del {
   background: #fff5f5;
-  color: #b9151c;
+  color: var(--brand);
 }
 
 .mat-icon-btn:hover {
@@ -417,7 +417,7 @@
 }
 
 .kpi-red::before {
-  background: #b9151c;
+  background: var(--brand);
 }
 
 .kpi-blue::before {
@@ -600,7 +600,7 @@
 }
 
 .val-neg {
-  color: #b9151c !important;
+  color: var(--brand) !important;
   font-weight: 800;
 }
 

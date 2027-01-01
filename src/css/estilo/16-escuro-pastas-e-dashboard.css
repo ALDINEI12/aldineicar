@@ -1,13 +1,13 @@
 /* ===== PASTAS CIDADE ===== */
 html[data-theme="dark"] .cidade-pasta-head {
-  background: linear-gradient(180deg, #2a151a, #221014) !important;
+  background: linear-gradient(180deg, var(--d3), var(--d2)) !important;
   color: #ffffff !important;
 }
 html[data-theme="dark"] .cidade-pasta-head.aberta {
   background: linear-gradient(180deg, #3b1d0f, #1c1209) !important;
 }
 html[data-theme="dark"] .cidade-pasta-body {
-  background: #150b0d !important;
+  background: var(--d1) !important;
 }
 html[data-theme="dark"] .cidade-pasta-nome {
   color: #ffffff !important;
@@ -21,7 +21,7 @@ html[data-theme="dark"] .rf-hero-valor {
   color: #ffffff !important;
 }
 html[data-theme="dark"] .dash-table th {
-  background: #221014 !important;
+  background: var(--d2) !important;
   color: #94a3b8 !important;
   border-color: var(--line) !important;
 }
@@ -30,7 +30,7 @@ html[data-theme="dark"] .dash-table td {
   border-color: var(--line) !important;
 }
 html[data-theme="dark"] .dash-ag-item {
-  background: #3a1d23 !important;
+  background: var(--d4) !important;
   color: #ffffff !important;
   border-color: var(--line) !important;
 }
