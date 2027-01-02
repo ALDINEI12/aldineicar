@@ -3,6 +3,7 @@
         <h2>Materiais</h2>
         <button type="button" class="mat-novo" data-acao="abrirModal">+ Novo</button>
     </div>
+    <input type="text" class="search mat-busca" placeholder="Buscar materiais..." data-acao-keyup="buscar" data-args-keyup='[{"$":"this.value"}]'>
     <div class="categorias-materiais" id="botoesCategorias"></div>
     <div class="mat-lista" id="lista"></div>
     <div class="mat-barra">

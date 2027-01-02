@@ -21,11 +21,11 @@
     <link rel="stylesheet" href="estilo.527b57ec.css">
     <link rel="stylesheet" href="tema.438b283a.css">
     <!-- Visual "app de celular" (claro). Para voltar ao visual anterior, remova só a linha abaixo. -->
-    <link rel="stylesheet" href="visual.6271c724.css">
+    <link rel="stylesheet" href="visual.cdfe3977.css">
 
     <!-- Supabase: necessário no login. Chart.js / jsPDF / QRCode entram sob demanda (lazy). -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="app.95f521cd.js"></script>
+    <script src="app.194ddd6d.js"></script>
 </head>
 <body>
 
@@ -298,7 +298,6 @@
                     ● Online
                 </span>
             </div>
-            <input type="text" class="search" placeholder="Buscar materiais..." data-acao-keyup="buscar" data-args-keyup='[{"$":"this.value"}]'>
         </header>
 
         <div class="container">
@@ -307,7 +306,7 @@
               <div class="side-brand-mark">A</div>
               <div class="side-brand-txt">
                 <strong>ALDINEICAR</strong>
-                <span>Gestão de oficina</span>
+                
               </div>
             </div>
 
@@ -742,6 +741,7 @@
         <h2>Materiais</h2>
         <button type="button" class="mat-novo" data-acao="abrirModal">+ Novo</button>
     </div>
+    <input type="text" class="search mat-busca" placeholder="Buscar materiais..." data-acao-keyup="buscar" data-args-keyup='[{"$":"this.value"}]'>
     <div class="categorias-materiais" id="botoesCategorias"></div>
     <div class="mat-lista" id="lista"></div>
     <div class="mat-barra">
@@ -1143,6 +1143,9 @@
 <div class="ap-grade" id="apTemas"></div>
 <h4 class="ap-t">Layout</h4>
 <div class="ap-grade" id="apLayouts"></div>
+<h4 class="ap-t">Descanso de tela</h4>
+<select id="apDescanso" aria-label="Descanso de tela"><option value="0">Desligado</option><option value="1">Após 1 minuto</option><option value="2">Após 2 minutos</option><option value="5">Após 5 minutos</option></select>
+<button type="button" id="apTour" class="ap-tourbtn">Ver o tour de novo</button>
 <p class="ap-nota">A escolha vale na hora e fica salva neste aparelho.</p>
 </section>
 </div>

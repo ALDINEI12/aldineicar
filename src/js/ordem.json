@@ -68,5 +68,6 @@
  "boot/97-novo-layout.js",
  "boot/98b-inicio-vinho.js",
  "boot/98c-aparencia.js",
+ "boot/98d-extras.js",
  "boot/99-pwa-registrar-sw.js"
 ]

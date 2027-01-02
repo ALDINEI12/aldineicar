@@ -72,7 +72,7 @@ function obterDisponibilidadePadrao() {
  return {
  diasSemana: { '0': false, '1': true, '2': true, '3': true, '4': true, '5': true, '6': false },
  horarios: HORARIOS_PADRAO_AGENDA.slice(),
- bloqueados: []
+ bloqueados: [], bloqueios: []
  };
 }
 
@@ -84,7 +84,8 @@ function obterDisponibilidadeOficina(fonte) {
  return {
  diasSemana: Object.assign({}, base.diasSemana, d.diasSemana || {}),
  horarios: Array.isArray(d.horarios) && d.horarios.length ? d.horarios.slice() : base.horarios,
- bloqueados: Array.isArray(d.bloqueados) ? d.bloqueados.slice() : []
+ bloqueados: Array.isArray(d.bloqueados) ? d.bloqueados.slice() : [],
+    bloqueios: Array.isArray(d.bloqueios) ? d.bloqueios.slice() : []
  };
 }
 
