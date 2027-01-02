@@ -11,7 +11,7 @@
     dourado: ['Preto e dourado', 0, '#0c0b08', '#1a1812', '#38321f', '#faf6e9', '#c4bb9c', '#8a6a12', '#64490a'],
     sol: ['Sol forte', 1, '#ffffff', '#f0f0f0', '#555555', '#000000', '#222222', '#000000', '#000000']
   };
-  var LAYOUTS = { A: 'Lateral', B: 'Menu no topo', C: 'Compacto', D: 'Botões grandes' };
+  var LAYOUTS = { A: 'Lateral', B: 'Menu no topo', C: 'Compacto', D: 'Botões grandes', E: 'Menu à direita', F: 'Menu flutuante', G: 'Foco central', H: 'Carros primeiro' };
   var $ = function (id) { return document.getElementById(id); };
   var ler = function (k, padrao, lista) { try { var v = localStorage.getItem(k); return lista[v] ? v : padrao; } catch (e) { return padrao; } };
   var tema = ler('ap_tema', 'vinho', TEMAS), layout = ler('ap_layout', 'A', LAYOUTS);
@@ -26,17 +26,24 @@
       chrome: claro ? t[3] : t[2], 'chrome-2': t[3], 'chrome-line': t[4], 'chrome-ink': t[5], 'chrome-muted': t[6], d0: d[0], d1: d[1], d2: d[2], d3: d[3], d4: d[4] };
     estilo.textContent = 'html:root[data-cor][data-theme]{' + Object.keys(v).map(function (k) { return '--' + k + ':' + v[k] + '!important'; }).join(';') + ';color-scheme:' + (claro ? 'light' : 'dark') + '}' +
       (tema === 'sol' ? 'html[data-cor="sol"] .ini-lucro,html[data-cor="sol"] .ini-lucro .ini-mini{background:#ffd400!important;color:#000!important}' : '');
-    menuTopo();
+    posicionarMenu();
     var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = v.chrome;
   }
-  /* menu no topo: estilo direto no elemento, porque o CSS antigo do menu tem prioridade maior */
-  function menuTopo() {
+  /* posição do menu no computador: estilo direto no elemento, porque o CSS antigo do menu tem prioridade maior */
+  var USADAS = ['position','top','left','right','bottom','width','max-width','min-width','height','min-height','transform','flex-direction','overflow-x','z-index','border-radius','box-shadow'];
+  function posicionarMenu() {
     var m = $('appSidebar'); if (!m) return;
-    var p = { position: 'fixed', top: '0', left: '0', right: '0', bottom: 'auto', width: '100%', 'max-width': 'none', 'min-width': '0', height: '64px', 'min-height': '64px', transform: 'none', 'flex-direction': 'row', 'overflow-x': 'auto' };
-    var ligar = layout === 'B' && innerWidth >= 993;
-    Object.keys(p).forEach(function (k) { if (ligar) m.style.setProperty(k, p[k], 'important'); else m.style.removeProperty(k); });
+    USADAS.forEach(function (k) { m.style.removeProperty(k); });
+    if (innerWidth < 993) return;
+    var p = { 'z-index': '300' };
+    var barra = { position: 'fixed', width: 'auto', 'max-width': 'none', 'min-width': '0', height: '64px', 'min-height': '64px', transform: 'none', 'flex-direction': 'row', 'overflow-x': 'auto' };
+    if (layout === 'B') Object.assign(p, barra, { top: '0', left: '0', right: '0', bottom: 'auto', width: '100%' });
+    if (layout === 'F') Object.assign(p, barra, { top: 'auto', left: '50%', right: 'auto', bottom: '14px', transform: 'translateX(-50%)', width: 'max-content', 'max-width': 'calc(100% - 28px)', 'border-radius': '22px', 'box-shadow': '0 12px 40px rgba(0,0,0,.45)' });
+    if (layout === 'C' || layout === 'G') Object.assign(p, { width: '76px', 'min-width': '76px', 'max-width': '76px' });
+    if (layout === 'E') Object.assign(p, { left: 'auto', right: '0' });
+    Object.keys(p).forEach(function (k) { m.style.setProperty(k, p[k], 'important'); });
   }
-  window.addEventListener('resize', menuTopo);
+  window.addEventListener('resize', posicionarMenu);
 
   function opcoes() {
     var botao = function (tipo, k, nome, amostra) {
@@ -65,13 +72,14 @@
   function ajustarClientes() {
     var caixa = $('cliCaixa'), lista = $('listaClientes');
     if (!caixa || !lista || !lista.offsetParent) return;
-    var nav = $('bottom-nav'), base = 12;
+    var nav = $('bottom-nav'), base = layout === 'F' && innerWidth >= 993 ? 96 : 12;
     if (nav && nav.offsetParent !== null || nav && getComputedStyle(nav).display !== 'none') {
       var r = nav.getBoundingClientRect(); if (r.height && r.top > innerHeight / 2) base += r.height;
     }
     window.scrollTo(0, 0);
-    lista.style.maxHeight = Math.max(200, innerHeight - lista.getBoundingClientRect().top - base) + 'px';
-    var det = $('cliDetalhe'); if (det) det.style.maxHeight = innerWidth >= 993 ? Math.max(200, innerHeight - det.getBoundingClientRect().top - base) + 'px' : '';
+    var z = layout === 'C' ? .88 : 1;
+    lista.style.maxHeight = Math.max(200, innerHeight - lista.getBoundingClientRect().top - base) / z + 'px';
+    var det = $('cliDetalhe'); if (det) det.style.maxHeight = innerWidth >= 993 ? Math.max(200, innerHeight - det.getBoundingClientRect().top - base) / z + 'px' : '';
   }
   var aba = window.mostrarAba;
   if (aba) window.mostrarAba = function (nome) {
