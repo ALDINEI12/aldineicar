@@ -220,7 +220,7 @@ async function enviarWhatsAppHistorico(index) {
  const nome = item.cliente.nome;
  const end = item.cliente.endereco || '';
  const tel = item.cliente.tel || '';
- const cid = item.cliente.cidade || 'Sátrio Dias/BA';
+ const cid = item.cliente.cidade || 'Sátiro Dias/BA';
  const modelo = item.veiculo.modelo || '---';
  const placa = item.veiculo.placa || '---';
  const ano = item.veiculo.ano || '';

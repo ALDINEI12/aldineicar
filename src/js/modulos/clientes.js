@@ -82,6 +82,19 @@ function cliFicha(cli, i) {
     + '</div>';
 }
 
+/* locais começam fechados; a escolha fica salva no aparelho */
+function cliLocaisAbertos() { try { return JSON.parse(localStorage.getItem('cli_locais') || '[]'); } catch (e) { return []; } }
+if (!window.__cliLocais) {
+  window.__cliLocais = true;
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest && e.target.closest('.mf-cidade[data-local]'); if (!b) return;
+    const l = cliLocaisAbertos(), i = l.indexOf(b.dataset.local);
+    if (i < 0) l.push(b.dataset.local); else l.splice(i, 1);
+    try { localStorage.setItem('cli_locais', JSON.stringify(l)); } catch (x) {}
+    renderClientes();
+  });
+}
+
 function renderClientes() {
   const c = document.getElementById('listaClientes'); if (!c) return;
   const busca = String(window.__cliBusca || '').toLowerCase().trim();
@@ -103,10 +116,11 @@ function renderClientes() {
   });
   let sel = vistos.find(function (r) { return r.cli === window.__cliSel; });
   const tocou = !!sel;
-  if (!sel && window.innerWidth >= 993) sel = vistos[0];
+  if (!sel && window.innerWidth >= 993) sel = vistos.find(function (r) { return busca || cliLocaisAbertos().indexOf(normalizarCidadePasta(r.cli.cidade || r.cli.city || '')) >= 0; });
   const rolagem = c.scrollTop;
   c.innerHTML = vistos.length ? cidades.map(function (k) {
-    return '<span class="mf-cidade">' + appEsc(k) + ' · ' + grupos[k].length + '</span>' + grupos[k].map(function (r) {
+    const aberto = !!busca || cliLocaisAbertos().indexOf(k) >= 0;
+    return '<button type="button" class="mf-cidade" data-local="' + appEsc(k) + '" aria-expanded="' + aberto + '"><span>' + appEsc(k) + ' · ' + grupos[k].length + '</span><span aria-hidden="true">' + (aberto ? '▾' : '▸') + '</span></button>' + (aberto ? grupos[k] : []).map(function (r) {
       return '<button type="button" class="mf-item mf-pessoa' + (sel && sel.i === r.i ? ' sel' : '') + '" onclick="cliAbrir(' + r.i + ')">' + cliAvatar(r.cli) + '<b aria-hidden="true">›</b></button>';
     }).join('');
   }).join('') : '<p class="mf-vazio">' + (busca ? 'Nenhum cliente encontrado.' : 'Nenhum cliente cadastrado.') + '</p>';
@@ -124,7 +138,7 @@ function carregarDadosClienteNoResumo(index) {
  document.getElementById('clienteNome').value = cli.nome;
  document.getElementById('clienteEndereco').value = cli.endereco || '';
  document.getElementById('clienteTel').value = cli.tel || '';
- document.getElementById('clienteCidade').value = cli.cidade || 'Sátrio Dias/BA';
+ document.getElementById('clienteCidade').value = cli.cidade || 'Sátiro Dias/BA';
  mostrarAba('materiais');
  }
 

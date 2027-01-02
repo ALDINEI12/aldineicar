@@ -524,7 +524,7 @@ function renderListaDiaSelecionado(todos) {
  const dt = new Date(iso + 'T12:00:00');
  const nomeDia = NOMES_DIA_COMPLETO[dt.getDay()] || '';
  const eHoje = iso === _hojeISO();
- titulo.textContent = (eHoje ? 'Hoje · ' : '') + nomeDia + ', ' + formatarDataBR_ISO(iso);
+ titulo.textContent = (eHoje ? 'Hoje, ' : '') + nomeDia.slice(0, 3).toLowerCase() + '. ' + dt.getDate();
  } catch (e) {
  titulo.textContent = formatarDataBR_ISO(iso);
  }
@@ -576,10 +576,12 @@ function renderListaDiaSelecionado(todos) {
  + '<div class="ag-nome">' + (cliente.nome || 'Cliente') + '</div>'
  + '<div class="ag-sub">' + (veiculo.modelo || '—') + (veiculo.tipo_servico ? ' · ' + veiculo.tipo_servico : '') + (function(){ var v = parseFloat(item.totalCobrado || item.servico_preco || item.valor || 0); if (v > 0) return ' · R$ ' + v.toFixed(2).replace('.', ','); return ''; })() + '</div>'
  + '</div>'
- + '<span class="agenda-badge ' + badgeClass + '">' + status + '</span>' + extraBadge
+ + (telLimpo ? '<a class="ag-ico" aria-label="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/55' + telLimpo + '?text=' + msgWa + '">💬</a>' : '')
+ + ((function(){ var n = { 'Agendado': 'Confirmado', 'Confirmado': 'Em Execução', 'Em Execução': 'Concluído', 'Concluído': 'Pago' }[status]; return n ? '<button type="button" class="ag-ico" title="Marcar como ' + n + '" aria-label="Marcar como ' + n + '" onclick="alterarStatusAgendamento(' + idx + ',\'' + n + '\')">✓</button>' : ''; })())
  + '</div>'
+ + '<div class="ag-selos">' + (status !== 'Agendado' ? '<span class="agenda-badge ' + badgeClass + '">' + status + '</span>' : '') + (eAtrasado ? extraBadge : '') + '</div>'
  + ((item.fotos && item.fotos.length) ? '<div class="ag-fotos">' + item.fotos.map(function(f){ return '<img src="'+f+'" alt="Foto" onclick="abrirLightboxFoto(this.src)">'; }).join('') + '</div>' : '')
- + '<details class="ag-mais"><summary>Ações</summary><div class="ag-acoes">';
+ + '<details class="ag-mais"><summary aria-label="Ações">⋮</summary><div class="ag-acoes">';
 
  if (status === 'Agendado') {
  html += '<button onclick="alterarStatusAgendamento(' + idx + ',\'Confirmado\')" class="agenda-btn agenda-btn-ok">✓ Confirmar</button>'
@@ -679,7 +681,7 @@ function converterAgendamentoEmOrcamento(idx) {
  setVal('clienteNome', cliente.nome);
  setVal('clienteEndereco', cliente.endereco || '');
  setVal('clienteTel', cliente.tel || '');
- setVal('clienteCidade', cliente.cidade || 'Sátrio Dias/BA');
+ setVal('clienteCidade', cliente.cidade || 'Sátiro Dias/BA');
  setVal('veiculoModelo', veiculo.modelo || '');
  setVal('veiculoPlaca', veiculo.placa || '');
  setVal('veiculoAno', veiculo.ano || '');

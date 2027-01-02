@@ -116,7 +116,7 @@ function gerarPDFdoResumo(){
  const nome = document.getElementById('clienteNome').value || 'Cliente';
  const end = document.getElementById('clienteEndereco').value || '';
  const tel = document.getElementById('clienteTel').value || '';
- const cid = document.getElementById('clienteCidade').value || 'Sátrio Dias/BA';
+ const cid = document.getElementById('clienteCidade').value || 'Sátiro Dias/BA';
  const modelo = document.getElementById('veiculoModelo').value || '---';
  const placa = document.getElementById('veiculoPlaca').value || '---';
  const ano = document.getElementById('veiculoAno').value || '';

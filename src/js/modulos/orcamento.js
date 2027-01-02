@@ -141,7 +141,7 @@ async function salvarOrcamento(){
  const clienteNome = document.getElementById('clienteNome').value || 'Sem nome';
  const clienteEndereco = document.getElementById('clienteEndereco').value || '';
  const clienteTel = document.getElementById('clienteTel').value || '';
- const clienteCidade = document.getElementById('clienteCidade').value || 'Sátrio Dias/BA';
+ const clienteCidade = document.getElementById('clienteCidade').value || 'Sátiro Dias/BA';
 
  const veiculoModelo = document.getElementById('veiculoModelo').value || '---';
  const veiculoPlaca = document.getElementById('veiculoPlaca').value || '---';
@@ -247,7 +247,7 @@ function carregarParaEditar(index) {
  document.getElementById('clienteNome').value = item.cliente?.nome || item.nome || '';
  document.getElementById('clienteEndereco').value = item.cliente?.endereco || item.cliente?.end || '';
  document.getElementById('clienteTel').value = item.cliente?.tel || '';
- document.getElementById('clienteCidade').value = item.cliente?.cidade || item.cliente?.city || 'Sátrio Dias/BA';
+ document.getElementById('clienteCidade').value = item.cliente?.cidade || item.cliente?.city || 'Sátiro Dias/BA';
 
  if (item.veiculo) {
  document.getElementById('veiculoModelo').value = item.veiculo.modelo || '';
